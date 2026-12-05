@@ -1,0 +1,14 @@
+# Agent-local files
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.local.md
+.claude/settings.local.json
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+node_modules/
