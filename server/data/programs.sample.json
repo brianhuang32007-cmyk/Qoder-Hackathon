@@ -1545,6 +1545,415 @@
     "early_repayment": null
   },
   {
+    "id": "r20",
+    "name": "Accion Opportunity Fund Small Business Term Loan",
+    "provider": "Accion Opportunity Fund (nonprofit CDFI)",
+    "type": "microloan",
+    "countries": [
+      "US"
+    ],
+    "regions": [],
+    "amount_min": null,
+    "amount_max": 250000,
+    "currency": "USD",
+    "eligibility_rules": [
+      {
+        "id": "r20-r1",
+        "text": "At least 2 years in business",
+        "source_link": "https://aofund.org/small-business-loans",
+        "check": {
+          "kind": "min_years_operating",
+          "value": 2
+        }
+      },
+      {
+        "id": "r20-r2",
+        "text": "At least $300,000 in annual sales (about $25,000 a month)",
+        "source_link": "https://aofund.org/small-business-loans",
+        "check": {
+          "kind": "min_monthly_sales",
+          "value": 25000,
+          "currency": "USD"
+        }
+      },
+      {
+        "id": "r20-r3",
+        "text": "Applicant owns at least 20% of the business",
+        "source_link": "https://aofund.org/small-business-loans",
+        "check": {
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r20-r4",
+        "text": "Applicant is 18 or older",
+        "source_link": "https://aofund.org/small-business-loans",
+        "check": {
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r20-r5",
+        "text": "All shareholders must be US citizens or permanent residents",
+        "source_link": "https://aofund.org/small-business-loans",
+        "check": {
+          "kind": "manual"
+        }
+      }
+    ],
+    "interest_rate": null,
+    "fees": [],
+    "repayment_term": {
+      "payment_count": 36,
+      "frequency": "monthly",
+      "grace_payments": 0
+    },
+    "deadline": null,
+    "required_documents": [
+      "Basic information about you and your business",
+      "Securely connected business bank account",
+      "Business tax returns (may be requested)",
+      "Voided check from primary bank account (may be requested)",
+      "Personal tax returns (after approval, before funding)"
+    ],
+    "apply_route": "direct",
+    "field_partner_name": null,
+    "application_link": "https://aofund.org/small-business-loans",
+    "languages": [
+      "en",
+      "es"
+    ],
+    "status": "open",
+    "last_verified": "2026-12-04",
+    "summary": "A term loan from a nonprofit lender for established small businesses. It goes up to $250k, is repaid over up to 36 months, and has no prepayment penalty. California loans are made under a California Financing Law license. Applicants need 2+ years in business and $300k+ in annual sales, so it suits a busier shop or truck rather than a startup. The online application site was down for maintenance on 2026-12-04, so start from the loan page.",
+    "is_sample": false,
+    "is_real": true,
+    "trust_rating": "verified",
+    "late_payment": "Not stated",
+    "early_repayment": "No prepayment penalties"
+  },
+  {
+    "id": "r21",
+    "name": "Accion Opportunity Fund Food Truck Financing",
+    "provider": "Accion Opportunity Fund (nonprofit CDFI)",
+    "type": "microloan",
+    "countries": [
+      "US"
+    ],
+    "regions": [],
+    "amount_min": null,
+    "amount_max": 350000,
+    "currency": "USD",
+    "eligibility_rules": [
+      {
+        "id": "r21-r1",
+        "text": "Startups: must have food service experience, FICO 680+ (650-679 reviewed case by case), and put 10-20% down",
+        "source_link": "https://aofund.org/business-loans/food-truck-financing/",
+        "check": {
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r21-r2",
+        "text": "Existing operators: 2 years of food truck, restaurant or catering experience, FICO 660+, and $150k+ annual revenue",
+        "source_link": "https://aofund.org/business-loans/food-truck-financing/",
+        "check": {
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r21-r3",
+        "text": "Must be a US citizen or permanent resident",
+        "source_link": "https://aofund.org/business-loans/food-truck-financing/",
+        "check": {
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r21-r4",
+        "text": "No recent bankruptcies or serious delinquencies",
+        "source_link": "https://aofund.org/business-loans/food-truck-financing/",
+        "check": {
+          "kind": "manual"
+        }
+      }
+    ],
+    "interest_rate": null,
+    "fees": [],
+    "repayment_term": {
+      "payment_count": 60,
+      "frequency": "monthly",
+      "grace_payments": 0
+    },
+    "deadline": null,
+    "required_documents": [
+      "Startups: personal financial statement, 2-3 years personal tax returns, resume, business plan, equipment quote/build sheet, proof of liquidity, 4 months personal bank statements",
+      "Existing operators: business financials (P&L, bank statements), 2 years business tax returns, debt schedule, personal financial statement, equipment invoice/quote, 4 months business bank statements"
+    ],
+    "apply_route": "direct",
+    "field_partner_name": null,
+    "application_link": "https://aofund.org/food-truck-financing-contact/",
+    "languages": [
+      "en"
+    ],
+    "status": "open",
+    "last_verified": "2026-12-04",
+    "summary": "Financing to buy or build a food truck, set up as an equipment finance agreement or a lease. It goes up to $350k over 36 to 60 months. Startups with food-service experience can qualify with a 10-20% down payment. Existing operators need 2 years of experience and $150k+ in revenue. California loans are made under a California Financing Law license. No rates or fees are published.",
+    "is_sample": false,
+    "is_real": true,
+    "trust_rating": "verified",
+    "late_payment": "Not stated",
+    "early_repayment": "Not stated"
+  },
+  {
+    "id": "r22",
+    "name": "SF Lends (Small Business Microloan Program and partner bank loans)",
+    "provider": "San Francisco Office of the Treasurer & Tax Collector and City Administrator's Office",
+    "type": "microloan",
+    "countries": [
+      "US"
+    ],
+    "regions": [],
+    "amount_min": 5000,
+    "amount_max": 250000,
+    "currency": "USD",
+    "eligibility_rules": [
+      {
+        "id": "r22-r1",
+        "text": "The products are publicly available, so any small business may apply directly to the lender",
+        "source_link": "https://sftreasurer.org/community/sf-lends",
+        "check": {
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r22-r2",
+        "text": "Not eligible if the business or any owner is in bankruptcy or filed for bankruptcy in the last 7-10 years",
+        "source_link": "https://sftreasurer.org/community/sf-lends",
+        "check": {
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r22-r3",
+        "text": "Not eligible with a history of conviction or pending legal action for a financial crime",
+        "source_link": "https://sftreasurer.org/community/sf-lends",
+        "check": {
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r22-r4",
+        "text": "The bank alone decides approval",
+        "source_link": "https://sftreasurer.org/community/sf-lends",
+        "check": {
+          "kind": "manual"
+        }
+      }
+    ],
+    "interest_rate": null,
+    "fees": [],
+    "repayment_term": null,
+    "deadline": null,
+    "required_documents": [
+      "ID (SSN or EIN and government-issued photo ID)",
+      "Profit and Loss statement",
+      "Tax returns",
+      "Business and personal financial statements",
+      "LBE certification letter and City contracts (for LBE referral support)",
+      "Stated purpose for the funds",
+      "Business credit check"
+    ],
+    "apply_route": "field_partner",
+    "field_partner_name": "Heritage Bank of Commerce (Small Business Microloan Program); U.S. Bank (Quick Loan, Business Cash Flow Manager)",
+    "application_link": "https://sftreasurer.org/community/sf-lends",
+    "languages": [
+      "en"
+    ],
+    "status": "open",
+    "last_verified": "2026-12-04",
+    "summary": "A City initiative that refers small businesses to partner-bank loans and lines of credit for day-to-day cash flow. It lists three products: the Heritage Bank of Commerce Small Business Microloan Program ($10k-$150k, loan or line of credit), the U.S. Bank Quick Loan ($5k-$250k) and the U.S. Bank Business Cash Flow Manager ($10k-$250k line of credit). Anyone may apply. Extra referral help is for certified SF Local Business Enterprises with City contracts. Each bank sets its own rates and terms, and the bank decides approval.",
+    "is_sample": false,
+    "is_real": true,
+    "trust_rating": "verified",
+    "late_payment": "Not stated",
+    "early_repayment": "Not stated"
+  },
+  {
+    "id": "r23",
+    "name": "Grameen America Microloan (Oakland branch)",
+    "provider": "Grameen America",
+    "type": "microloan",
+    "countries": [
+      "US"
+    ],
+    "regions": [],
+    "amount_min": 500,
+    "amount_max": 2500,
+    "currency": "USD",
+    "eligibility_rules": [
+      {
+        "id": "r23-r1",
+        "text": "Serves low-income women entrepreneurs who want to start or grow a small business",
+        "source_link": "https://www.grameenamerica.org/faq",
+        "check": {
+          "kind": "gender_is",
+          "value": "woman"
+        }
+      },
+      {
+        "id": "r23-r2",
+        "text": "Aimed at entrepreneurs living below the federal poverty line",
+        "source_link": "https://www.grameenamerica.org/faq",
+        "check": {
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r23-r3",
+        "text": "You must be within 15 miles of a branch. Oakland, CA is listed and San Francisco is not, so confirm with Grameen.",
+        "source_link": "https://www.grameenamerica.org/request-a-loan",
+        "check": {
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r23-r4",
+        "text": "You must form a group with four other entrepreneurs you know and trust",
+        "source_link": "https://www.grameenamerica.org/request-a-loan",
+        "check": {
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r23-r5",
+        "text": "No credit score, collateral or business income needed",
+        "source_link": "https://www.grameenamerica.org/request-a-loan",
+        "check": {
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r23-r6",
+        "text": "You must do a week of training, then attend a 30-minute meeting every week to make repayments",
+        "source_link": "https://www.grameenamerica.org/request-a-loan",
+        "check": {
+          "kind": "manual"
+        }
+      }
+    ],
+    "interest_rate": {
+      "rate": 18,
+      "period": "year",
+      "method": "declining"
+    },
+    "fees": [],
+    "repayment_term": {
+      "payment_count": 26,
+      "frequency": "weekly",
+      "grace_payments": 0
+    },
+    "deadline": null,
+    "required_documents": [],
+    "apply_route": "direct",
+    "field_partner_name": null,
+    "application_link": "https://www.grameenamerica.org/request-a-loan",
+    "languages": [
+      "en",
+      "es"
+    ],
+    "status": "open",
+    "last_verified": "2026-12-04",
+    "summary": "A nonprofit microloan for low-income women entrepreneurs. The first loan is $500 to $2,500, and every loan is on a six-month term with weekly repayment. Members in good standing can get larger loans every six months. There are no application, origination, late or monthly fees, and you need no credit score, collateral or business income. Interest is 15% to 18% on a declining balance, and the loan page states an 18% APR, so this is low-barrier credit, not 0% money. The nearest branch to San Francisco is in Oakland. You must live within 15 miles of a branch, form a group with four other entrepreneurs, do a week of training, and attend weekly 30-minute meetings. San Francisco is not on the branch city list, so email Grameen to confirm your address qualifies before you count on it.",
+    "is_sample": false,
+    "is_real": true,
+    "trust_rating": "verified",
+    "late_payment": "No late fees",
+    "early_repayment": "Not stated"
+  },
+  {
+    "id": "r24",
+    "name": "Verizon Small Business Digital Ready $10,000 Grant (2026)",
+    "provider": "Verizon, with LISC as grant administrator",
+    "type": "grant",
+    "countries": [
+      "US"
+    ],
+    "regions": [],
+    "amount_min": 10000,
+    "amount_max": 10000,
+    "currency": "USD",
+    "eligibility_rules": [
+      {
+        "id": "r24-r1",
+        "text": "Applicant must be at least 18 years old",
+        "source_link": "https://www.lisc.org/our-initiatives/small-business/our-work/verizon-small-business-digital-ready/grant-program/",
+        "check": {
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r24-r2",
+        "text": "For-profit businesses only. Nonprofits cannot apply.",
+        "source_link": "https://www.lisc.org/our-initiatives/small-business/our-work/verizon-small-business-digital-ready/grant-program/",
+        "check": {
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r24-r3",
+        "text": "You must first finish two eligible courses or events on the free Digital Ready platform",
+        "source_link": "https://www.lisc.org/our-initiatives/small-business/our-work/verizon-small-business-digital-ready/grant-program/",
+        "check": {
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r24-r4",
+        "text": "Your primary business address must be in the U.S., Puerto Rico or the USVI, so San Francisco qualifies",
+        "source_link": "https://www.lisc.org/our-initiatives/small-business/our-work/verizon-small-business-digital-ready/grant-program/",
+        "check": {
+          "kind": "country_in",
+          "values": [
+            "US"
+          ]
+        }
+      },
+      {
+        "id": "r24-r5",
+        "text": "Priority goes to businesses in under-resourced, low-to-moderate income (LMI) communities",
+        "source_link": "https://www.lisc.org/our-initiatives/small-business/our-work/verizon-small-business-digital-ready/grant-program/",
+        "check": {
+          "kind": "manual"
+        }
+      }
+    ],
+    "interest_rate": null,
+    "fees": [],
+    "repayment_term": null,
+    "deadline": null,
+    "required_documents": [
+      "Free Verizon Small Business Digital Ready account (\"Any small business can register for free. No Verizon commitment required.\")",
+      "Proof of completing two eligible courses or events on the platform",
+      "If selected as a finalist: business and financial verification documents (W-9, ACH information)"
+    ],
+    "apply_route": "direct",
+    "field_partner_name": null,
+    "application_link": "https://digitalready.verizonwireless.com/",
+    "languages": [
+      "en",
+      "es"
+    ],
+    "status": "open",
+    "last_verified": "2026-12-04",
+    "summary": "A $10,000 grant for for-profit U.S. small businesses. LISC is giving out 70 grants in 2026. To unlock the application, you open a free Verizon Digital Ready account and finish two eligible courses or events. LISC reviews applications monthly through December 2026, so December is the last review month. Every applicant gets a final decision by January 12, 2027. Apply this month. Priority goes to businesses in under-resourced, low-to-moderate income communities.",
+    "is_sample": false,
+    "is_real": true,
+    "trust_rating": "verified",
+    "late_payment": null,
+    "early_repayment": null
+  },
+  {
     "id": "p23",
     "name": "Sample Federal Small Business Grant Release",
     "provider": "Sample Grant Release Office",

@@ -30,7 +30,7 @@
         "gender": "woman"
       },
       "uncertain_fields": [],
-      "updated_at": "2026-12-05T04:52:08.673Z",
+      "updated_at": "2026-12-05T05:06:41.787Z",
       "memberships": [
         {
           "group_type": "association",
@@ -70,7 +70,7 @@
       ],
       "optional_traits": {},
       "uncertain_fields": [],
-      "updated_at": "2026-12-05T04:52:08.673Z",
+      "updated_at": "2026-12-05T05:06:41.787Z",
       "memberships": [],
       "goals": "Fix more bikes each week and stock parts"
     }
@@ -108,7 +108,7 @@
       "uncertain_fields": [
         "is_registered"
       ],
-      "updated_at": "2026-12-05T04:52:08.673Z",
+      "updated_at": "2026-12-05T05:06:41.787Z",
       "memberships": [
         {
           "group_type": "savings_group",

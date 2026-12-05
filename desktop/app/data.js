@@ -2,7 +2,7 @@ window.MF = window.MF || {};
 (function (MF) {
   'use strict';
 
-  // Programs r1..r19 are REAL programs for San Francisco small businesses, found and checked
+  // Programs r1..r24 are REAL programs for San Francisco small businesses, found and checked
   // against each program's official page on 2026-12-04. Every rule keeps the official page it
   // came from (sourceLink) and, where there is one, the exact words (quote). Terms a page does not
   // state stay null and are shown as "Not stated"; nothing is estimated.
@@ -71,7 +71,11 @@ window.MF = window.MF || {};
     amber: 'https://ambergrantsforwomen.com/get-an-amber-grant/', amberFaq: 'https://ambergrantsforwomen.com/faq/', amberApply: 'https://ambergrantsforwomen.com/get-an-amber-grant/apply-now/',
     hoh: 'https://www.hiringourheroes.org/small-business-grant/rules/', hohApply: 'https://www.hiringourheroes.org/small-business-award',
     freed: 'https://www.freedfellowship.com/',
-    nase: 'https://www.nase.org/become-a-member/member-benefits/business-resources/growth-grants', naseFees: 'https://www.nase.org/become-a-member/membership-options'
+    nase: 'https://www.nase.org/become-a-member/member-benefits/business-resources/growth-grants', naseFees: 'https://www.nase.org/become-a-member/membership-options',
+    aof: 'https://aofund.org/small-business-loans', aofTruck: 'https://aofund.org/business-loans/food-truck-financing/',
+    sflends: 'https://sftreasurer.org/community/sf-lends',
+    grameen: 'https://www.grameenamerica.org/request-a-loan', grameenFaq: 'https://www.grameenamerica.org/faq',
+    verizon: 'https://www.lisc.org/our-initiatives/small-business/our-work/verizon-small-business-digital-ready/grant-program/'
   };
   var SF_LANGS = ['English', 'Spanish', 'Traditional Chinese', 'Filipino', 'Vietnamese'];
   var OEWD = 'City and County of San Francisco, Office of Economic and Workforce Development (OEWD) / Office of Small Business';
@@ -440,6 +444,112 @@ window.MF = window.MF || {};
       ],
       requiredDocuments: ['Online entry form at hiringourheroes.org/small-business-award (only online entries are accepted). The source does not list required documents.'],
       languageNames: ['English'] }),
+
+    // ----- Added from the second scan (r20..r24), checked 2026-12-04 -----
+    REAL({ name: 'Accion Opportunity Fund Small Business Term Loan', provider: 'Accion Opportunity Fund (nonprofit CDFI)', type: 'microloan', amountMax: 250000,
+      story: 'A term loan from a nonprofit lender for established small businesses. It goes up to $250k, is repaid over up to 36 months, and has no prepayment penalty. California loans are made under a California Financing Law license. Applicants need 2+ years in business and $300k+ in annual sales, so it suits a busier shop or truck rather than a startup. The online application site was down for maintenance on 2026-12-04, so start from the loan page.',
+      sourceLink: U.aof, applyLink: U.aof, countries: [US],
+      statusQuote: 'No deadline is published. The loan page links to an online application at apply.aofund.org. On 2026-12-04 that site showed "Our site is currently down for routine maintenance."',
+      rules: [
+        R('yearsOperating', 'gte', 2, 'At least 2 years in business', U.aof, 'Minimum 2 years in business'),
+        R('monthlySales', 'gte', 25000, 'At least $300,000 in annual sales (about $25,000 a month)', U.aof, '$300,000+ in annual sales'),
+        MAN('Applicant owns at least 20% of the business', U.aof, '20% ownership of business'),
+        MAN('Applicant is 18 or older', U.aof, 'Must be at least 18 years or older'),
+        MAN('All shareholders must be US citizens or permanent residents', U.aof, 'All shareholders must be either a US citizen or permanent resident')
+      ],
+      requiredDocuments: [
+        'Basic information about you and your business',
+        'Securely connected business bank account',
+        'Business tax returns (may be requested)',
+        'Voided check from primary bank account (may be requested)',
+        'Personal tax returns (after approval, before funding)'
+      ],
+      languageNames: ['English', 'Spanish'],
+      loan: LOAN({ months: 36, upfrontFee: null, earlyRepay: 'No prepayment penalties', rateText: 'Not stated ("Competitive market rates")', termText: 'Up to 36 months',
+        feesText: 'No specific rate or fees are listed. The rate is described only as "Competitive market rates". The page states "Accion Opportunity Fund does not charge prepayment penalties."',
+        quote: 'Loans up to $250k ... Repayment terms up to 36 months', sourceLink: U.aof }) }),
+
+    REAL({ name: 'Accion Opportunity Fund Food Truck Financing', provider: 'Accion Opportunity Fund (nonprofit CDFI)', type: 'microloan', amountMax: 350000,
+      story: 'Financing to buy or build a food truck, set up as an equipment finance agreement or a lease. It goes up to $350k over 36 to 60 months. Startups with food-service experience can qualify with a 10-20% down payment. Existing operators need 2 years of experience and $150k+ in revenue. California loans are made under a California Financing Law license. No rates or fees are published.',
+      sourceLink: U.aofTruck, applyLink: 'https://aofund.org/food-truck-financing-contact/', countries: [US],
+      statusQuote: 'Contact Us to Get Started',
+      rules: [
+        MAN('Startups: must have food service experience, FICO 680+ (650-679 reviewed case by case), and put 10-20% down', U.aofTruck, 'Food service experience required'),
+        MAN('Existing operators: 2 years of food truck, restaurant or catering experience, FICO 660+, and $150k+ annual revenue', U.aofTruck, '2 years experience in food truck, restaurant, or catering operations'),
+        MAN('Must be a US citizen or permanent resident', U.aofTruck, 'Must be a US citizen or Permanent Resident'),
+        MAN('No recent bankruptcies or serious delinquencies', U.aofTruck, 'No recent bankruptcies or serious delinquencies')
+      ],
+      requiredDocuments: [
+        'Startups: personal financial statement, 2-3 years personal tax returns, resume, business plan, equipment quote/build sheet, proof of liquidity, 4 months personal bank statements',
+        'Existing operators: business financials (P&L, bank statements), 2 years business tax returns, debt schedule, personal financial statement, equipment invoice/quote, 4 months business bank statements'
+      ],
+      languageNames: ['English'],
+      loan: LOAN({ months: 60, upfrontFee: null, rateText: 'Not stated', termText: '36 to 60 months',
+        feesText: 'The page lists no rates or fees. Startups need a 10-20% down payment. The deal is structured as an "Equipment Finance Agreement or Lease".',
+        quote: 'Financing up to $350k ... 36–60 month terms', sourceLink: U.aofTruck }) }),
+
+    REAL({ name: 'SF Lends (Small Business Microloan Program and partner bank loans)', provider: 'San Francisco Office of the Treasurer & Tax Collector and City Administrator\'s Office', type: 'microloan', amountMin: 5000, amountMax: 250000,
+      story: 'A City initiative that refers small businesses to partner-bank loans and lines of credit for day-to-day cash flow. It lists three products: the Heritage Bank of Commerce Small Business Microloan Program ($10k-$150k, loan or line of credit), the U.S. Bank Quick Loan ($5k-$250k) and the U.S. Bank Business Cash Flow Manager ($10k-$250k line of credit). Anyone may apply. Extra referral help is for certified SF Local Business Enterprises with City contracts. Each bank sets its own rates and terms, and the bank decides approval.',
+      sourceLink: U.sflends, applyLink: U.sflends, applyRoute: 'field_partner', fieldPartner: 'Heritage Bank of Commerce (Small Business Microloan Program); U.S. Bank (Quick Loan, Business Cash Flow Manager)', regions: ['San Francisco, CA'],
+      statusQuote: 'For a smooth application process, let the bank know you are referred by SF Lends. (The page lists no deadline. Last updated May 26, 2026.)',
+      rules: [
+        INFO('The products are publicly available, so any small business may apply directly to the lender', U.sflends, 'The financial products are publicly available, so anyone may apply.'),
+        MAN('Not eligible if the business or any owner is in bankruptcy or filed for bankruptcy in the last 7-10 years', U.sflends, 'Your business or any of the owners are in bankruptcy or have filed for bankruptcy protection in the last 7-10 years'),
+        MAN('Not eligible with a history of conviction or pending legal action for a financial crime', U.sflends, 'You have a history of conviction or pending legal action for any financial crime'),
+        INFO('The bank alone decides approval', U.sflends, 'Approval for a loan, line of credit, and any other financial product is at the sole discretion of the financial institution providing the financial product.')
+      ],
+      requiredDocuments: [
+        'ID (SSN or EIN and government-issued photo ID)',
+        'Profit and Loss statement',
+        'Tax returns',
+        'Business and personal financial statements',
+        'LBE certification letter and City contracts (for LBE referral support)',
+        'Stated purpose for the funds',
+        'Business credit check'
+      ],
+      languageNames: ['English'],
+      loan: LOAN({ upfrontFee: null, rateText: 'Not stated. Each bank sets its own rate and terms.',
+        feesText: 'The SF Lends page does not state rates, terms or fees. Confirm them with each bank.',
+        quote: 'Small Business Microloan Program: Loan and Line of Credit, $10,000 - $150,000; Quick Loan: Loan, $5,000 - $250,000; Business Cash Flow Manager: Line of Credit, $10,000 - $250,000', sourceLink: U.sflends }) }),
+
+    REAL({ name: 'Grameen America Microloan (Oakland branch)', provider: 'Grameen America', type: 'microloan', amountMin: 500, amountMax: 2500,
+      story: 'A nonprofit microloan for low-income women entrepreneurs. The first loan is $500 to $2,500, and every loan is on a six-month term with weekly repayment. Members in good standing can get larger loans every six months. There are no application, origination, late or monthly fees, and you need no credit score, collateral or business income. Interest is 15% to 18% on a declining balance, and the loan page states an 18% APR, so this is low-barrier credit, not 0% money. The nearest branch to San Francisco is in Oakland. You must live within 15 miles of a branch, form a group with four other entrepreneurs, do a week of training, and attend weekly 30-minute meetings. San Francisco is not on the branch city list, so email Grameen to confirm your address qualifies before you count on it.',
+      sourceLink: U.grameen, applyLink: U.grameen, regions: ['Oakland, CA branch (within 15 miles)'],
+      statusQuote: 'Please email info@grameenamerica.org to inquire about a loan. If you meet the eligibility requirements, a team member will reach out with next steps.',
+      rules: [
+        R('womanOwned', 'eq', true, 'Serves low-income women entrepreneurs who want to start or grow a small business', U.grameenFaq, 'provide financial services to low-income women entrepreneurs looking to start or expand a small business.'),
+        MAN('Aimed at entrepreneurs living below the federal poverty line', U.grameenFaq, 'Grameen America targets entrepreneurs living below the federal poverty line.'),
+        MAN('You must be within 15 miles of a branch. Oakland, CA is listed and San Francisco is not, so confirm with Grameen.', U.grameen, 'Our program requires all members to be near our branch location within a 15-mile radius.'),
+        MAN('You must form a group with four other entrepreneurs you know and trust', U.grameen, 'Form a group of four other entrepreneurs in your community that you know and trust.'),
+        INFO('No credit score, collateral or business income needed', U.grameen, 'No credit score, collateral, or business income is required to receive a microloan from Grameen America.'),
+        MAN('You must do a week of training, then attend a 30-minute meeting every week to make repayments', U.grameen, 'Attend weekly meetings once a week at a specified 30-minute time to make loan repayments.')
+      ],
+      requiredDocuments: [],
+      languageNames: ['English', 'Spanish'],
+      loan: LOAN({ rate: 18, ratePer: 'year', months: 6, freq: 'week', upfrontFee: 0, lateFee: 'No late fees',
+        rateText: '18% APR on a declining balance (FAQ: 15% to 18%)', termText: 'Six-month term, repaid weekly',
+        feesText: 'No application fees. No origination, late or monthly fees.',
+        quote: 'Annual percentage rate of 18% on a declining balance. (FAQ: "Our interest rate ranges from 15%-18% on a declining balance." "There are no additional charges such as origination, late or monthly fees." Term: "All loans are on a six-month term." Amount: "Our first-time loan is between $500 and $2,500")', sourceLink: U.grameen,
+        estimateNote: 'Estimate uses the stated 18% APR, the six-month term and weekly payments.' }) }),
+
+    REAL({ name: 'Verizon Small Business Digital Ready $10,000 Grant (2026)', provider: 'Verizon, with LISC as grant administrator', type: 'grant', amountMin: 10000, amountMax: 10000,
+      story: 'A $10,000 grant for for-profit U.S. small businesses. LISC is giving out 70 grants in 2026. To unlock the application, you open a free Verizon Digital Ready account and finish two eligible courses or events. LISC reviews applications monthly through December 2026, so December is the last review month. Every applicant gets a final decision by January 12, 2027. Apply this month. Priority goes to businesses in under-resourced, low-to-moderate income communities.',
+      sourceLink: U.verizon, applyLink: 'https://digitalready.verizonwireless.com/', countries: [US], fundedBy: 'LISC (grant administrator)',
+      statusQuote: 'Applications will be reviewed monthly from June through December 2026.',
+      deadlineNote: 'No exact deadline is stated. Applications are reviewed monthly from June through December 2026, so December 2026 is the last review month.',
+      rules: [
+        MAN('Applicant must be at least 18 years old', U.verizon, 'Be 18 years of age or older.'),
+        MAN('For-profit businesses only. Nonprofits cannot apply.', U.verizon, 'Non profits are not eligible to apply.'),
+        MAN('You must first finish two eligible courses or events on the free Digital Ready platform', U.verizon, 'Complete two eligible courses, virtual events, or in-person events'),
+        R('country', 'eq', US, 'Your primary business address must be in the U.S., Puerto Rico or the USVI, so San Francisco qualifies', U.verizon, 'United States of America, Puerto Rico, or the USVI'),
+        INFO('Priority goes to businesses in under-resourced, low-to-moderate income (LMI) communities', U.verizon, 'Priority will be given to businesses located in under-resourced LMI communities.')
+      ],
+      requiredDocuments: [
+        'Free Verizon Small Business Digital Ready account ("Any small business can register for free. No Verizon commitment required.")',
+        'Proof of completing two eligible courses or events on the platform',
+        'If selected as a finalist: business and financial verification documents (W-9, ACH information)'
+      ],
+      languageNames: ['English', 'Spanish'] }),
 
     // ----- FICTIONAL warning examples (held for review, never shown to owners) -----
     { id: 'p23', name: 'Sample Federal Small Business Grant Release', provider: 'Sample Grant Release Office', type: 'grant', amountMin: 15000, amountMax: 15000,
@@ -894,7 +1004,7 @@ window.MF = window.MF || {};
     console.assert(Math.abs(a1.realYearlyPct - 12.68) < 0.2, 'APR declining 12% nominal ~12.68 effective', a1);
     var a2 = MF.loan.analyze({ principal: 20000, upfrontFee: 600, factor: 1.38, payment: 230, freq: 'day', weeklySales: 6500 });
     console.assert(a2.realYearlyPct > a2.quotedYearlyPct * 3, 'factor rate real >> quoted', a2);
-    console.assert(MF.PROGRAMS.length === 21, '21 programs (19 real, 2 fictional warning examples)');
+    console.assert(MF.PROGRAMS.length === 26, '26 programs (24 real, 2 fictional warning examples)');
     console.assert(MF.PROGRAMS.every(function (p) { return p.sample || /^https:\/\//.test(p.sourceLink); }), 'real programs link to an official https page');
     console.assert(MF.match(MF.SAMPLE_OWNERS[0].profile).length > 0, 'Maria has matches');
     console.assert(MF.match(MF.SAMPLE_OWNERS[2].profile).some(function (m) { return m.status === 'likely'; }), 'Grace has likely');
