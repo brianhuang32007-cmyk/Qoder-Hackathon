@@ -30,10 +30,16 @@
     W.serverMatches = r.matches; W.matchKey = profileKey(profile);
     W.termsReports = r.terms || [];
   }
-  W.refreshMatches = function () {
+  // Guarded: one request at a time, at most once every 30s unless forced, so a
+  // server event can never trigger a request loop.
+  var matchInFlight = false, lastMatchAt = 0;
+  W.refreshMatches = function (force) {
     var p = MF.state && MF.state.profile;
-    if (!p || !MF.api.online) return Promise.resolve(null);
-    return MF.api.match(p).then(function (r) { storeMatches(r, p); rerenderIf(['/matches', '/home', '/results', '/compare', '/afford']); return r; });
+    if (!p || !MF.api.online || matchInFlight) return Promise.resolve(null);
+    if (!force && Date.now() - lastMatchAt < 30000) return Promise.resolve(null);
+    matchInFlight = true; lastMatchAt = Date.now();
+    return MF.api.match(p).then(function (r) { matchInFlight = false; storeMatches(r, p); rerenderIf(['/matches', '/home', '/results', '/compare', '/afford']); return r; },
+      function () { matchInFlight = false; return null; });
   };
 
   /* ---------- Owner sync (profile + memory) so autoruns keep watch ---------- */
@@ -82,7 +88,7 @@
       es.addEventListener('run_started', function () { touch(); rerenderIf(['/agents', '/admin']); });
       es.addEventListener('run_finished', function () { touch(); rerenderIf(['/agents', '/admin', '/notifications']); });
       es.addEventListener('alert', function (e) { touch(); try { addAlert(JSON.parse(e.data).alert); } catch (x) {} if (MF.render) MF.render(); });
-      es.addEventListener('matches_updated', function (e) { touch(); var d = {}; try { d = JSON.parse(e.data); } catch (x) {} if (!ownerId() || d.owner_id === ownerId()) W.refreshMatches(); });
+      es.addEventListener('matches_updated', function (e) { touch(); var d = {}; try { d = JSON.parse(e.data); } catch (x) {} var fromAutorun = d.reason !== 'owner confirmed' && d.reason !== 'app request'; if ((fromAutorun || (d.new_program_ids || []).length) && (!ownerId() || d.owner_id === ownerId())) W.refreshMatches(); });
       es.addEventListener('programs_updated', function () { touch(); W.refreshMatches(); });
       es.addEventListener('schedules_updated', function (e) { touch(); try { W.schedules = JSON.parse(e.data).schedules || W.schedules; } catch (x) {} rerenderIf(['/agents']); });
       es.onerror = function () { try { es.close(); } catch (x) {} W.es = null; };

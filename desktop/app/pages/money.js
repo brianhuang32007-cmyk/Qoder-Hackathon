@@ -6,6 +6,25 @@
   // Label rows inside .choices are <label class="choice">; theme.css gives labels a top margin, so reset it here.
   var NOM = ' style="margin:0"';
 
+  // Keep what the owner typed and the last result for this screen, so a page refresh
+  // (for example when new matches arrive from the agent server) does not wipe them.
+  var CACHE = {};
+  function keep(root) {
+    var key = location.hash || '';
+    var c = CACHE[key] || (CACHE[key] = { vals: {}, out: null });
+    function fid(f) { return f.type === 'checkbox' ? 'cb:' + f.value : f.id; }
+    var fields = root.querySelectorAll('input, select, textarea');
+    [].forEach.call(fields, function (f) {
+      var k = fid(f); if (!k || !(k in c.vals)) return;
+      if (f.type === 'checkbox') f.checked = c.vals[k]; else f.value = c.vals[k];
+    });
+    function rec(e) { var f = e.target, k = f && fid(f); if (k) c.vals[k] = f.type === 'checkbox' ? f.checked : f.value; }
+    root.addEventListener('input', rec); root.addEventListener('change', rec);
+    var out = root.querySelector('#out');
+    if (out && c.out != null) out.innerHTML = c.out;
+    return { done: function () { if (out) c.out = out.innerHTML; } };
+  }
+
   function query() {
     var h = location.hash || '', i = h.indexOf('?'), out = {};
     if (i < 0) return out;
@@ -100,6 +119,7 @@
         DISC;
     },
     mount: function (root) {
+      var k = keep(root);
       var g = function (id) { return root.querySelector('#' + id).value; };
       root.querySelector('#go').onclick = function () {
         var out = root.querySelector('#out');
@@ -116,6 +136,7 @@
           '<div class="actions">' + MF.speakBtn(txt) +
           '<a class="btn ghost" href="#/fineprint">' + MF.icon('doc') + ' ' + t('money.fp', 'Fine print check') + '</a>' +
           '<a class="btn ghost" href="#/compare">' + MF.icon('scale') + ' ' + t('money.compare', 'Compare loans') + '</a></div>';
+        k.done();
         MF.state.loanChecked = true; MF.save();
         MF.log && MF.log('Checked loan cost: real yearly ' + pct(r.realYearlyPct));
       };
@@ -145,6 +166,7 @@
     },
     mount: function (root) {
       var b = root.querySelector('#go'); if (!b) return;
+      var k = keep(root);
       b.onclick = function () {
         var ids = [].slice.call(root.querySelectorAll('input[type=checkbox]:checked')).map(function (c) { return c.value; });
         var out = root.querySelector('#out');
@@ -158,6 +180,7 @@
           labels.map(function (l, i) { return '<tr><th>' + l + '</th>' + cols.map(function (c) { return '<td>' + rows(c.r)[i][1] + '</td>'; }).join('') + '</tr>'; }).join('') +
           '</tbody></table></div>' +
           SRC(t('agent.terms', 'Cost helper'));
+        k.done();
         MF.state.loanChecked = true; MF.save();
       };
     }
@@ -178,8 +201,9 @@
         DISC;
     },
     mount: function (root) {
+      var k = keep(root);
       var ta = root.querySelector('#fptext');
-      root.querySelector('#sample').onclick = function () { ta.value = MF.SAMPLE_OFFER || ''; };
+      root.querySelector('#sample').onclick = function () { ta.value = MF.SAMPLE_OFFER || ''; ta.dispatchEvent(new Event('input', { bubbles: true })); };
       root.querySelector('#go').onclick = function () {
         var out = root.querySelector('#out');
         if (!ta.value.trim()) { MF.toast(t('money.needText', 'Please paste or say the offer first')); return; }
@@ -195,6 +219,7 @@
           qs.map(function (q) { return '<li>' + MF.esc(q) + '</li>'; }).join('') + '</ul>' +
           '<p class="meta">' + t('money.trusted', 'If the contract asks for collateral like land, a phone, or household goods, have a trusted person read it with you before signing.') + '</p>' +
           '<div class="actions">' + MF.speakBtn(qs.join('. ')) + '</div></div>';
+        k.done();
         MF.log && MF.log('Checked loan fine print');
       };
     }
@@ -218,8 +243,9 @@
           '<p class="meta">' + t('money.neverPin', 'A real grant never asks you to pay to receive it. Never share your PIN.') + '</p>', null, 'tint');
     },
     mount: function (root) {
+      var k = keep(root);
       var ta = root.querySelector('#scamtext');
-      root.querySelector('#ex').onclick = function () { ta.value = EXAMPLE; };
+      root.querySelector('#ex').onclick = function () { ta.value = EXAMPLE; ta.dispatchEvent(new Event('input', { bubbles: true })); };
       root.querySelector('#go').onclick = function () {
         if (!ta.value.trim()) { MF.toast(t('money.needMsg', 'Please paste or say the message first')); return; }
         var r = MF.scam(ta.value);
@@ -234,6 +260,7 @@
           '<h3 style="margin-top:16px">' + t('money.next', 'What to do next') + '</h3><p>' + m[2] + '</p>' +
           '<div class="actions">' + MF.speakBtn(m[1].replace(/<[^>]*>/g, '') + '. ' + m[2]) + '</div></div>' +
           SRC(t('agent.trust', 'Checker'));
+        k.done();
         MF.log && MF.log('Checked a message: ' + r.rating);
       };
     }

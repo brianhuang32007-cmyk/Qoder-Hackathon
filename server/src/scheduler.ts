@@ -39,6 +39,10 @@ export interface Schedules {
   watch_programs: boolean;
   /** Days before a deadline when the Reminder alerts the owner. */
   reminder_days: number[];
+  /** Kinds of funding to search for. Empty = every kind. */
+  search_types: ('grant' | 'microloan' | 'crowdfunded_loan' | 'competition')[];
+  /** Also show programs the owner may qualify for (some facts unknown). */
+  include_likely: boolean;
   jobs: Record<JobName, JobSettings>;
 }
 
@@ -53,6 +57,8 @@ const DEFAULTS: Schedules = {
   paused: false,
   watch_programs: true,
   reminder_days: [14, 7, 2],
+  search_types: [],
+  include_likely: true,
   jobs: { program_refresh: blank(30), rematch: blank(60), deadline_check: blank(24 * 60) },
 };
 
@@ -81,10 +87,19 @@ export function getSchedules(): Schedules & { running: JobName[] } {
   return { ...settings, running: [...running] };
 }
 
-export function updateSchedules(patch: { paused?: boolean; watch_programs?: boolean; reminder_days?: number[] }): Schedules {
+const PROGRAM_TYPES = ['grant', 'microloan', 'crowdfunded_loan', 'competition'] as const;
+
+/** Matching preferences the orchestrator applies to every match (owner-requested or autorun). */
+export function matchPrefs(): { search_types: Schedules['search_types']; include_likely: boolean } {
+  return { search_types: settings.search_types ?? [], include_likely: settings.include_likely !== false };
+}
+
+export function updateSchedules(patch: { paused?: boolean; watch_programs?: boolean; reminder_days?: number[]; search_types?: string[]; include_likely?: boolean }): Schedules {
   if (typeof patch.paused === 'boolean') settings.paused = patch.paused;
   if (typeof patch.watch_programs === 'boolean') settings.watch_programs = patch.watch_programs;
   if (Array.isArray(patch.reminder_days)) settings.reminder_days = patch.reminder_days.filter((d) => Number.isFinite(d) && d > 0).slice(0, 6);
+  if (Array.isArray(patch.search_types)) settings.search_types = patch.search_types.filter((t): t is Schedules['search_types'][number] => (PROGRAM_TYPES as readonly string[]).includes(t));
+  if (typeof patch.include_likely === 'boolean') settings.include_likely = patch.include_likely;
   persist();
   arm();
   emit('schedules_updated', { schedules: getSchedules() });

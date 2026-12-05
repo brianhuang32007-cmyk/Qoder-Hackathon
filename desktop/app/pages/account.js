@@ -43,7 +43,7 @@
             (hasPin ? field('ac-cur', t('currentPin', 'Current PIN'), pinInput('ac-cur')) : '') +
             field('ac-new', t('newPin', 'New PIN'), pinInput('ac-new'), t('pinRule', 'Use 4 to 8 numbers.')) +
             field('ac-conf', t('confirmPin', 'Type new PIN again'), pinInput('ac-conf')) +
-            '<p class="hint" id="ac-pin-msg" role="status"></p>' +
+            '<p class="hint" id="ac-pin-msg" role="status" style="color:var(--red);font-weight:600"></p>' +
             '<div class="form-actions"><button type="button" class="btn" id="ac-pin">' + MF.icon('shield') + ' ' + t('savePin', 'Save PIN') + '</button></div>') +
         '</div>' +
         '<div class="cols-2">' +

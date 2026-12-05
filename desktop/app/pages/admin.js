@@ -240,20 +240,32 @@
 
   // ---------- /feedback ----------
   var FTYPES = ['Something is wrong', 'Idea', 'Translation problem', 'Other'];
+  var FB = { savedAt: 0 };
+  function fbThanks() {
+    return '<div class="section-head"><h2>Send feedback</h2></div>' +
+      '<div class="result r-green"><h3>' + MF.icon('check') + ' Saved</h3><p>' + esc(t('fbThanks', 'Thanks. Saved on this device; it will be sent when feedback sending is turned on.')) + '</p></div>' +
+      '<div class="actions"><a class="btn" href="#/home">' + MF.icon('home') + ' Back to Dashboard</a>' +
+      '<button type="button" class="btn ghost" data-fb-again="1">' + MF.icon('plus') + ' Send more feedback</button></div>';
+  }
   MF.page('/feedback', {
     title: 'Feedback', nav: true, auth: true,
     render: function () {
-      return head('Feedback', null, 'Tell us what to fix or add. It is saved on this device.') +
+      var top = head('Feedback', null, 'Tell us what to fix or add. It is saved on this device.');
+      if (FB.savedAt && Date.now() - FB.savedAt < 60000) return top + '<section class="section narrow" id="fb-form">' + fbThanks() + '</section>';
+      FB.savedAt = 0;
+      return top +
         '<section class="section narrow" id="fb-form">' +
         '<div class="section-head"><h2>Send feedback</h2></div>' +
         '<div class="field"><label>1. What kind of feedback?</label><div class="choices" role="group" aria-label="Kind of feedback">' +
         FTYPES.map(function (x) { return '<button type="button" class="choice" data-ft="' + esc(x) + '">' + esc(t(x, x)) + '</button>'; }).join('') + '</div></div>' +
         '<div class="field"><label for="fb-msg">2. Your message</label><div class="with-mic"><textarea id="fb-msg" rows="5" placeholder="Say it in your own words"></textarea>' + MF.micBtn('fb-msg') + '</div></div>' +
         '<label style="display:flex;align-items:center;gap:var(--s3);font-weight:500;color:var(--ink)"><input type="checkbox" id="fb-page" style="width:22px;height:22px;flex:none;margin:0"> Include the page I was on</label>' +
-        '<p class="hint" id="fb-err" role="status"></p>' +
+        '<p class="hint" id="fb-err" role="status" style="color:var(--red);font-weight:600"></p>' +
         '<div class="form-actions"><button type="button" class="btn" id="fb-send">' + MF.icon('check') + ' Save feedback</button></div></section>';
     },
     mount: function (root) {
+      var again = root.querySelector('[data-fb-again]');
+      if (again) { again.onclick = function () { FB.savedAt = 0; MF.render(); }; return; }
       var type = null, prev = (document.referrer || '') + '';
       try { prev = sessionStorage.getItem('mf_prev_route') || S().lastRoute || ''; } catch (e) { prev = ''; }
       root.querySelectorAll('[data-ft]').forEach(function (b) {
@@ -264,10 +276,15 @@
         if (!type) { err.textContent = 'Choose a kind of feedback first.'; return; }
         if (!msg) { err.textContent = 'Write a short message first.'; return; }
         var item = { id: 'f' + Date.now().toString(36), type: type, message: msg, at: new Date().toISOString(), page: root.querySelector('#fb-page').checked ? (prev || 'unknown') : null };
+        FB.savedAt = Date.now();
         MF.set({ feedback: arr(S().feedback).concat([item]) }); MF.save();
         MF.log('Saved feedback: ' + type);
-        root.querySelector('#fb-form').innerHTML = '<div class="result r-green"><h3>' + MF.icon('check') + ' Saved</h3><p>' + esc(t('fbThanks', 'Thanks. Saved on this device; it will be sent when feedback sending is turned on.')) + '</p></div>' +
-          '<div class="actions"><a class="btn" href="#/home">' + MF.icon('home') + ' Back to Dashboard</a><a class="btn ghost" href="#/help">' + MF.icon('help') + ' Help</a></div>';
+        // MF.set already re-rendered this page; FB.savedAt makes that render show the thanks panel.
+        var live = document.getElementById('fb-form');
+        if (live && !live.querySelector('[data-fb-again]')) {
+          live.innerHTML = fbThanks();
+          live.querySelector('[data-fb-again]').onclick = function () { FB.savedAt = 0; MF.render(); };
+        }
       };
     }
   });

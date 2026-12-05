@@ -21,6 +21,7 @@ import { chat, isMockMode } from './lib/model';
 import { emit } from './lib/events';
 import * as ownersStore from './lib/owners';
 import * as store from './lib/store';
+import { matchPrefs } from './scheduler';
 import type { DraftOwnerProfile, OwnerMemory, OwnerProfile } from './types';
 
 export interface RunOptions {
@@ -137,8 +138,12 @@ export interface OwnerMatchResult {
 export function confirmAndMatch(profile: OwnerProfile, confirmed: boolean, opts: RunOptions = {}) {
   if (confirmed !== true) throw new CheckpointError('The owner must confirm the profile before matching runs.');
   return withRun<OwnerMatchResult>('owner_match', { owner_id: profile.owner_id, ...opts }, async (run_id) => {
-    const programs = store.programs();
-    const { matches, follow_up_questions } = await step(run_id, matchingAgent, { profile, programs }, profile.languages?.[0] ?? 'en', opts);
+    // Owner's agent settings: which kinds of funding to look for, and whether "may qualify" results show.
+    const prefs = matchPrefs();
+    const programs = store.programs().filter((p) => !prefs.search_types.length || prefs.search_types.includes(p.type));
+    const found = await step(run_id, matchingAgent, { profile, programs }, profile.languages?.[0] ?? 'en', opts);
+    const matches = prefs.include_likely ? found.matches : found.matches.filter((m) => m.status === 'qualifies').map((m, i) => ({ ...m, rank: i + 1 }));
+    const follow_up_questions = found.follow_up_questions;
     const matchedLoans = programs.filter((p) => p.interest_rate && matches.some((m) => m.program_id === p.id));
     const terms = await step(run_id, termsAgent, { profile, programs: matchedLoans }, profile.languages?.[0] ?? 'en', opts);
     return { matches, follow_up_questions, terms };
