@@ -137,7 +137,7 @@
       stat(D.alerts ? D.alerts.length : null, t('agx.alerts', 'alerts')) + '</div>';
 
     var p = (MF.state && MF.state.profile) || null;
-    var goalText = p ? ('Find funding ' + (p.businessName ? esc(p.businessName) : 'your business') + ' qualifies for' + (p.amountNeeded ? ': ' + esc(MF.kes ? MF.kes(p.amountNeeded) : 'KES ' + p.amountNeeded) : '') + (p.purpose ? ' for ' + esc(String(p.purpose).toLowerCase()) : '') + '.') : esc(t('agx.noGoal', 'Set up your profile so your agents know what to look for.'));
+    var goalText = p ? ('Find funding ' + (p.businessName ? esc(p.businessName) : 'your business') + ' qualifies for' + (p.amountNeeded ? ': ' + esc(MF.kes ? MF.kes(p.amountNeeded) : 'KES ' + p.amountNeeded) : '') + (p.purpose ? ' for: ' + esc(String(p.purpose)) : '') + '.') : esc(t('agx.noGoal', 'Set up your profile so your agents know what to look for.'));
     var goal = '<div class="agx-goal"><span>' + esc(t('agx.goal', 'Goal')) + '</span><p>' + goalText + '</p></div>';
 
     return '<section class="agx-panel" aria-labelledby="agx-run-title"><span id="agx-run-title" class="sr-only">Live run</span>' + head + sub + request + tell + stats + goal + map(run, steps) + '</section>';
@@ -283,7 +283,7 @@
   function runNow() {
     if (!online()) return Promise.resolve();
     ui.running = true; MF.render();
-    var p = MF.wire && MF.wire.refreshMatches ? MF.wire.refreshMatches() : MF.api.post('/api/schedules/rematch/run', {}, 60000);
+    var p = MF.wire && MF.wire.refreshMatches ? MF.wire.refreshMatches(true) : MF.api.post('/api/schedules/rematch/run', {}, 60000);
     return Promise.resolve(p).catch(function () {}).then(function () { ui.running = false; D.dirty = true; load(true); });
   }
 

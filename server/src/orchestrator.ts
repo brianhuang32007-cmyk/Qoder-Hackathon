@@ -12,6 +12,7 @@
 import { randomUUID } from 'node:crypto';
 import type { AgentName, ChatTurn, LanguageCode, RunKind, RunLog } from '@gff/shared';
 import { matchingAgent } from './agents/matching';
+import { eligibilityAgent, type ProgramEligibility } from './agents/matching/review';
 import { profileAgent } from './agents/profile';
 import { agentChat, detectIntent, type AgentChatOutput } from './agents/profile/chat';
 import { finePrintAgent, termsAgent } from './agents/terms';
@@ -187,6 +188,74 @@ export function agentChatTurn(messages: ChatTurn[], profile: DraftOwnerProfile |
     // A pasted message (long enough to be one) gets a real scam check.
     if (intent === 'scam' && last.length > 60) facts.scam = await step(run_id, trustAgent, { text: last, language }, language, opts);
     return step(run_id, agentChat, { messages, language, profile, intent, facts, memory }, language, opts);
+  });
+}
+
+/** The program's own published terms, written out as offer text for the fine print reader. */
+function termsText(p: import('./types').StoredProgram, amount: number): string {
+  const lines: string[] = [`${p.name} by ${p.provider}.`];
+  if (p.interest_rate && p.repayment_term) {
+    lines.push(`Loan amount: ${p.currency} ${amount.toLocaleString('en-US')}.`);
+    lines.push(`Interest: ${p.interest_rate.rate}% per ${p.interest_rate.period}, ${p.interest_rate.method === 'flat' ? 'flat on the full amount' : 'on a reducing balance'}.`);
+    for (const f of p.fees) lines.push(`${f.name} of ${p.currency} ${f.amount ?? 0}${f.timing === 'deducted_upfront' ? ' deducted from your loan before you receive it' : ' paid at signing'}.`);
+    const unit = p.repayment_term.frequency === 'weekly' ? 'weeks' : 'months';
+    lines.push(`Repayment: ${p.repayment_term.payment_count} ${p.repayment_term.frequency} payments over ${p.repayment_term.payment_count} ${unit}.`);
+    if (p.late_payment) lines.push(`Late payment: ${p.late_payment}.`);
+    if (p.early_repayment) lines.push(`Early repayment: ${p.early_repayment}.`);
+  } else {
+    lines.push(`This is a ${p.type === 'grant' ? 'grant: money that is not repaid' : 'prize competition'}. Amount: ${p.currency} ${p.amount_min.toLocaleString('en-US')} to ${p.amount_max.toLocaleString('en-US')}.`);
+  }
+  return lines.join('\n');
+}
+
+export interface ProgramReview {
+  program: import('./types').StoredProgram;
+  amount_local: number;
+  eligibility: ProgramEligibility;
+  terms: TermsAgentOutput[number] | null;
+  fine_print: FinePrintOutput | null;
+  terms_text: string;
+  trust: { rating: string; note: string };
+  documents: { item: string }[];
+  apply: { route: string; partner: string | null; link: string | null };
+  deadline: { date: string | null; days_left: number | null };
+  questions_to_ask: string[];
+}
+
+/**
+ * Review terms for ONE program (the Review terms page): eligibility rule by
+ * rule, the loan's real cost, the fine print of its published terms, trust,
+ * documents, how to apply, and questions to ask. Compares, never recommends.
+ */
+export function reviewProgram(profile: OwnerProfile, program_id: string, amount_local?: number, opts: RunOptions = {}) {
+  return withRun<ProgramReview>('terms', { owner_id: profile.owner_id, ...opts }, async (run_id) => {
+    const program = store.program(program_id);
+    if (!program) throw new CheckpointError(`No program with id ${program_id}.`);
+    const lang = profile.languages?.[0] ?? 'en';
+    const amount = Math.min(Math.max(amount_local ?? profile.amount_needed ?? program.amount_min, program.amount_min), program.amount_max);
+    const eligibility = await step(run_id, eligibilityAgent, { profile, program }, lang, opts);
+    const terms = program.interest_rate ? (await step(run_id, termsAgent, { profile, programs: [program], amount_local: amount }, lang, opts))[0] ?? null : null;
+    const text = termsText(program, amount);
+    const fine_print = program.interest_rate ? await step(run_id, finePrintAgent, { text, local_currency: program.currency, language: lang, monthly_sales_local: profile.monthly_sales_local ?? null }, lang, opts) : null;
+    const days = program.deadline ? Math.ceil((new Date(program.deadline + 'T23:59:59').getTime() - Date.now()) / 86400000) : null;
+    const questions = [
+      ...(fine_print?.questions_to_ask ?? []),
+      ...eligibility.rules.filter((r) => r.result === 'unknown').map((r) => `Do I meet this rule: "${r.text}"?`),
+      program.apply_route === 'field_partner' ? `Which ${program.field_partner_name ?? 'partner'} office near me handles this, and what are its hours?` : 'Where exactly do I send the application?',
+    ];
+    return {
+      program,
+      amount_local: amount,
+      eligibility,
+      terms,
+      fine_print,
+      terms_text: text,
+      trust: { rating: program.trust_rating, note: program.trust_rating === 'verified' ? 'Checked: listed on the provider\u2019s own site (sample data).' : 'Not verified yet. Do not pay anything to apply.' },
+      documents: program.required_documents.map((item) => ({ item })),
+      apply: { route: program.apply_route, partner: program.field_partner_name, link: program.application_link },
+      deadline: { date: program.deadline, days_left: days },
+      questions_to_ask: Array.from(new Set(questions)).slice(0, 10),
+    };
   });
 }
 

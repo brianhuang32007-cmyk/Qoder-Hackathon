@@ -1267,6 +1267,16 @@ Decisions (newest first; record the choice and why)
     ShareConsent record, a sharing checkpoint, and guardrail 10.
 
 Handoff log (newest first; one entry per session)
+  - 2026-12-04, Claude (connect + agents page): desktop/app/connect.js routes
+    the Chatbot, Is this real? and Fine print screens through the agent
+    server (on top of wire.js). New Agent system page modeled on BearRok:
+    desktop/app/pages/agents.js + agents.css (live run, Run now, Agent
+    settings: Automode, autorun intervals, search-for kinds, "may qualify",
+    reminder days, auto-update; agent map; run history). Backend: autoruns
+    (server/src/scheduler.ts), alerts, saved owners, SSE /api/events, owner
+    memory notes, port 8791 with service "microfind-agents". Hidden-Electron
+    checks pass; restart MicroFind's server to pick up search_types and
+    include_likely.
   - 2026-12-04, Claude (backend): built the agent system in server/ (see
     <agent_backend>): OpenAI-compatible model wrapper for open-weight
     models, orchestrator with run log, Profile, Matching, Terms, fine print,

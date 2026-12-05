@@ -11,7 +11,7 @@ import * as store from './lib/store';
 import { sseHandler } from './lib/events';
 import { cleanMemory } from './lib/memory';
 import * as ownersStore from './lib/owners';
-import { activeRuns, AgentFailedError, agentChatTurn, CheckpointError, confirmSaveAndMatch, finePrint, profileTurn, scamCheck, termsFor } from './orchestrator';
+import { activeRuns, AgentFailedError, agentChatTurn, CheckpointError, confirmSaveAndMatch, finePrint, profileTurn, reviewProgram, scamCheck, termsFor } from './orchestrator';
 import { getSchedules, JOB_NAMES, runJob, updateJob, updateSchedules, type JobName } from './scheduler';
 
 /** Agents with real modules in this build. */
@@ -47,6 +47,18 @@ export function createApp(): Express {
     const p = store.program(req.params.id);
     if (!p) return void res.status(404).json({ error: { code: 'not_found', message: 'No program with that id.' } });
     res.json({ program: p, sample_data: true });
+  });
+
+  /** Review terms for one program (Review terms page). */
+  app.post('/api/programs/:id/review', async (req, res, next) => {
+    try {
+      const { profile, amount_local } = req.body ?? {};
+      if (!profile) return void res.status(400).json({ error: { code: 'bad_request', message: 'profile is required.' } });
+      if (!store.program(req.params.id)) return void res.status(404).json({ error: { code: 'not_found', message: 'No program with that id.' } });
+      res.json(await reviewProgram(profile, req.params.id, typeof amount_local === 'number' ? amount_local : undefined));
+    } catch (e) {
+      next(e);
+    }
   });
 
   app.get('/api/sample-owners', (_req, res) => res.json({ owners: store.sampleOwners() }));

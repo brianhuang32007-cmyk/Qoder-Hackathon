@@ -268,6 +268,7 @@
 
   /* ------------------------------------------------------------ shared UI */
   function tabs(active) {
+    if (typeof MF.profileTop === 'function') return MF.profileTop(active === 'info' ? 'basic' : active);
     function tab(path, icon, key, label, on) {
       return '<a class="btn' + (on ? '' : ' ghost') + '" href="#' + path + '"' + (on ? ' aria-current="page"' : '') + '>' + MF.icon(icon) + '<span>' + esc(t(key, label)) + '</span></a>';
     }
@@ -277,6 +278,7 @@
       tab('/memory-graph', 'chart', 'mem_graph', 'Graph', active === 'graph') + '</nav>';
   }
   function head(desc) {
+    if (typeof MF.profileTop === 'function') return '';
     return MF.pageHead(t('mem_title', 'My memory'), desc, MF.speakBtn(desc));
   }
   function tagChips(list) {

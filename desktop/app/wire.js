@@ -19,7 +19,7 @@
   MF.match = function (profile) {
     var local = localMatch ? localMatch(profile) : [];
     if (W.serverMatches && W.matchKey === profileKey(profile)) {
-      var conv = W.serverMatches.map(MF.api.toLocalMatch).filter(Boolean);
+      var conv = W.serverMatches.map(MF.api.toLocalMatch).filter(Boolean).filter(function (m) { return !MF.breaksLimit || !MF.breaksLimit(m); });
       if (conv.length || !local.length) return conv;
     }
     return local;
