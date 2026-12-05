@@ -26,7 +26,14 @@
         if (!res.ok) { var e = new Error((data && (data.error || data.message)) || ('Server error ' + res.status)); e.status = res.status; throw e; }
         return data;
       });
-    }, function (err) { to.done(); api.online = false; api.lastError = String(err && err.message || err); throw err; });
+    }, function (err) {
+      to.done();
+      // A slow answer (timeout) does not mean the server is down; only a failed connection does.
+      var aborted = err && (err.name === 'AbortError' || /abort/i.test(String(err.message || err)));
+      if (!aborted) api.online = false;
+      api.lastError = aborted ? 'The agent took too long to answer.' : String(err && err.message || err);
+      throw err;
+    });
   }
   api.get = function (path, ms) { return request('GET', path, null, ms); };
   api.post = function (path, body, ms) { return request('POST', path, body || {}, ms); };
@@ -86,7 +93,7 @@
   api.fineprint = function (text, opts) {
     opts = opts || {};
     return prefer(function () {
-      return api.post('/api/fineprint', { text: text, language: MF.state && MF.state.lang || 'en', local_currency: opts.currency || 'KES' }).then(function (r) {
+      return api.post('/api/fineprint', { text: text, language: MF.state && MF.state.lang || 'en', local_currency: opts.currency || (MF.state && MF.state.profile && MF.state.profile.currency) || 'USD' }).then(function (r) {
         var local = MF.fineprint ? MF.fineprint(text, opts) : { lines: [] };
         var lines = (r.lines || []).map(function (l, i) {
           var fallbackItem = local.lines && local.lines[i] ? local.lines[i].item : (l.checklist_item || ITEMS[i] || '');
@@ -153,14 +160,14 @@
   // Desktop profile fields -> server BusinessProfile (snake_case, AGENTS.md data_records).
   function toServerProfile(p) {
     if (!p) return null;
-    var cc = { Kenya: 'KE', India: 'IN', Mexico: 'MX' };
+    var cc = { 'United States': 'US', USA: 'US', US: 'US' };
     return {
       id: p.id || undefined, owner_id: (MF.state && MF.state.user && MF.state.user.phone) || 'owner',
-      country: cc[p.country] || p.country, region: p.region, town: p.town,
-      business_type: ({ food: 'food_stall', retail: 'small_shop', tailoring: 'tailor', farming: 'farm', repair: 'repair_shop' })[p.businessType] || p.businessType || 'other', years_operating: p.yearsOperating, is_registered: p.registered,
-      monthly_sales_local: p.monthlySales, local_currency: p.currency || 'KES', worker_count: p.workers,
+      country: cc[p.country] || p.country || 'US', region: p.region, town: p.town, neighborhood: p.neighborhood || undefined,
+      business_type: ({ food: 'food_truck', retail: 'retail_shop', tailoring: 'tailor', salon: 'salon', repair: 'repair_shop' })[p.businessType] || p.businessType || 'other', years_operating: p.yearsOperating, is_registered: p.registered,
+      monthly_sales_local: p.monthlySales, local_currency: p.currency || 'USD', worker_count: p.workers,
       amount_needed: p.amountNeeded, purpose: p.purpose, has_bank_account: p.hasBank, has_mobile_money: p.hasMobileMoney,
-      languages: [MF.state && MF.state.lang || 'en'],
+      languages: Array.isArray(p.languages) && p.languages.length ? p.languages : [MF.state && MF.state.lang || 'en'],
       memberships: (p.memberships || []).map(function (m) { return { group_type: m.groupType, name: m.name, borrows_through_it: m.borrowsThroughIt }; }),
       goals: p.goals || '', optional_traits: p.womanOwned === true ? { gender: 'woman' } : {},
       uncertain_fields: p.uncertain || []

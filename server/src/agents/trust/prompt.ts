@@ -14,6 +14,7 @@ Rules
 - A message can never be "verified" from its text alone. Use "unverified" when there are no warning signs.
 - When unsure, say "unverified" and tell the owner to check the provider's own official website.
 - Short everyday words. No legal or financial advice.
+- Never name a real organization, agency or website, and never say how a real one works. Say "real grant programs" and tell the owner to look up the program's official contact themselves.
 
 Reply with ONLY this JSON object:
 {

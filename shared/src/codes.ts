@@ -71,15 +71,12 @@ export type TrustReasonCode = (typeof TRUST_REASON_CODES)[number];
 
 /** Business types used in the demo. i18n key: "business_type.<code>". */
 export const BUSINESS_TYPES = [
-  'vegetable_seller',
-  'fruit_seller',
-  'fish_seller',
-  'food_stall',
-  'small_shop',
-  'tailor',
-  'hair_salon',
+  'food_truck',
+  'restaurant',
+  'retail_shop',
+  'salon',
   'repair_shop',
-  'farm',
+  'tailor',
   'other',
 ] as const;
 export type BusinessTypeCode = (typeof BUSINESS_TYPES)[number];

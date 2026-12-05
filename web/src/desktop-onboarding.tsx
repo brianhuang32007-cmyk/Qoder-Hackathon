@@ -7,7 +7,13 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Onboarding, type DemoSession } from './onboarding';
 
-const BUSINESS_TYPES = ['food', 'retail', 'tailoring', 'farming', 'repair'];
+// Onboarding business types -> MicroFind desktop codes.
+const BUSINESS_TYPE_MAP: Record<string, string> = {
+  food_truck: 'food', restaurant: 'food', retail_shop: 'retail', salon: 'salon',
+  repair_shop: 'repair', tailor: 'tailoring', other: 'other',
+  food: 'food', retail: 'retail', tailoring: 'tailoring', repair: 'repair',
+};
+const COUNTRY_NAMES: Record<string, string> = { US: 'United States' };
 
 function toProfile(s: DemoSession) {
   const a = s.answers;
@@ -19,8 +25,8 @@ function toProfile(s: DemoSession) {
   }));
   return {
     businessName: '',
-    businessType: BUSINESS_TYPES.includes(a.business_type) ? a.business_type : 'other',
-    country: a.country === 'KE' ? 'Kenya' : a.country === 'IN' ? 'India' : a.country === 'MX' ? 'Mexico' : a.other_country || 'Other',
+    businessType: BUSINESS_TYPE_MAP[a.business_type] || 'other',
+    country: COUNTRY_NAMES[a.country] || a.other_country || a.country || 'United States',
     region: a.region,
     town: a.town,
     yearsOperating: a.years_operating,
@@ -36,7 +42,7 @@ function toProfile(s: DemoSession) {
     goals: a.goals,
     uncertain: a.uncertain_fields || [],
     agentName: a.agent_name,
-    currency: a.local_currency,
+    currency: a.local_currency || (a.country === 'US' ? 'USD' : ''),
   };
 }
 

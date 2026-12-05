@@ -15,6 +15,8 @@ export interface Membership {
 
 /** BusinessProfile plus the AGENTS.md additions. */
 export interface OwnerProfile extends BusinessProfile {
+  /** Neighborhood within the city, when the app sends it separately (e.g. "Mission District"). */
+  neighborhood?: string;
   memberships?: Membership[];
   goals?: string;
 }
@@ -25,15 +27,20 @@ export type ExtRuleCheck =
   | RuleCheck
   | { kind: 'member_of'; group_type: GroupType }
   | { kind: 'max_years_operating'; value: number }
-  | { kind: 'min_monthly_sales'; value: number; currency: string };
+  | { kind: 'min_monthly_sales'; value: number; currency: string }
+  | { kind: 'city_in'; values: string[] }
+  | { kind: 'neighborhood_in'; values: string[] };
 
 export interface ExtEligibilityRule extends Omit<EligibilityRule, 'check'> {
   check: ExtRuleCheck;
 }
 
 /** Program as stored in server/data/programs.sample.json. */
-export interface StoredProgram extends Omit<SampleProgram, 'eligibility_rules'> {
+export interface StoredProgram extends Omit<SampleProgram, 'eligibility_rules' | 'is_sample'> {
   eligibility_rules: ExtEligibilityRule[];
+  is_sample: boolean;
+  /** A real program checked against its official page (sourceLink). */
+  is_real?: boolean;
   trust_rating: TrustRating;
   late_payment: string | null;
   early_repayment: string | null;

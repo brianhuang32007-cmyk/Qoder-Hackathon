@@ -45,9 +45,32 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   };
-  MF.kes = function (n) {
-    var v = Math.round(Number(n) || 0);
-    return 'KES ' + v.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  // Money in the owner's currency (USD by default), e.g. "$12,000".
+  // MF.kes keeps its old name so existing pages keep working.
+  var fmtCache = {};
+  function curCode() {
+    var c = MF.state && MF.state.profile && MF.state.profile.currency;
+    return (typeof c === 'string' && /^[A-Za-z]{3}$/.test(c)) ? c.toUpperCase() : 'USD';
+  }
+  function moneyFmt(code) {
+    if (!fmtCache[code]) {
+      try { fmtCache[code] = new Intl.NumberFormat('en-US', { style: 'currency', currency: code, maximumFractionDigits: 0, minimumFractionDigits: 0 }); }
+      catch (e) { fmtCache[code] = null; }
+    }
+    return fmtCache[code];
+  }
+  MF.money = function (n) {
+    var v = Math.round(Number(n) || 0), code = curCode(), f = moneyFmt(code);
+    return f ? f.format(v) : code + ' ' + v.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  };
+  MF.kes = MF.money;
+  MF.cur = function () {
+    var code = curCode(), f = moneyFmt(code);
+    if (f && f.formatToParts) {
+      var part = f.formatToParts(0).filter(function (x) { return x.type === 'currency'; })[0];
+      if (part) return part.value;
+    }
+    return code;
   };
 
   MF.i18n = {
@@ -115,7 +138,7 @@
   MF.programCard = function (m) {
     var p = (m && m.program) || m || {};
     var t = TYPES[p.type] || ['', '', 'help'];
-    var amt = p.amountMin === p.amountMax ? MF.kes(p.amountMax) : MF.kes(p.amountMin) + ' - ' + MF.kes(p.amountMax);
+    var amt = p.amountMin === p.amountMax ? MF.money(p.amountMax) : MF.money(p.amountMin) + ' - ' + MF.money(p.amountMax);
     var status = m && m.status ? (m.status === 'qualifies' ? MF.t('qualifies', 'You qualify') : MF.t('likely', 'You likely qualify - please check')) : '';
     var h = '<a class="card program type-' + MF.esc(p.type || 'other') + '" href="#/program/' + MF.esc(p.id) + '">' +
       '<div class="art">' + MF.icon(t[2]) + '<span class="art-label">' + MF.esc(MF.t(p.type || '', ART_LABEL[p.type] || '')) + '</span>' +
@@ -136,12 +159,17 @@
     return h;
   };
 
+  // Speech locale for read aloud and voice input (US English by default).
+  MF.speechLang = function () {
+    var l = (MF.state && MF.state.lang) || 'en';
+    return ({ en: 'en-US', es: 'es-US', zh: 'zh-CN', vi: 'vi-VN', tl: 'fil-PH', sw: 'sw-KE' })[l] || l;
+  };
   MF.speak = function (text) {
     try {
       if (!window.speechSynthesis) { MF.toast('Read aloud not available here'); return; }
       window.speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(String(text || ''));
-      u.lang = MF.state.lang === 'sw' ? 'sw-KE' : MF.state.lang === 'en' ? 'en-KE' : (MF.state.lang || 'en');
+      u.lang = MF.speechLang();
       window.speechSynthesis.speak(u);
     } catch (e) {}
   };
@@ -157,7 +185,7 @@
     var el = document.getElementById(id);
     if (!R || !el) { MF.toast('Voice input not available here, please type'); return; }
     try {
-      var r = new R(); r.lang = MF.state.lang === 'sw' ? 'sw-KE' : MF.state.lang === 'en' ? 'en-KE' : (MF.state.lang || 'en');
+      var r = new R(); r.lang = MF.speechLang();
       r.onresult = function (e) {
         var txt = e.results[0][0].transcript;
         el.value = el.value ? el.value + ' ' + txt : txt;
@@ -293,6 +321,7 @@
   var SIDE = [
     ['home', '/home', 'nav_dashboard', 'Dashboard', ['/home', '/papers', '/sales', '/reminders']],
     ['results', '/results', 'nav_find', 'Find', ['/results', '/matches', '/program', '/apply', '/saved', '/afford', '/compare', '/fineprint', '/scam', '/real', '/money']],
+    ['doc', '/documents', 'nav_documents', 'Documents', ['/documents', '/review']],
     ['agents', '/agents', 'nav_agents', 'Agent system', ['/agents']],
     ['chat', '/chat', 'nav_chat', 'Chatbot', ['/chat']],
     ['me', '/profile', 'nav_profile', 'Profile', ['/profile', '/me', '/history', '/sharing', '/memory', '/memory-graph']],

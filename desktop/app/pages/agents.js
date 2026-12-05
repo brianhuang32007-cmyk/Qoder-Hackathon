@@ -118,7 +118,7 @@
     var sub = '<p class="agx-sub">' + esc(run ? t('agx.runOn', 'Run on') + ' ' + mode + ' · ' + clock(run.started_at) : t('agx.firstRun', 'Press Run now to start your first search.')) + '</p>';
     var request = run ? '<p class="agx-request"><span>' + esc(t('agx.request', 'Request')) + '</span>' + esc(KIND[run.kind] || run.kind) + (steps[0] && steps[0].input_summary ? ' · ' + esc(steps[0].input_summary) : '') + '</p>' : '';
 
-    var tell = '<form class="agx-tell" id="agx-tell"><input id="agx-tell-in" autocomplete="off" placeholder="' + esc(t('agx.tellPh', 'Tell your agent... "find grants for a cold box"')) + '" aria-label="' + esc(t('agx.tellLabel', 'Tell your agent')) + '">' +
+    var tell = '<form class="agx-tell" id="agx-tell"><input id="agx-tell-in" autocomplete="off" placeholder="' + esc(t('agx.tellPh', 'Tell your agent... "find grants for a second food truck"')) + '" aria-label="' + esc(t('agx.tellLabel', 'Tell your agent')) + '">' +
       '<button type="submit" class="agx-send"' + (ui.tellBusy ? ' disabled' : '') + '><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>' +
       esc(ui.tellBusy ? t('agx.sending', 'Sending...') : t('agx.send', 'Send to your agent')) + '</button></form>' +
       '<div class="agx-try"><span>' + esc(t('agx.try', 'Try')) + '</span>' +
@@ -137,7 +137,7 @@
       stat(D.alerts ? D.alerts.length : null, t('agx.alerts', 'alerts')) + '</div>';
 
     var p = (MF.state && MF.state.profile) || null;
-    var goalText = p ? ('Find funding ' + (p.businessName ? esc(p.businessName) : 'your business') + ' qualifies for' + (p.amountNeeded ? ': ' + esc(MF.kes ? MF.kes(p.amountNeeded) : 'KES ' + p.amountNeeded) : '') + (p.purpose ? ' for: ' + esc(String(p.purpose)) : '') + '.') : esc(t('agx.noGoal', 'Set up your profile so your agents know what to look for.'));
+    var goalText = p ? ('Find funding ' + (p.businessName ? esc(p.businessName) : 'your business') + ' qualifies for' + (p.amountNeeded ? ': ' + esc(MF.money ? MF.money(p.amountNeeded) : MF.kes ? MF.kes(p.amountNeeded) : '$' + Number(p.amountNeeded).toLocaleString('en-US')) : '') + (p.purpose ? ' for: ' + esc(String(p.purpose)) : '') + '.') : esc(t('agx.noGoal', 'Set up your profile so your agents know what to look for.'));
     var goal = '<div class="agx-goal"><span>' + esc(t('agx.goal', 'Goal')) + '</span><p>' + goalText + '</p></div>';
 
     return '<section class="agx-panel" aria-labelledby="agx-run-title"><span id="agx-run-title" class="sr-only">Live run</span>' + head + sub + request + tell + stats + goal + map(run, steps) + '</section>';
@@ -257,6 +257,7 @@
       '<div class="agx-mbody">' +
       '<section><h3>' + esc(t('agx.sRun', 'Run')) + '</h3><p>' + esc(t('agx.sRunText', 'Save these settings and run a search for you now. Your profile is checked against every program again.')) + '</p>' +
       '<button type="button" class="agx-mbtn" data-primary="true" id="agx-save-run"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><polygon points="7,4 20,12 7,20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>' + esc(t('agx.saveRun', 'Save and run a search')) + '</button></section>' +
+      modelSection(d) +
       '<section><div class="agx-shead"><h3>' + esc(t('agx.sAuto', 'Automode')) + '</h3>' + toggle('agx-auto', !d.paused, 'Automode') + '</div>' +
       '<p>' + esc(t('agx.sAutoText', 'Your agents check on their own at these times while MicroFind is open: new programs, your matches, and deadlines. Turn it off to pause every automatic run.')) + '</p>' +
       '<div class="agx-jobs" data-off="' + d.paused + '">' + jobs + '</div></section>' +
@@ -272,9 +273,34 @@
       '</div></div>';
   }
 
+  /* AI model every agent uses (GET/POST /api/model on the agent server). */
+  function modelSection(d) {
+    var m = D.model;
+    var body;
+    if (!m) body = '<p class="agx-dim">' + esc(t('loading', 'Loading')) + '...</p>';
+    else if (!m.models || !m.models.length) body = '<p>' + esc(t('agx.sModelNone', 'In use: ')) + '<b>' + esc(m.model || '-') + '</b>. ' + esc(t('agx.sModelNoList', 'The list of models could not be loaded, so it can only be changed in the .env file.')) + '</p>';
+    else {
+      var opts = '<option value=""' + (!d.model ? ' selected' : '') + '>' + esc(t('agx.sModelDefault', 'Default')) + (m.default_model ? ' (' + esc(m.default_model) + ')' : '') + '</option>' +
+        m.models.map(function (x) { return '<option value="' + esc(x) + '"' + (d.model === x ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('');
+      body = '<div class="agx-modelrow"><select id="agx-model" aria-label="AI model">' + opts + '</select>' +
+        (m.provider === 'qoder' ? '<span class="agx-dim">' + esc(t('agx.sModelVia', 'Runs through Qoder CLI')) + '</span>' : '') + '</div>';
+    }
+    return '<section><h3>' + esc(t('agx.sModel', 'AI model')) + '</h3><p>' + esc(t('agx.sModelText', 'The model every agent uses. Flash and Fast models answer sooner; Max models follow the rules more closely. Rules and loan math stay in code on every model.')) + '</p>' + body + '</section>';
+  }
+  function loadModel() {
+    return api('/api/model').then(function (m) {
+      D.model = m;
+      if (ui.draft && ui.draft.model === undefined) ui.draft.model = m.chosen || '';
+      if (ui.settings) MF.render();
+    }, function () {});
+  }
+
   function saveSettings() {
     var d = ui.draft;
-    var calls = [MF.api.post('/api/schedules', { paused: d.paused, watch_programs: d.watch_programs, reminder_days: d.reminder_days, search_types: d.search_types, include_likely: d.include_likely })];
+    var modelCall = D.model && d.model !== undefined && (d.model || null) !== (D.model.chosen || null)
+      ? MF.api.post('/api/model', { model: d.model || null }, 30000).then(function (m) { D.model = m; })
+      : Promise.resolve();
+    var calls = [modelCall, MF.api.post('/api/schedules', { paused: d.paused, watch_programs: d.watch_programs, reminder_days: d.reminder_days, search_types: d.search_types, include_likely: d.include_likely })];
     JOBS.forEach(function (j) { calls.push(MF.api.post('/api/schedules/' + j[0], d.jobs[j[0]])); });
     return Promise.all(calls).then(function (r) { D.schedules = r[r.length - 1] || D.schedules; return true; });
   }
@@ -316,7 +342,7 @@
       load(false);
       var q = function (s) { return root.querySelector(s); };
       var run = q('#agx-run'); if (run) run.onclick = runNow;
-      var st = q('#agx-settings'); if (st) st.onclick = function () { ui.draft = draftFrom(D.schedules); ui.settings = true; MF.render(); };
+      var st = q('#agx-settings'); if (st) st.onclick = function () { ui.draft = draftFrom(D.schedules); ui.draft.model = D.model ? (D.model.chosen || '') : undefined; ui.settings = true; MF.render(); loadModel(); };
       var form = q('#agx-tell');
       if (form) form.onsubmit = function (e) { e.preventDefault(); var i = q('#agx-tell-in'); tell(i && i.value.trim()); };
       root.querySelectorAll('[data-try]').forEach(function (b) { b.onclick = function () { tell(b.getAttribute('data-try')); }; });
@@ -340,6 +366,7 @@
       var rerender = function () { MF.render(); };
       q('#agx-auto').onchange = function (e) { d.paused = !e.target.checked; rerender(); };
       q('#agx-likely').onchange = function (e) { d.include_likely = e.target.checked; };
+      var ms = q('#agx-model'); if (ms) ms.onchange = function (e) { d.model = e.target.value; };
       q('#agx-watch').onchange = function (e) { d.watch_programs = e.target.checked; };
       JOBS.forEach(function (j) {
         q('#agx-job-' + j[0]).onchange = function (e) { d.jobs[j[0]].enabled = e.target.checked; rerender(); };

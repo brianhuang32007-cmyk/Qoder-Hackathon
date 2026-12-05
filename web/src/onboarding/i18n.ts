@@ -31,9 +31,11 @@ export function tList(key: string): string[] {
 /** Languages on the picker, each written in its own name and script. */
 export const LANGUAGES: { code: string; name: string; speechLang: string; ready: boolean }[] = [
   { code: 'en', name: 'English', speechLang: 'en', ready: true },
+  { code: 'es', name: 'Español', speechLang: 'es', ready: false },
+  { code: 'zh', name: '中文', speechLang: 'zh', ready: false },
+  { code: 'vi', name: 'Tiếng Việt', speechLang: 'vi', ready: false },
+  { code: 'tl', name: 'Filipino', speechLang: 'fil', ready: false },
   { code: 'sw', name: 'Kiswahili', speechLang: 'sw', ready: false },
   { code: 'hi', name: 'हिन्दी', speechLang: 'hi', ready: false },
-  { code: 'es', name: 'Español', speechLang: 'es', ready: false },
-  { code: 'fr', name: 'Français', speechLang: 'fr', ready: false },
   { code: 'ar', name: 'العربية', speechLang: 'ar', ready: false },
 ];

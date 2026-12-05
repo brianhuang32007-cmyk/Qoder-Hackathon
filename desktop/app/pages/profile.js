@@ -26,10 +26,10 @@
     { id: 'limits', label: 'Limits', intro: 'These are rules. Your agent never shows you something that breaks one. When a program does not say, for example it lists no interest rate, it is marked "not stated" instead of guessed.' }
   ];
 
-  var BUSINESS_TYPES = [['food', 'Food or vegetables'], ['retail', 'Small shop'], ['tailoring', 'Tailoring or clothes'], ['farming', 'Farming'], ['repair', 'Repairs'], ['other', 'Something else']];
-  var KINDS = [['grant', 'Grants (not repaid)'], ['microloan', 'Small loans (repaid)'], ['crowdfunded_loan', 'Crowdfunded loans (repaid)'], ['competition', 'Competitions and prizes'], ['savings_group', 'Savings group options'], ['supplier_credit', 'Supplier credit']];
-  var USES = [['stock', 'Buy more stock'], ['equipment', 'Tools or equipment'], ['cold', 'Cold storage'], ['stall', 'A stall or shop space'], ['transport', 'Transport'], ['training', 'Training'], ['hire', 'Hire a helper'], ['repair', 'Fix or replace something']];
-  var RECORDS = [['notebook', 'I write sales in a notebook'], ['phone', 'I keep records on my phone'], ['mpesa', 'My mobile money statements'], ['none', 'I do not keep records yet']];
+  var BUSINESS_TYPES = [['food', 'Food truck or restaurant'], ['retail', 'Retail shop'], ['tailoring', 'Tailoring or alterations'], ['salon', 'Salon'], ['repair', 'Repairs'], ['other', 'Something else']];
+  var KINDS = [['grant', 'Grants (not repaid)'], ['microloan', 'Small loans (repaid)'], ['crowdfunded_loan', 'Crowdfunded loans (repaid)'], ['competition', 'Competitions and prizes'], ['savings_group', 'Lending circle or savings group options'], ['supplier_credit', 'Supplier credit']];
+  var USES = [['stock', 'Buy more stock'], ['equipment', 'Tools or equipment'], ['cold', 'Refrigeration or kitchen equipment'], ['stall', 'A storefront or shop space'], ['transport', 'A vehicle or food truck'], ['training', 'Training'], ['hire', 'Hire a helper'], ['repair', 'Fix or replace something']];
+  var RECORDS = [['notebook', 'A notebook'], ['phone', 'A spreadsheet or app'], ['bank', 'Bank statements'], ['none', 'I do not keep records yet']];
   var SOON = ['Now', 'Within 3 months', 'Later this year', 'Not sure'];
   var CHANNELS = ['In the app', 'SMS', 'WhatsApp'];
 
@@ -94,29 +94,30 @@
     var groups = (p.memberships || []).map(function (m) { return m.name; });
     return section(t('pf_about', 'About your business'), t('pf_about_hint', 'The basics. Rough answers are fine.'),
       grid(2,
-        field('pf-businessName', t('pf_name', 'Business name'), text('profile', 'businessName', p.businessName, 'Amina Fresh Vegetables')) +
+        field('pf-businessName', t('pf_name', 'Business name'), text('profile', 'businessName', p.businessName, 'La Palma Taqueria')) +
         field('pf-businessType', t('pf_type', 'What you sell or do'), select('profile', 'businessType', p.businessType, BUSINESS_TYPES)) +
         field('pf-yearsOperating', t('pf_years', 'How long it has run'), num('profile', 'yearsOperating', p.yearsOperating, '', t('years', 'years'), '3')) +
         field('pf-workers', t('pf_workers', 'People working with you'), num('profile', 'workers', p.workers, '', t('people', 'people'), '1'))
       )) +
-      section(t('pf_where', 'Where'), t('pf_where_hint', 'Many programs only serve one country, region or town.'),
-        grid(3,
-          field('pf-country', t('pf_country', 'Country'), select('profile', 'country', p.country, ['Kenya', 'India', 'Mexico', 'Other'])) +
-          field('pf-region', t('pf_region', 'Region or county'), text('profile', 'region', p.region, 'Western')) +
-          field('pf-town', t('pf_town', 'Town'), text('profile', 'town', p.town, 'Kakamega'))
+      section(t('pf_where', 'Where'), t('pf_where_hint', 'Many programs only serve one city or one neighborhood.'),
+        grid(2,
+          field('pf-country', t('pf_country', 'Country'), select('profile', 'country', p.country || 'United States', [['United States', 'United States'], ['Other', 'Other']])) +
+          field('pf-region', t('pf_region', 'State'), text('profile', 'region', p.region, 'California')) +
+          field('pf-town', t('pf_town', 'City'), text('profile', 'town', p.town, 'San Francisco')) +
+          field('pf-neighborhood', t('pf_neighborhood', 'Neighborhood'), text('profile', 'neighborhood', p.neighborhood, 'Mission District'), t('pf_neighborhood_hint', 'Some programs only serve one neighborhood or commercial corridor.'))
         )) +
       section(t('pf_money', 'Money in and out'), t('pf_money_hint', 'Your agent compares loan payments with what you earn, so a loan never takes too much of your week.'),
         grid(2,
-          field('pf-monthlySales', t('pf_sales', 'Sales in a normal month'), num('profile', 'monthlySales', p.monthlySales, 'KES', '', '48000'), t('pf_sales_hint', 'A rough number is fine.')) +
+          field('pf-monthlySales', t('pf_sales', 'Sales in a normal month'), num('profile', 'monthlySales', p.monthlySales, MF.cur(), '', '28000'), t('pf_sales_hint', 'A rough number is fine.')) +
           field('pf-registered', t('pf_registered', 'Is the business registered?'), select('profile', 'registered', yesNo(p.registered), [['yes', 'Yes'], ['no', 'No'], ['unsure', 'Not sure']]), t('pf_registered_hint', 'Many programs accept businesses that are not registered.'))
         ) +
         '<fieldset class="pf-fieldset"><legend>' + esc(t('pf_access', 'How you handle money')) + '</legend>' + grid(3,
-          check('access', 'hasMobileMoney', 'I use mobile money', p.hasMobileMoney === true) +
-          check('access', 'hasBank', 'I have a bank account', p.hasBank === true)) + '</fieldset>' +
+          check('access', 'hasBank', 'I have a business bank account', p.hasBank === true) +
+          check('access', 'hasMobileMoney', 'I take payments with apps like Zelle, Square or Cash App', p.hasMobileMoney === true)) + '</fieldset>' +
         '<fieldset class="pf-fieldset"><legend>' + esc(t('pf_records', 'Records you keep')) + '</legend>' + grid(2,
           RECORDS.map(function (r) { return check('records', r[0], r[1], (p.records || []).indexOf(r[0]) >= 0); }).join('')) + '</fieldset>') +
-      section(t('pf_groups', 'Groups you belong to'), t('pf_groups_hint', 'Some money only reaches people through a savings group, cooperative or market association. Group loans mean you share responsibility.'),
-        list('profile', 'groups', groups, t('pf_group_ph', 'Kakamega Women Savings Group'), t('pf_add_group', 'Add another group'))) +
+      section(t('pf_groups', 'Groups you belong to'), t('pf_groups_hint', 'Some money only reaches people through a lending circle or savings group, a cooperative or a merchants association. Group loans mean you share responsibility.'),
+        list('profile', 'groups', groups, t('pf_group_ph', 'Mission Merchants Association'), t('pf_add_group', 'Add another group'))) +
       section(t('pf_optional', 'Optional'), t('pf_optional_hint', 'Some programs are only for women, young people or other groups. You can skip this.'),
         grid(2, field('pf-womanOwned', t('pf_woman', 'Is the business owned by a woman?'), select('profile', 'womanOwned', yesNo(p.womanOwned), [['yes', 'Yes'], ['no', 'No'], ['unsure', 'Prefer not to say']]))));
   }
@@ -128,13 +129,13 @@
         grid(2, KINDS.map(function (k) { return check('kinds', k[0], k[1], kinds.indexOf(k[0]) >= 0); }).join(''))) +
       section(t('pf_amount', 'How much and how soon'), '',
         grid(2,
-          field('pf-amountNeeded', t('pf_need', 'Amount you need'), num('profile', 'amountNeeded', p.amountNeeded, 'KES', '', '40000')) +
+          field('pf-amountNeeded', t('pf_need', 'Amount you need'), num('profile', 'amountNeeded', p.amountNeeded, MF.cur(), '', '25000')) +
           field('pf-howSoon', t('pf_soon', 'When you need it'), select('needs', 'howSoon', n.howSoon, SOON)))) +
       section(t('pf_uses', 'What the money is for'), t('pf_uses_hint', 'Tick all that apply. Some programs only fund certain things.'),
         grid(2, USES.map(function (u) { return check('uses', u[0], u[1], (n.uses || []).indexOf(u[0]) >= 0); }).join('')) +
-        grid(1, field('pf-purpose', t('pf_purpose', 'In your own words'), text('profile', 'purpose', p.purpose, t('pf_purpose_ph', 'A cold box so I can sell fish'))))) +
+        grid(1, field('pf-purpose', t('pf_purpose', 'In your own words'), text('profile', 'purpose', p.purpose, t('pf_purpose_ph', 'A commercial kitchen fridge for the truck'))))) +
       section(t('pf_goals', 'Where you want the business to be'), t('pf_goals_hint', 'Your agent uses this to choose your next step.'),
-        grid(1, field('pf-goals', t('pf_goal', 'Your goal for the next year'), long('profile', 'goals', p.goals, t('pf_goal_ph', 'Sell fish as well as vegetables, and hire one helper.'))))) +
+        grid(1, field('pf-goals', t('pf_goal', 'Your goal for the next year'), long('profile', 'goals', p.goals, t('pf_goal_ph', 'Open a second food truck and hire one more cook.'))))) +
       section(t('pf_reach', 'How your agent reaches you'), '',
         grid(2, field('pf-channel', t('pf_channel', 'Send reminders by'), select('needs', 'channel', n.channel, CHANNELS))));
   }
@@ -144,19 +145,19 @@
     return section(t('pf_cost', 'Cost'), t('pf_cost_hint', 'Programs above these are never shown. The real yearly cost includes fees.'),
         grid(2,
           field('pf-maxRate', t('pf_maxrate', 'Highest real yearly cost I will accept'), num('limits', 'maxRate', l.maxRate, '', '% ' + t('per_year', 'a year'), '30')) +
-          field('pf-maxWeekly', t('pf_maxweekly', 'Most I can repay each week'), num('limits', 'maxWeekly', l.maxWeekly, 'KES', '', '2000')) +
-          field('pf-maxAmount', t('pf_maxamount', 'Largest loan I want'), num('limits', 'maxAmount', l.maxAmount, 'KES', '', '50000')))) +
+          field('pf-maxWeekly', t('pf_maxweekly', 'Most I can repay each week'), num('limits', 'maxWeekly', l.maxWeekly, MF.cur(), '', '500')) +
+          field('pf-maxAmount', t('pf_maxamount', 'Largest loan I want'), num('limits', 'maxAmount', l.maxAmount, MF.cur(), '', '25000')))) +
       section(t('pf_risk', 'What I will not put at risk'), '',
         grid(2,
           check('limits', 'noCollateral', 'No loans that need collateral', !!l.noCollateral) +
           check('limits', 'noGuarantor', 'No loans that need a guarantor', !!l.noGuarantor) +
           check('limits', 'noGroupLiability', 'No group loans with shared responsibility', !!l.noGroupLiability) +
-          check('limits', 'noAutoDeduct', 'No automatic deductions from my mobile money', !!l.noAutoDeduct) +
+          check('limits', 'noAutoDeduct', 'No automatic daily or weekly debits from my bank account', !!l.noAutoDeduct) +
           check('limits', 'noPhoneAccess', 'No lenders that want my phone contacts', !!l.noPhoneAccess) +
           check('limits', 'noUpfrontFee', 'No upfront fees (always on)', true))) +
       section(t('pf_who', 'Who and where'), '',
         grid(2,
-          check('limits', 'localOnly', 'Only programs that serve my region', !!l.localOnly) +
+          check('limits', 'localOnly', 'Only programs that serve my city', !!l.localOnly) +
           check('limits', 'myLanguage', 'Only programs in a language I speak', !!l.myLanguage))) +
       section(t('pf_never', 'Never show me'), t('pf_never_hint', 'A program, lender or word to always leave out.'),
         list('limits', 'never', l.never || [], t('pf_never_ph', 'A lender I had a bad experience with'), t('pf_add_never', 'Add another')));
@@ -277,8 +278,8 @@
       if (n.howSoon) lines.push('- Needs it: ' + n.howSoon);
       var rules = [];
       if (l.maxRate) rules.push('real yearly cost at most ' + l.maxRate + '%');
-      if (l.maxWeekly) rules.push('weekly repayment at most KES ' + l.maxWeekly);
-      if (l.maxAmount) rules.push('loan at most KES ' + l.maxAmount);
+      if (l.maxWeekly) rules.push('weekly repayment at most ' + MF.money(l.maxWeekly));
+      if (l.maxAmount) rules.push('loan at most ' + MF.money(l.maxAmount));
       ['noCollateral', 'noGuarantor', 'noGroupLiability', 'noAutoDeduct', 'noPhoneAccess'].forEach(function (k) { if (l[k]) rules.push(k.replace(/^no/, 'no ').replace(/([A-Z])/g, ' $1').toLowerCase()); });
       if ((l.never || []).length) rules.push('never show: ' + l.never.join(', '));
       var extra = (lines.length ? 'Owner funding needs:\n' + lines.join('\n') + '\n' : '') + (rules.length ? 'Owner limits (rules, never break):\n- ' + rules.join('\n- ') + '\n' : '');

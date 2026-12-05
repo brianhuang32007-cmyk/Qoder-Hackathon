@@ -57,17 +57,17 @@
   }
   function rows(r) {
     return [
-      [t('money.inhand', 'Money in your hand'), MF.kes(r.moneyInHand)],
-      [t('money.total', 'Total you pay back'), MF.kes(r.totalRepaid)],
-      [t('money.extra', 'Extra cost'), MF.kes(r.extraCost)],
+      [t('money.inhand', 'Money in your hand'), MF.money(r.moneyInHand)],
+      [t('money.total', 'Total you pay back'), MF.money(r.totalRepaid)],
+      [t('money.extra', 'Extra cost'), MF.money(r.extraCost)],
       [t('money.quoted', 'Quoted rate'), pct(r.quotedYearlyPct) + ' ' + t('money.peryear', 'per year')],
       [t('money.real', 'Real yearly cost'), pct(r.realYearlyPct)],
-      [t('money.payment', 'Payment and how often'), MF.kes(r.payment) + ' ' + t('money.every', 'every') + ' ' + MF.esc(r.freq) + ' x ' + r.paymentsCount],
+      [t('money.payment', 'Payment and how often'), MF.money(r.payment) + ' ' + t('money.every', 'every') + ' ' + MF.esc(r.freq) + ' x ' + r.paymentsCount],
       [t('money.share', 'Share of your weekly sales'), r.shareOfWeeklySales ? pct(r.shareOfWeeklySales) + ' - ' + daysWord(r.shareOfWeeklySales) : t('money.nosales', 'Add your weekly sales to see this')]
     ];
   }
   function speakText(r) {
-    return t('money.speak1', 'You get') + ' ' + MF.kes(r.moneyInHand) + '. ' + t('money.speak2', 'You pay back') + ' ' + MF.kes(r.totalRepaid) + '. ' +
+    return t('money.speak1', 'You get') + ' ' + MF.money(r.moneyInHand) + '. ' + t('money.speak2', 'You pay back') + ' ' + MF.money(r.totalRepaid) + '. ' +
       t('money.speak3', 'The real yearly cost is') + ' ' + pct(r.realYearlyPct) + '. ' + (r.flags || []).join('. ');
   }
   // Text box with the microphone inside its top-right corner, plus a visible label.
@@ -83,7 +83,8 @@
       var q = query(), inp = null, prog = null;
       if (q.id && MF.PROGRAMS) prog = MF.PROGRAMS.filter(function (p) { return p.id === q.id && p.loan; })[0];
       if (!prog) { var lm = loanMatches(); if (lm.length) prog = lm[0].program; }
-      inp = prog ? toInput(prog) : { principal: 10000, upfrontFee: 500, rate: 10, ratePer: 'month', flat: true, months: 3, freq: 'week', weeklySales: weeklySales() };
+      inp = prog ? toInput(prog) : { principal: 10000, upfrontFee: 300, rate: 12, ratePer: 'year', flat: false, months: 24, freq: 'month', weeklySales: weeklySales() };
+      var cur = MF.cur();
       function num(id, label, v) {
         return '<label>' + t('money.' + id, label) + '<input id="' + id + '" type="number" min="0" value="' + MF.esc(v) + '"></label>';
       }
@@ -98,7 +99,7 @@
       var form =
         '<h3>' + t('money.theLoan', 'The loan') + '</h3>' +
         '<div class="cols-3">' +
-          num('principal', 'Amount (KES)', inp.principal) + num('upfrontFee', 'Fee taken at start (KES)', inp.upfrontFee) +
+          num('principal', 'Amount (' + cur + ')', inp.principal) + num('upfrontFee', 'Fee taken at start (' + cur + ')', inp.upfrontFee) +
           num('rate', 'Rate (%)', inp.rate) +
           sel('ratePer', 'Per', [['day', 'day'], ['week', 'week'], ['month', 'month'], ['year', 'year']], inp.ratePer) +
           sel('flat', 'How interest is counted', [['true', 'Flat (on full amount)'], ['false', 'On balance left']], String(inp.flat)) +
@@ -107,7 +108,7 @@
         '<div class="cols-3">' +
           num('months', 'Months', inp.months) +
           sel('freq', 'Payment frequency', [['week', 'Every week'], ['month', 'Every month']], inp.freq) +
-          num('weeklySales', 'Weekly sales (KES)', inp.weeklySales) +
+          num('weeklySales', 'Weekly sales (' + cur + ')', inp.weeklySales) +
         '</div>' +
         '<div class="form-actions"><button class="btn" id="go">' + MF.icon('scale') + ' ' + t('money.check', 'Check the cost') + '</button></div>';
       return MF.backLink('/results', t('nav.find', 'Find')) +
@@ -217,7 +218,7 @@
           }).join('') + '</tbody></table></div>' + SRC(t('agent.terms', 'Cost helper') + ' - ' + t('money.fromText', 'from the text you pasted')) +
           '<div class="r-blue" style="margin-top:24px"><h3>' + MF.icon('help') + ' ' + t('money.ask', 'Ask before you sign') + '</h3><ul>' +
           qs.map(function (q) { return '<li>' + MF.esc(q) + '</li>'; }).join('') + '</ul>' +
-          '<p class="meta">' + t('money.trusted', 'If the contract asks for collateral like land, a phone, or household goods, have a trusted person read it with you before signing.') + '</p>' +
+          '<p class="meta">' + t('money.trusted', 'If the contract asks for collateral, a personal guarantee or a confession of judgment, have a trusted person or advisor read it with you before signing.') + '</p>' +
           '<div class="actions">' + MF.speakBtn(qs.join('. ')) + '</div></div>';
         k.done();
         MF.log && MF.log('Checked loan fine print');
@@ -226,21 +227,21 @@
   });
 
   // ---------- /scam ----------
-  var EXAMPLE = 'CONGRATULATIONS! You have WON the Sample National Youth Grant of KES 150,000. To release your funds, send a processing fee of KES 2,500 to M-Pesa 0700 000 000 within 24 hours. Reply with your M-Pesa PIN to confirm.';
+  var EXAMPLE = 'Congratulations! Your SBA grant of $15,000 is approved. Pay the $250 processing fee by gift card or Zelle today to release your funds.';
   MF.page('/scam', {
     title: 'Is this real?', nav: true, auth: true,
     render: function () {
       var input = textBox('scamtext', t('money.msgLabel', 'The message'), 6, t('money.pasteMsg', 'Paste the message here')) +
         '<div class="form-actions"><button class="btn" id="go">' + MF.icon('shield') + ' ' + t('money.checkBtn', 'Check') + '</button>' +
         '<button class="btn ghost" id="ex">' + MF.icon('doc') + ' ' + t('money.tryEx', 'Try an example') + '</button></div>';
-      var signs = ['You must pay a fee to get a grant.', 'You "won" something you never entered.', 'They rush you to answer today.', 'They ask for your PIN or password.'];
+      var signs = ['You must pay a fee to get a grant.', 'You "won" something you never applied for.', 'They rush you to answer today.', 'They want payment by gift card, Zelle or wire.', 'They ask for your PIN, password or bank login.'];
       return MF.backLink('/home', t('nav_dashboard', 'Dashboard')) +
         MF.pageHead(t('money.scamT', 'Is this real?'), t('money.scamDesc', 'Paste a message about a grant or loan. Your agent checks it for scam signs.'),
           MF.speakBtn(t('money.scamHelp', 'Paste a message about a grant or loan, then press Check.'))) +
         MF.section(t('money.theMsg', 'The message'), input) +
         MF.section(t('money.yourResult', 'Your result'), '<div id="out"><div class="empty">' + t('money.scamEmpty', 'Your result will show here.') + '</div></div>') +
         MF.section(t('money.signs', 'Warning signs to look for'), '<ul>' + signs.map(function (s) { return '<li>' + MF.esc(t(s, s)) + '</li>'; }).join('') + '</ul>' +
-          '<p class="meta">' + t('money.neverPin', 'A real grant never asks you to pay to receive it. Never share your PIN.') + '</p>', null, 'tint');
+          '<p class="meta">' + t('money.neverPin', 'A real grant never asks you to pay to receive it. Never share your PIN, password or bank login.') + '</p>', null, 'tint');
     },
     mount: function (root) {
       var k = keep(root);
@@ -250,7 +251,7 @@
         if (!ta.value.trim()) { MF.toast(t('money.needMsg', 'Please paste or say the message first')); return; }
         var r = MF.scam(ta.value);
         var map = {
-          suspicious: ['r-red', MF.icon('x') + ' ' + t('money.susp', 'Suspicious'), t('money.doSusp', 'Do not pay any fee and never share your PIN or password. Real grants do not charge to release money. Report the number to your mobile money provider.')],
+          suspicious: ['r-red', MF.icon('x') + ' ' + t('money.susp', 'Suspicious'), t('money.doSusp', 'Do not pay any fee and never share your PIN, password or bank login. Real grants do not charge to release money. If you already paid, call your bank or payment app right away and report the message.')],
           unverified: ['r-yellow', MF.icon('warn') + ' ' + t('money.unver', 'Not checked yet'), t('money.doUnver', 'Call the provider using a phone number from their official office, not from this message. Do not pay anything until you are sure.')],
           looks_ok: ['r-green', MF.icon('check') + ' ' + t('money.ok', 'Looks OK'), t('money.doOk', 'No warning signs found. Still confirm with the provider office before sharing documents.')]
         };

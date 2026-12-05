@@ -18,7 +18,7 @@
   function qs() { return new URLSearchParams(location.hash.split('?')[1] || ''); }
   function arr(x) { return Array.isArray(x) ? x : (x && typeof x === 'object' ? Object.keys(x).map(function (k) { return x[k]; }) : []); }
   function feeOf(p) {
-    if (p.loan && p.loan.upfrontFee > 0) return 'KES ' + p.loan.upfrontFee;
+    if (p.loan && p.loan.upfrontFee > 0) return MF.money(p.loan.upfrontFee);
     var d = (p.requiredDocuments || []).filter(function (x) { return /fee|upfront|pay/i.test(x); });
     return d.length ? d[0] : null;
   }
@@ -31,6 +31,9 @@
     if (p.loan && p.loan.ratePer === 'month') r.push('Rate is per month (' + p.loan.rate + '% a month).');
     if (p.loan && /not stated/i.test(p.loan.lateFee + ' ' + p.loan.earlyRepay)) r.push('Some loan terms are not stated.');
     if (/anyone|one day|guarantee/i.test(p.story || '')) r.push('Promises money fast or to anyone.');
+    var txt = [p.story || '', p.name || ''].concat((p.rules || []).map(function (x) { return x.text || ''; })).join(' ');
+    if ((p.loan && p.loan.factorRate) || /factor rate/i.test(txt)) r.push('Uses a factor rate' + (p.loan && p.loan.factorRate ? ' (' + p.loan.factorRate + ')' : '') + ' instead of a yearly rate, so the real cost is hidden.');
+    if ((p.loan && p.loan.freq === 'day') || /daily (ach|debit)/i.test(txt)) r.push('Repaid by daily debits from the business bank account.');
     return r;
   }
 

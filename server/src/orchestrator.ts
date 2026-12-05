@@ -18,6 +18,8 @@ import { agentChat, detectIntent, type AgentChatOutput } from './agents/profile/
 import { finePrintAgent, termsAgent } from './agents/terms';
 import { trustAgent } from './agents/trust';
 import type { AgentContext, AgentModule, FinePrintOutput, MatchingAgentOutput, ProfileAgentOutput, ScamCheckOutput, TermsAgentOutput } from './agents/types';
+import { analyzeLoan } from './lib/loanMath';
+import { fmtMoney } from './lib/money';
 import { chat, isMockMode } from './lib/model';
 import { emit } from './lib/events';
 import * as ownersStore from './lib/owners';
@@ -145,7 +147,7 @@ export function confirmAndMatch(profile: OwnerProfile, confirmed: boolean, opts:
     const found = await step(run_id, matchingAgent, { profile, programs }, profile.languages?.[0] ?? 'en', opts);
     const matches = prefs.include_likely ? found.matches : found.matches.filter((m) => m.status === 'qualifies').map((m, i) => ({ ...m, rank: i + 1 }));
     const follow_up_questions = found.follow_up_questions;
-    const matchedLoans = programs.filter((p) => p.interest_rate && matches.some((m) => m.program_id === p.id));
+    const matchedLoans = programs.filter((p) => (p.type === 'microloan' || p.type === 'crowdfunded_loan') && matches.some((m) => m.program_id === p.id));
     const terms = await step(run_id, termsAgent, { profile, programs: matchedLoans }, profile.languages?.[0] ?? 'en', opts);
     return { matches, follow_up_questions, terms };
   });
@@ -181,7 +183,7 @@ export function agentChatTurn(messages: ChatTurn[], profile: DraftOwnerProfile |
       const m = await step(run_id, matchingAgent, { profile: usable, programs }, language, opts);
       facts.matches = m.matches.map((match) => ({ match, program: programs.find((p) => p.id === match.program_id)! }));
       if (intent === 'cost') {
-        const loans = programs.filter((p) => p.interest_rate && m.matches.some((x) => x.program_id === p.id));
+        const loans = programs.filter((p) => (p.type === 'microloan' || p.type === 'crowdfunded_loan') && m.matches.some((x) => x.program_id === p.id));
         facts.terms = await step(run_id, termsAgent, { profile: usable, programs: loans }, language, opts);
       }
     }
@@ -195,15 +197,20 @@ export function agentChatTurn(messages: ChatTurn[], profile: DraftOwnerProfile |
 function termsText(p: import('./types').StoredProgram, amount: number): string {
   const lines: string[] = [`${p.name} by ${p.provider}.`];
   if (p.interest_rate && p.repayment_term) {
-    lines.push(`Loan amount: ${p.currency} ${amount.toLocaleString('en-US')}.`);
+    lines.push(`Loan amount: ${fmtMoney(amount, p.currency)}.`);
     lines.push(`Interest: ${p.interest_rate.rate}% per ${p.interest_rate.period}, ${p.interest_rate.method === 'flat' ? 'flat on the full amount' : 'on a reducing balance'}.`);
-    for (const f of p.fees) lines.push(`${f.name} of ${p.currency} ${f.amount ?? 0}${f.timing === 'deducted_upfront' ? ' deducted from your loan before you receive it' : ' paid at signing'}.`);
-    const unit = p.repayment_term.frequency === 'weekly' ? 'weeks' : 'months';
-    lines.push(`Repayment: ${p.repayment_term.payment_count} ${p.repayment_term.frequency} payments over ${p.repayment_term.payment_count} ${unit}.`);
+    for (const f of p.fees) lines.push(`${f.name} of ${fmtMoney(f.amount ?? 0, p.currency)}${f.timing === 'deducted_upfront' ? ' taken out of the loan before you receive it' : ' paid at signing'}.`);
+    // The payment comes from the loan math in code, stated first so the reader never mistakes a penalty for it.
+    const a = analyzeLoan({ principal: amount, rate: p.interest_rate, term: p.repayment_term, fees: p.fees });
+    const unit = p.repayment_term.frequency === 'weekly' ? 'week' : 'month';
+    lines.push(`Repay ${fmtMoney(a.payment_amount, p.currency)} every ${unit} for ${p.repayment_term.payment_count} ${unit}s.`);
     if (p.late_payment) lines.push(`Late payment: ${p.late_payment}.`);
     if (p.early_repayment) lines.push(`Early repayment: ${p.early_repayment}.`);
+  } else if (p.type === 'microloan' || p.type === 'crowdfunded_loan') {
+    lines.push(`This is a loan: money that must be repaid. Amount: ${fmtMoney(p.amount_min, p.currency)} to ${fmtMoney(p.amount_max, p.currency)}.`);
+    lines.push('The interest rate and repayment term are not stated in the program\u2019s published terms.');
   } else {
-    lines.push(`This is a ${p.type === 'grant' ? 'grant: money that is not repaid' : 'prize competition'}. Amount: ${p.currency} ${p.amount_min.toLocaleString('en-US')} to ${p.amount_max.toLocaleString('en-US')}.`);
+    lines.push(`This is a ${p.type === 'grant' ? 'grant: money that is not repaid' : 'prize competition'}. Amount: ${fmtMoney(p.amount_min, p.currency)} to ${fmtMoney(p.amount_max, p.currency)}.`);
   }
   return lines.join('\n');
 }
@@ -234,12 +241,14 @@ export function reviewProgram(profile: OwnerProfile, program_id: string, amount_
     const lang = profile.languages?.[0] ?? 'en';
     const amount = Math.min(Math.max(amount_local ?? profile.amount_needed ?? program.amount_min, program.amount_min), program.amount_max);
     const eligibility = await step(run_id, eligibilityAgent, { profile, program }, lang, opts);
-    const terms = program.interest_rate ? (await step(run_id, termsAgent, { profile, programs: [program], amount_local: amount }, lang, opts))[0] ?? null : null;
+    const isLoan = program.type === 'microloan' || program.type === 'crowdfunded_loan';
+    const terms = isLoan ? (await step(run_id, termsAgent, { profile, programs: [program], amount_local: amount }, lang, opts))[0] ?? null : null;
     const text = termsText(program, amount);
     const fine_print = program.interest_rate ? await step(run_id, finePrintAgent, { text, local_currency: program.currency, language: lang, monthly_sales_local: profile.monthly_sales_local ?? null }, lang, opts) : null;
     const days = program.deadline ? Math.ceil((new Date(program.deadline + 'T23:59:59').getTime() - Date.now()) / 86400000) : null;
     const questions = [
       ...(fine_print?.questions_to_ask ?? []),
+      ...(isLoan && !program.interest_rate ? ['What is the interest rate for a whole year, and what fees do you charge?', 'How much is each payment, how often, and for how long?'] : []),
       ...eligibility.rules.filter((r) => r.result === 'unknown').map((r) => `Do I meet this rule: "${r.text}"?`),
       program.apply_route === 'field_partner' ? `Which ${program.field_partner_name ?? 'partner'} office near me handles this, and what are its hours?` : 'Where exactly do I send the application?',
     ];
@@ -250,7 +259,7 @@ export function reviewProgram(profile: OwnerProfile, program_id: string, amount_
       terms,
       fine_print,
       terms_text: text,
-      trust: { rating: program.trust_rating, note: program.trust_rating === 'verified' ? 'Checked: listed on the provider\u2019s own site (sample data).' : 'Not verified yet. Do not pay anything to apply.' },
+      trust: { rating: program.trust_rating, note: program.trust_rating === 'verified' ? (program.is_real ? `Checked against the program\u2019s official page on ${program.last_verified}.` : 'Checked: listed on the provider\u2019s own site (sample data).') : 'Not verified yet. Do not pay anything to apply.' },
       documents: program.required_documents.map((item) => ({ item })),
       apply: { route: program.apply_route, partner: program.field_partner_name, link: program.application_link },
       deadline: { date: program.deadline, days_left: days },

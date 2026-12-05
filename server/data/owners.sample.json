@@ -1,94 +1,106 @@
 [
   {
     "owner_id": "o1",
-    "display_name": "Amina",
-    "phone": "+254 700 111 001",
+    "display_name": "Maria Lopez",
+    "phone": "+1 415 555 0101",
     "language": "en",
-    "tagline": "Amina's Vegetables, Kakamega",
+    "tagline": "La Palma Taqueria, Mission District",
     "profile": {
       "id": "profile-o1",
       "owner_id": "o1",
-      "country": "KE",
-      "region": "Western",
-      "town": "Kakamega",
-      "business_type": "food_stall",
-      "years_operating": 6,
-      "is_registered": false,
-      "monthly_sales_local": 30000,
-      "local_currency": "KES",
-      "worker_count": 1,
-      "amount_needed": 20000,
-      "purpose": "Buy more stock and a cool box",
-      "has_bank_account": false,
+      "country": "US",
+      "region": "California",
+      "town": "San Francisco",
+      "neighborhood": "Mission District",
+      "business_type": "food_truck",
+      "years_operating": 4,
+      "is_registered": true,
+      "monthly_sales_local": 28000,
+      "local_currency": "USD",
+      "worker_count": 2,
+      "amount_needed": 25000,
+      "purpose": "A commercial kitchen fridge and equipment for a second food truck",
+      "has_bank_account": true,
       "has_mobile_money": true,
       "languages": [
-        "en"
+        "en",
+        "es"
       ],
       "optional_traits": {
         "gender": "woman"
       },
       "uncertain_fields": [],
-      "updated_at": "2026-12-05T03:44:38.095Z",
-      "memberships": [],
-      "goals": "Sell more vegetables every week"
+      "updated_at": "2026-12-05T04:29:07.617Z",
+      "memberships": [
+        {
+          "group_type": "association",
+          "name": "Mission Merchants Association",
+          "borrows_through_it": false
+        }
+      ],
+      "goals": "Open a second food truck"
     }
   },
   {
     "owner_id": "o2",
-    "display_name": "Joseph",
-    "phone": "+254 700 111 002",
+    "display_name": "Kevin Tran",
+    "phone": "+1 415 555 0102",
     "language": "en",
-    "tagline": "Joseph Kiosk, Nairobi",
+    "tagline": "Sunset Spokes, Outer Sunset",
     "profile": {
       "id": "profile-o2",
       "owner_id": "o2",
-      "country": "KE",
-      "region": "Nairobi",
-      "town": "Nairobi",
-      "business_type": "small_shop",
-      "years_operating": 1,
+      "country": "US",
+      "region": "California",
+      "town": "San Francisco",
+      "neighborhood": "Outer Sunset",
+      "business_type": "repair_shop",
+      "years_operating": 1.5,
       "is_registered": true,
-      "monthly_sales_local": 60000,
-      "local_currency": "KES",
-      "worker_count": 0,
-      "amount_needed": 50000,
-      "purpose": "Restock and add a fridge",
+      "monthly_sales_local": 9000,
+      "local_currency": "USD",
+      "worker_count": 1,
+      "amount_needed": 8000,
+      "purpose": "Tools and parts inventory",
       "has_bank_account": true,
       "has_mobile_money": true,
       "languages": [
-        "en"
+        "en",
+        "vi"
       ],
       "optional_traits": {},
       "uncertain_fields": [],
-      "updated_at": "2026-12-05T03:44:38.095Z",
+      "updated_at": "2026-12-05T04:29:07.617Z",
       "memberships": [],
-      "goals": "Open a second kiosk"
+      "goals": "Fix more bikes each week and stock parts"
     }
   },
   {
     "owner_id": "o3",
-    "display_name": "Grace",
-    "phone": "+254 700 111 003",
+    "display_name": "Grace Chen",
+    "phone": "+1 415 555 0103",
     "language": "en",
-    "tagline": "Grace's Fish, Kisumu",
+    "tagline": "Golden Thread Alterations, Chinatown",
     "profile": {
       "id": "profile-o3",
       "owner_id": "o3",
-      "country": "KE",
-      "region": "Kisumu",
-      "town": "Kisumu",
-      "business_type": "food_stall",
-      "years_operating": 4,
+      "country": "US",
+      "region": "California",
+      "town": "San Francisco",
+      "neighborhood": "Chinatown",
+      "business_type": "tailor",
+      "years_operating": 12,
       "is_registered": null,
-      "monthly_sales_local": 25000,
-      "local_currency": "KES",
-      "worker_count": 1,
-      "amount_needed": 30000,
-      "purpose": "Buy a freezer",
-      "has_bank_account": false,
-      "has_mobile_money": true,
+      "monthly_sales_local": 6500,
+      "local_currency": "USD",
+      "worker_count": 0,
+      "amount_needed": 5000,
+      "purpose": "Two industrial sewing machines",
+      "has_bank_account": true,
+      "has_mobile_money": false,
       "languages": [
-        "en"
+        "en",
+        "zh"
       ],
       "optional_traits": {
         "gender": "woman"
@@ -96,15 +108,15 @@
       "uncertain_fields": [
         "is_registered"
       ],
-      "updated_at": "2026-12-05T03:44:38.095Z",
+      "updated_at": "2026-12-05T04:29:07.617Z",
       "memberships": [
         {
           "group_type": "savings_group",
-          "name": "Sample Lakeside Savings Group",
+          "name": "Chinatown Lending Circle",
           "borrows_through_it": true
         }
       ],
-      "goals": "Keep fish fresh longer"
+      "goals": "Take on more alteration orders"
     }
   }
 ]

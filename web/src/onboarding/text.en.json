@@ -28,24 +28,48 @@
   },
   "welcome": {
     "heroTitle": "Your own agent for finding money to grow your business.",
-    "heroSub": "It learns your business, finds grants and loans you actually qualify for, checks the fine print, and helps you apply. It works for you, not for a bank or any organization.",
+    "heroSub": "It learns your business, finds grants and loans you actually qualify for, checks the fine print, and helps you apply. It works for you, not for a lender or any organization.",
     "create": "Create my agent",
     "signIn": "I already have an account",
     "sample": "Or try a sample owner",
     "sampleNote": "Made-up example profiles, so you can look around without typing.",
     "doesTitle": "What your agent does for you",
     "does": {
-      "find": { "title": "Finds money you can get", "body": "Grants, small loans, and crowdfunded loans such as Kiva. Each one is clearly labeled grant or loan, with the reason you qualify." },
-      "cost": { "title": "Shows the real cost", "body": "\"What this really says\": every term of a loan turned into a plain number, with traps flagged before you sign." },
-      "scam": { "title": "Spots scams", "body": "\"Is this real?\": forward a message or photograph a flyer. A real grant never asks you to pay a fee first." },
-      "papers": { "title": "Gets your papers ready", "body": "Tells you exactly where to apply and drafts the application from what you told it. You check it and send it yourself." },
-      "watch": { "title": "Keeps watch", "body": "Reminds you before deadlines and tells you when a new program fits your business." }
+      "find": {
+        "title": "Finds money you can get",
+        "body": "Grants, small-business loans, 0% crowdfunded loans and pitch prizes. Each one is clearly labeled grant or loan, with the reason you qualify."
+      },
+      "cost": {
+        "title": "Shows the real cost",
+        "body": "\"What this really says\": every term of a loan turned into a plain number, with traps flagged before you sign."
+      },
+      "scam": {
+        "title": "Spots scams",
+        "body": "\"Is this real?\": forward a text or email. A real grant never asks for a fee, a gift card or a Zelle payment first."
+      },
+      "papers": {
+        "title": "Gets your papers ready",
+        "body": "Tells you exactly where to apply and drafts the application from what you told it. You check it and send it yourself."
+      },
+      "watch": {
+        "title": "Keeps watch",
+        "body": "Reminds you before deadlines and tells you when a new program fits your business."
+      }
     },
     "howTitle": "How it works",
     "how": {
-      "one": { "title": "Tell your agent about your business", "body": "By typing or speaking, one short question at a time. Rough answers and \"I don't know\" are fine." },
-      "two": { "title": "See what you qualify for, and why", "body": "Every match links to the program's own rules, so you or someone you trust can check it." },
-      "three": { "title": "Check the cost, then decide", "body": "Your agent compares options side by side. You choose, and you apply." }
+      "one": {
+        "title": "Tell your agent about your business",
+        "body": "By typing or speaking, one short question at a time. Rough answers and \"I don't know\" are fine."
+      },
+      "two": {
+        "title": "See what you qualify for, and why",
+        "body": "Every match links to the program's own rules, so you or someone you trust can check it."
+      },
+      "three": {
+        "title": "Check the cost, then decide",
+        "body": "Your agent compares options side by side. You choose, and you apply."
+      }
     },
     "promiseTitle": "Your agent works only for you",
     "promise": {
@@ -55,22 +79,34 @@
       "advice": "It compares options and explains them. It does not give financial advice."
     },
     "groupsTitle": "Part of a group?",
-    "groupsBody": "If you belong to a cooperative, savings group, or market association, your agent takes that into account. Some funding reaches people only through a group. The agent still works for you, not for the group.",
+    "groupsBody": "If you belong to a lending circle, cooperative, or merchants association, your agent takes that into account. Some funding reaches people only through a group. The agent still works for you, not for the group.",
     "whyTitle": "Why this matters",
     "why": {
-      "one": { "figure": "90%+", "body": "of all firms worldwide are micro, small, and medium businesses, with about 70% of jobs.", "source": "Source: IFC" },
-      "two": { "figure": "$5.7 trillion", "body": "is how short these businesses are in financing across developing and emerging economies.", "source": "Source: IFC and World Bank, MSME Finance Gap report, 2025" },
-      "three": { "figure": "About 96%", "body": "of loans made through Kiva are repaid. The average loan is around $410.", "source": "Source: Kiva" }
+      "one": {
+        "figure": "90%+",
+        "body": "of all businesses worldwide are micro, small, and medium businesses, with about 70% of jobs.",
+        "source": "Source: IFC"
+      },
+      "two": {
+        "figure": "$5.7 trillion",
+        "body": "is how short small businesses are in financing in developing and emerging economies alone.",
+        "source": "Source: IFC and World Bank, MSME Finance Gap report, 2025"
+      },
+      "three": {
+        "figure": "About 96%",
+        "body": "of small loans made through Kiva are repaid. Small amounts, paid back.",
+        "source": "Source: Kiva"
+      }
     },
     "whyLine": "The money is not the missing piece. The connection is.",
-    "footer": "Programs shown are sample data, not real offers. MicroFind compares options and explains terms. It is not financial or legal advice.",
+    "footer": "This is a demo set in San Francisco. Programs shown are made-up sample data, not real offers. This tool compares options and explains terms. It is not financial or legal advice.",
     "reset": "Reset this app"
   },
   "auth": {
     "signInTitle": "Welcome back",
     "signInLead": "Sign in to see what your agent has found.",
     "contact": "Phone number or email",
-    "contactPlaceholder": "+254 7XX XXX XXX or you@example.com",
+    "contactPlaceholder": "(415) 555-0123 or you@example.com",
     "password": "Password",
     "signInButton": "Sign in",
     "forgot": "Forgot password?",
@@ -122,12 +158,12 @@
     },
     "location": {
       "title": "Where is your business?",
-      "lead": "Many programs only serve certain countries, regions, or towns.",
+      "lead": "Many programs only serve certain cities or neighborhoods.",
       "country": "Country",
       "otherCountry": "Which country?",
-      "currency": "Which money do you use? (for example KES, UGX, USD)",
-      "region": "Region or county",
-      "town": "Town or village"
+      "currency": "Which money do you use? (for example USD)",
+      "region": "State",
+      "town": "City and neighborhood"
     },
     "businessType": {
       "title": "What kind of business do you run?",
@@ -158,18 +194,18 @@
       "lead": "Your agent uses this to find programs of the right size.",
       "amount": "Amount in {currency}",
       "purpose": "What is it for?",
-      "purposePlaceholder": "For example: a cold box so I can sell fish",
+      "purposePlaceholder": "For example: a commercial fridge for my food truck",
       "when": "How soon do you need it?"
     },
     "access": {
       "title": "How do you handle money?",
-      "lead": "Some programs pay out by bank, others by mobile money.",
+      "lead": "Some programs pay out to a business bank account.",
       "bank": "Do you have a bank account?",
-      "mobile": "Do you use mobile money?"
+      "mobile": "Do you take card or app payments (Square, Venmo, Zelle)?"
     },
     "groups": {
       "title": "Do you belong to any groups?",
-      "lead": "Some funding reaches people only through a group. Group loans can also mean sharing responsibility if someone cannot pay, and your agent will explain that. Pick all that apply.",
+      "lead": "Some funding reaches people through a group, like a lending circle or merchants association. Group loans can mean sharing responsibility, and your agent will explain that. Pick all that apply.",
       "groupName": "Name of your group",
       "groupNamePlaceholder": "Optional",
       "borrows": "Do you borrow money through any of these groups?"
@@ -177,7 +213,7 @@
     "goals": {
       "title": "What would you like your business to do next?",
       "lead": "In your own words. Your agent keeps this in mind when it looks for programs.",
-      "placeholder": "For example: stock fish as well as vegetables, and hire my cousin"
+      "placeholder": "For example: run a second truck at weekend markets"
     },
     "traits": {
       "title": "A few optional questions",
@@ -255,27 +291,22 @@
     }
   },
   "country": {
-    "KE": "Kenya",
-    "IN": "India",
-    "MX": "Mexico",
+    "US": "United States",
     "other": "Somewhere else"
   },
   "business_type": {
-    "vegetable_seller": "Vegetable seller",
-    "fruit_seller": "Fruit seller",
-    "fish_seller": "Fish seller",
-    "food_stall": "Food stall or kiosk",
-    "small_shop": "Small shop",
-    "tailor": "Tailor",
-    "hair_salon": "Hair salon or barber",
+    "food_truck": "Food truck or cart",
+    "restaurant": "Restaurant or cafe",
+    "retail_shop": "Shop or store",
+    "salon": "Salon or barber",
     "repair_shop": "Repair shop",
-    "farm": "Farm",
+    "tailor": "Tailoring and alterations",
     "other": "Something else"
   },
   "group": {
     "cooperative": "Cooperative",
-    "savings_group": "Savings group (chama, ROSCA)",
-    "association": "Market or trade association",
+    "savings_group": "Lending circle or savings group",
+    "association": "Merchants or neighborhood association",
     "other": "Another group"
   },
   "needBy": {
@@ -302,5 +333,9 @@
     "over_55": "Over 55",
     "prefer_not_to_say": "Prefer not to say"
   },
-  "agentIdeas": ["My helper", "Money helper", "Business buddy"]
+  "agentIdeas": [
+    "My helper",
+    "Money helper",
+    "Business buddy"
+  ]
 }

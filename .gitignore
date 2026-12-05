@@ -23,3 +23,4 @@ coverage/
 server/data/runs.jsonl
 server/data/state.json
 server/data/schedules.json
+server/data/model.json

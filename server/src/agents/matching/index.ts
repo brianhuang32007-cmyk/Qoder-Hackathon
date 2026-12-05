@@ -15,7 +15,9 @@ const TYPE_ORDER: Record<string, number> = { grant: 0, competition: 1, microloan
 
 /** Real yearly cost at the program's largest amount, for "lowest-cost loans first". */
 function realCost(p: StoredProgram): number {
-  if (!p.interest_rate || !p.repayment_term) return 0;
+  if (p.type === 'grant' || p.type === 'competition') return 0;
+  // A loan whose cost is not stated ranks after loans whose cost is known.
+  if (!p.interest_rate || !p.repayment_term) return Number.POSITIVE_INFINITY;
   return analyzeLoan({ principal: p.amount_max, rate: p.interest_rate, term: p.repayment_term, fees: p.fees }).real_yearly_percent;
 }
 
@@ -53,8 +55,8 @@ export const matchingAgent: AgentModule<MatchingAgentInput, MatchingAgentOutput>
       const t = TYPE_ORDER[a.program.type] - TYPE_ORDER[b.program.type];
       if (t) return t;
       if (TYPE_ORDER[a.program.type] === 2) {
-        const c = realCost(a.program) - realCost(b.program);
-        if (c) return c;
+        const ca = realCost(a.program), cb = realCost(b.program);
+        if (ca !== cb) return ca === Infinity ? 1 : cb === Infinity ? -1 : ca - cb;
       }
       if (a.status !== b.status) return a.status === 'qualifies' ? -1 : 1;
       return (a.program.deadline ?? '9999').localeCompare(b.program.deadline ?? '9999');

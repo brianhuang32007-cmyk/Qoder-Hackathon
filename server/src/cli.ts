@@ -20,6 +20,7 @@ import readline from 'node:readline/promises';
 import type { ChatTurn, RunLog } from '@gff/shared';
 import { CASES, sample, type EvalCase } from './eval/cases';
 import { chat, modelConfig } from './lib/model';
+import { fmtMoney } from './lib/money';
 import * as store from './lib/store';
 import { confirmAndMatch, finePrint, profileTurn, scamCheck } from './orchestrator';
 import type { DraftOwnerProfile, OwnerProfile } from './types';
@@ -47,7 +48,7 @@ const c = {
   yellow: (s: string) => `\x1b[33m${s}\x1b[0m`,
 };
 const out = (data: unknown, human: () => void) => (JSON_OUT ? console.log(JSON.stringify(data, null, 2)) : human());
-const money = (n: number | null | undefined, cur = '') => (n === null || n === undefined ? 'Not stated' : `${cur} ${Math.round(n).toLocaleString('en-US')}`.trim());
+const money = (n: number | null | undefined, cur = 'USD') => fmtMoney(n, cur);
 const onStep = (s: RunLog) => {
   if (JSON_OUT) return;
   const status = s.status === 'done' ? c.green('done') : s.status === 'failed' ? c.yellow('retry') : c.red(s.status);
@@ -59,7 +60,7 @@ const runOpts = { fast: true, onStep };
 
 async function status() {
   const cfg = modelConfig();
-  const result: Record<string, unknown> = { mode: cfg.mock ? 'mock' : 'live', model_server: cfg.baseUrl || null, model: cfg.model || null, vision_model: cfg.visionModel || null, api_key_set: cfg.hasKey };
+  const result: Record<string, unknown> = { mode: cfg.mock ? 'mock' : 'live', provider: cfg.provider, model_server: cfg.baseUrl || null, model: cfg.model || null, vision_model: cfg.visionModel || null, api_key_set: cfg.hasKey };
   if (!cfg.mock) {
     try {
       const r = await chat({ messages: [{ role: 'user', content: 'Reply with only the JSON object {"ok": true}.' }], json: true, max_tokens: 20 });
@@ -71,13 +72,13 @@ async function status() {
   out(result, () => {
     console.log(c.bold('MicroFind agent system'));
     console.log(`  Mode:          ${cfg.mock ? c.yellow('mock (no model configured, built-in answers)') : c.green('live')}`);
-    console.log(`  Model server:  ${cfg.baseUrl || '-'}`);
+    console.log(`  Model server:  ${cfg.provider === 'qoder' ? 'Qoder CLI (qodercli)' : cfg.baseUrl || '-'}`);
     console.log(`  Model:         ${cfg.model || '-'}`);
     console.log(`  Vision model:  ${cfg.visionModel || '-'}`);
-    console.log(`  API key:       ${cfg.hasKey ? 'set' : 'not set (fine for local servers)'}`);
+    console.log(`  API key:       ${cfg.provider === 'qoder' ? 'not needed (uses the signed-in Qoder account)' : cfg.hasKey ? 'set' : 'not set (fine for local servers)'}`);
     const ping = result.ping as { ok: boolean; ms?: number; error?: string } | undefined;
     if (ping) console.log(`  Ping:          ${ping.ok ? c.green(`ok in ${ping.ms}ms`) : c.red(ping.error ?? 'failed')}`);
-    if (cfg.mock) console.log(c.dim('\n  To go live, set MODEL_BASE_URL and MODEL_NAME in .env (see .env.example).'));
+    if (cfg.mock) console.log(c.dim('\n  To go live, set MODEL_PROVIDER=qoder (or MODEL_BASE_URL and MODEL_NAME) in .env (see .env.example).'));
   });
 }
 

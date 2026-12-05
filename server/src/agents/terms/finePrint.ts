@@ -14,6 +14,7 @@ import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import { CHECKLIST_ITEM_CODES, type ChecklistItemCode, type ClearTermsLine, type Fee, type PaymentFrequency, type RatePeriod, type TrapFlagCode } from '@gff/shared';
 import { chatJson } from '../../lib/json';
+import { fmtMoney as moneyFmt } from '../../lib/money';
 import { analyzeLoan, irr, PAYMENTS_PER_YEAR, weeklyEquivalent } from '../../lib/loanMath';
 import type { AgentModule, FinePrintInput, FinePrintOutput } from '../types';
 import { finePrintPrompt } from './prompt';
@@ -86,8 +87,8 @@ const MONEY = String.raw`(?:KES|KSh|Ksh|Kshs|INR|Rs\.?|MXN|USD|\$)?\s?([\d][\d,]
 const KEYWORDS: Record<QuoteItem, RegExp> = {
   late_payment: /\b(late|penalt|overdue|arrears|missed payment)/i,
   early_repayment: /\b(early|prepay|pay off|repay before|before the end)/i,
-  collateral_risk: /\b(collateral|guarantor|security|logbook|title deed|household items|group (guarantee|responsib)|repossess)/i,
-  automatic_deductions: /\b(automatic(ally)?\s+deduct|auto-?debit|deduct(ed)?\s+(directly\s+)?from your)/i,
+  collateral_risk: /\b(collateral|guarantor|personal guarantee|confession of judgment|lien|UCC|security|logbook|title deed|household items|group (guarantee|responsib)|repossess)/i,
+  automatic_deductions: /\b(automatic(ally)?\s+deduct|auto-?debit|ACH|direct debit|debit(ed)?\s+(directly\s+)?from your|deduct(ed)?\s+(directly\s+)?from your (bank|account|mobile))/i,
   phone_data_access: /\b(contacts|phone ?book|your messages|sms|photos|access to your phone|call log)/i,
   rate_changes: /\b(variable|may change|subject to change|can (be )?(increase|raise|change)|fixed rate|rate is fixed)/i,
   renewal_rollover: /\b(roll ?over|renew|top[- ]?up|extend|extension)/i,
@@ -102,7 +103,7 @@ export function ruleBasedRead(text: string, localCurrency: string): Extraction {
   const currencyHit = text.match(/\b(KES|KSh|Ksh|Kshs|INR|Rs|MXN|USD)\b|\$/);
   const currency = currencyHit ? ({ KSh: 'KES', Ksh: 'KES', Kshs: 'KES', Rs: 'INR', $: 'USD' } as Record<string, string>)[currencyHit[0]] ?? currencyHit[0] : localCurrency;
 
-  const borrowS = find(/\b(borrow|loan of|loan amount|principal|you (will )?(get|receive) (KES|KSh|Ksh|Rs|MXN|USD|\$)|get (KES|KSh|Ksh|Rs|MXN|USD|\$)|receive a loan)/i);
+  const borrowS = find(/\b(borrow|loan of|loan amount|advance amount|advance of|funding amount|principal|you (will )?(get|receive) (KES|KSh|Ksh|Rs|MXN|USD|\$)|get (KES|KSh|Ksh|Rs|MXN|USD|\$)|receive a loan)|\$\s?[\d,]+\s+(advance|loan)\b/i);
   const borrowed = borrowS ? toNum(borrowS.match(new RegExp(MONEY))?.[1]) : NaN;
 
   const rateS = find(/\d\s?%\s*(per|a|each|every|\/)\s*(day|week|month|year|annum)/i);
@@ -112,7 +113,7 @@ export function ruleBasedRead(text: string, localCurrency: string): Extraction {
 
   const fees: Extraction['fees'] = [];
   for (const s of ss) {
-    const re = /\b(processing|insurance|admin(?:istration)?|service|membership|registration|appraisal|facilitation|application|disbursement)\s+fee[^\d%]{0,30}(?:KES|KSh|Ksh|Rs\.?|MXN|USD|\$)?\s?([\d][\d,]*(?:\.\d+)?)\s?(%)?/gi;
+    const re = /\b(processing|origination|underwriting|closing|insurance|admin(?:istration)?|service|membership|registration|appraisal|facilitation|application|disbursement)\s+fee[^\d%]{0,30}(?:KES|KSh|Ksh|Rs\.?|MXN|USD|\$)?\s?([\d][\d,]*(?:\.\d+)?)\s?(%)?/gi;
     let m: RegExpExecArray | null;
     while ((m = re.exec(s))) {
       const pct = !!m[3];
@@ -125,16 +126,26 @@ export function ruleBasedRead(text: string, localCurrency: string): Extraction {
             : 'paid_upfront';
       fees.push({ name: `${m[1][0].toUpperCase()}${m[1].slice(1).toLowerCase()} fee`, amount: pct ? null : toNum(m[2]), percent: pct ? toNum(m[2]) : null, timing, quote: s });
     }
+    // "A 3% origination fee is deducted": percent written before the fee name.
+    const pre = s.match(/([\d.]+)\s?%\s+(processing|origination|underwriting|closing|service|admin(?:istration)?|application|disbursement)\s+fee/i);
+    if (pre && !fees.some((f) => f.quote === s && /\d/.test(String(f.percent ?? f.amount)))) {
+      const timing = /\b(deduct|taken (out )?(of|from)|from the (loan|advance)|before you receive|withheld)/i.test(s) ? 'deducted_upfront' : 'paid_upfront';
+      fees.push({ name: `${pre[2][0].toUpperCase()}${pre[2].slice(1).toLowerCase()} fee`, amount: null, percent: toNum(pre[1]), timing, quote: s });
+    }
     const sav = s.match(/\b(?:compulsory|required|mandatory)\s+savings?[^\d%]{0,30}(?:KES|KSh|Ksh)?\s?([\d][\d,]*)\s?(%)?/i);
     if (sav) fees.push({ name: 'Required savings', amount: sav[2] ? null : toNum(sav[1]), percent: sav[2] ? toNum(sav[1]) : null, timing: 'required_savings', quote: s });
   }
 
-  const payS = find(/\b(pay|repay|instal+ments?|payments?)\b[^.]*\d[^.]*\b(per|a|each|every)\s+(day|week|month)/i);
-  const payM = payS?.match(new RegExp(String.raw`${MONEY}\s*(?:per|a|each|every)\s+(day|week|month)`, 'i'));
-  const countS = find(/\b(for|over|within)\s+\d+\s*(days|weeks|months)/i);
-  const countM = countS?.match(/\b(?:for|over|within)\s+(\d+)\s*(days|weeks|months)/i);
+  const payS = find(/\b(pay|repay|instal+ments?|payments?|debits?)\b[^.]*\d[^.]*\b(per|a|each|every)\s+(business\s+)?(day|week|month)/i);
+  const payM = payS?.match(new RegExp(String.raw`${MONEY}\s*(?:per|a|each|every)\s+(?:business\s+)?(day|week|month)`, 'i'));
+  const countS = find(/\b(for|over|within)\s+\d+\s*(business\s+)?(days|weeks|months)/i);
+  const countM = countS?.match(/\b(?:for|over|within)\s+(\d+)\s*(?:business\s+)?(days|weeks|months)/i);
+  // "daily ACH debit of $230": frequency word before the payment
+  const dailyS = !payM ? find(/\b(daily|weekly|monthly)\b[^.]*\b(debits?|payments?|instal+ments?|remittances?)\b[^.]*\d/i) : null;
+  // The amount must carry a currency sign, so "24 monthly payments" is never read as a $24 payment.
+  const dailyM = dailyS?.match(/\b(daily|weekly|monthly)\b[^.]*?(?:\$|USD|KES|KSh|Ksh|INR|Rs\.?|MXN)\s?([\d][\d,]*(?:\.\d+)?)/i);
   const freqFromWord = (w?: string): PaymentFrequency | null => (w ? ({ day: 'daily', week: 'weekly', month: 'monthly' } as Record<string, PaymentFrequency>)[w.toLowerCase().replace(/s$/, '')] ?? null : null);
-  const frequency = freqFromWord(payM?.[2]) ?? freqFromWord(countM?.[2]);
+  const frequency = freqFromWord(payM?.[2]) ?? (dailyM ? ({ daily: 'daily', weekly: 'weekly', monthly: 'monthly' } as Record<string, PaymentFrequency>)[dailyM[1].toLowerCase()] : null) ?? freqFromWord(countM?.[2]);
   let count = countM ? toNum(countM[1]) : NaN;
   // "for 3 months" with weekly payments -> about 13 payments
   if (countM && frequency && freqFromWord(countM[2]) !== frequency) {
@@ -143,7 +154,7 @@ export function ruleBasedRead(text: string, localCurrency: string): Extraction {
   }
 
   const quotes: Extraction['quotes'] = {};
-  for (const item of Object.keys(KEYWORDS) as QuoteItem[]) quotes[item] = { quote: find(KEYWORDS[item]) };
+  for (const item of Object.keys(KEYWORDS) as QuoteItem[]) quotes[item] = { quote: ss.find((x) => quoteFits(item, x)) ?? null };
 
   return {
     currency,
@@ -155,10 +166,17 @@ export function ruleBasedRead(text: string, localCurrency: string): Extraction {
       quote: rateS ?? methodS,
     },
     fees,
-    payment: { amount: payM ? toNum(payM[1]) : null, frequency, count: Number.isFinite(count) ? count : null, quote: payS ?? countS },
+    payment: { amount: payM ? toNum(payM[1]) : dailyM ? toNum(dailyM[2]) : null, frequency, count: Number.isFinite(count) ? count : null, quote: payS ?? dailyS ?? countS },
     starts_immediately: /\b(first (payment|instal+ment) (is )?due (the )?(next day|tomorrow|immediately|same day)|starting tomorrow|from day one)\b/i.test(text) ? true : null,
     quotes,
   };
+}
+
+/** A quote must actually be about its checklist item ("renew early" is about renewal, not paying early). */
+export function quoteFits(item: QuoteItem, quote: string): boolean {
+  if (!KEYWORDS[item].test(quote)) return false;
+  if (item === 'early_repayment' && /\b(renew|roll ?over|extend)/i.test(quote)) return false;
+  return true;
 }
 
 /* ---------- verification ---------- */
@@ -183,7 +201,10 @@ export function verifyExtraction(x: Extraction, text: string): Extraction {
   const rateQ = quoteInText(x.interest?.quote, text);
   const payQ = quoteInText(x.payment?.quote, text);
   const quotes: Extraction['quotes'] = {};
-  for (const [k, v] of Object.entries(x.quotes ?? {})) quotes[k as QuoteItem] = { quote: quoteInText(v?.quote, text) };
+  for (const [k, v] of Object.entries(x.quotes ?? {})) {
+    const q = quoteInText(v?.quote, text);
+    quotes[k as QuoteItem] = { quote: q && KEYWORDS[k as QuoteItem] && quoteFits(k as QuoteItem, q) ? q : null };
+  }
   return {
     currency: x.currency,
     amount_borrowed: { value: numberBacked(x.amount_borrowed?.value, borrowQ), quote: borrowQ },
@@ -231,7 +252,7 @@ const ASK: Record<ChecklistItemCode, string> = {
   way_out: 'Can I cancel after signing, and who do I complain to?',
 };
 
-const fmtMoney = (n: number, c: string) => `${c} ${Math.round(n).toLocaleString('en-US')}`;
+const fmtMoney = (n: number, c: string) => moneyFmt(n, c);
 const FREQ_WORD: Record<PaymentFrequency, string> = { daily: 'every day', weekly: 'every week', biweekly: 'every two weeks', monthly: 'every month', once: 'once' };
 
 export function buildCard(x: Extraction, input: FinePrintInput, now: Date): FinePrintOutput {
@@ -256,7 +277,14 @@ export function buildCard(x: Extraction, input: FinePrintInput, now: Date): Fine
     payment = a.payment_amount;
     computedFromRate = true;
   }
-  const totalRepaid = payment !== null && count ? payment * count : null;
+  const factorQuote = input.text.split(/\n|(?<=[.!?])\s+/).find((x) => /factor rate/i.test(x)) ?? null;
+  const factor = Number((input.text.match(/factor rate (?:of )?(\d+(?:\.\d+)?)/i) ?? [])[1]);
+  const factorTotal = principal !== null && factor > 1 && factor < 3 ? principal * factor : null;
+  // A cash advance often states the payment and the factor rate but not the number of payments:
+  // that number is plain arithmetic from stated facts (total / payment), not a guess.
+  let countDerived = false;
+  if (!count && payment && factorTotal) { count = Math.round(factorTotal / payment); countDerived = true; }
+  const totalRepaid = factorTotal ?? (payment !== null && count ? payment * count : null);
   const extraCost = totalRepaid !== null && moneyInHand !== null ? totalRepaid + paidUpfront - moneyInHand : null;
   let yearly: number | null = null;
   if (moneyInHand !== null && payment !== null && count && freq) {
@@ -285,9 +313,10 @@ export function buildCard(x: Extraction, input: FinePrintInput, now: Date): Fine
       'yearly_rate',
       yearly === null ? (rate ? `${rate.rate}% per ${rate.period}. The yearly cost could not be worked out from the offer.` : null) : `About ${yearly}% per year, counting fees and how often you pay.`,
       yearly,
-      x.interest?.quote ?? x.payment?.quote ?? null,
-      rate && rate.period !== 'year' ? 'rate_without_yearly' : null,
+      x.interest?.quote ?? factorQuote ?? x.payment?.quote ?? null,
+      (rate && rate.period !== 'year') || /factor rate/i.test(input.text) ? 'rate_without_yearly' : null,
     ),
+    factorTotal !== null && !x.interest?.method ? line('interest_method', `Factor rate ${factor}: a fixed charge of ${Math.round((factor - 1) * 100)}% of the advance (${fmtMoney(factorTotal - principal!, cur)}), owed in full even if you repay early. It is not an interest rate.`, 'factor', factorQuote, 'flat_rate_presented_as_normal') :
     line(
       'interest_method',
       x.interest?.method ? (x.interest.method === 'flat' ? 'Flat: interest is charged on the full starting amount for the whole loan, even after you pay some back.' : 'Interest is charged only on what you still owe.') : null,
@@ -304,14 +333,14 @@ export function buildCard(x: Extraction, input: FinePrintInput, now: Date): Fine
     ),
     line(
       'payment_plan',
-      payment !== null && freq ? `${fmtMoney(payment, cur)} ${FREQ_WORD[freq]}${count ? `, ${count} payments` : ''}${computedFromRate ? ' (worked out from the rate)' : ''}.` : null,
+      payment !== null && freq ? `${fmtMoney(payment, cur)} ${FREQ_WORD[freq]}${count ? `, ${countDerived ? 'about ' : ''}${count} payments` : ''}${computedFromRate ? ' (worked out from the rate)' : countDerived ? ' (worked out: total to repay divided by each payment)' : ''}.` : null,
       payment,
       x.payment?.quote ?? null,
       x.starts_immediately ? 'payments_start_immediately' : null,
     ),
     line('late_payment', q('late_payment'), null, q('late_payment'), q('late_payment') && /per (day|week)|daily|each day|compound/i.test(q('late_payment')!) && !/maximum|capped|up to/i.test(q('late_payment')!) ? 'unlimited_penalties' : null),
     line('early_repayment', q('early_repayment'), null, q('early_repayment')),
-    line('collateral_risk', q('collateral_risk'), null, q('collateral_risk'), q('collateral_risk') && /logbook|title deed|household|land/i.test(q('collateral_risk')!) ? 'excessive_collateral' : null),
+    line('collateral_risk', q('collateral_risk'), null, q('collateral_risk'), q('collateral_risk') && /logbook|title deed|household|land|confession of judgment|personal guarantee|lien/i.test(q('collateral_risk')!) ? 'excessive_collateral' : null),
     line('automatic_deductions', q('automatic_deductions'), null, q('automatic_deductions')),
     line('phone_data_access', q('phone_data_access'), null, q('phone_data_access'), q('phone_data_access') ? 'contacts_access' : null),
     line('rate_changes', q('rate_changes'), null, q('rate_changes')),
@@ -369,7 +398,7 @@ export const finePrintAgent: AgentModule<FinePrintInput, FinePrintOutput> = {
       // Fill gaps the model missed with the rule-based reader (still verified below).
       const backup = ruleBasedRead(input.text, input.local_currency);
       extraction.amount_borrowed = extraction.amount_borrowed?.value != null ? extraction.amount_borrowed : backup.amount_borrowed;
-      extraction.payment = extraction.payment?.amount != null ? extraction.payment : { ...backup.payment, ...stripNulls(extraction.payment ?? {}) };
+      extraction.payment = extraction.payment?.amount != null ? { ...extraction.payment, frequency: extraction.payment.frequency ?? backup.payment?.frequency ?? null } : { ...backup.payment, ...stripNulls(extraction.payment ?? {}) };
       if (!extraction.fees.length) extraction.fees = backup.fees;
       for (const k of Object.keys(backup.quotes ?? {}) as QuoteItem[]) if (!extraction.quotes?.[k]?.quote) (extraction.quotes ??= {})[k] = backup.quotes![k];
     }

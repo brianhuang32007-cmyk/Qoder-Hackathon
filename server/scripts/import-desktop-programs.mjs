@@ -28,21 +28,36 @@ if (!MF || !Array.isArray(MF.PROGRAMS)) throw new Error('desktop/app/data.js did
 
 /** MicroFind business types -> backend BUSINESS_TYPES codes. */
 const TYPE_MAP = {
-  food: ['food_stall', 'vegetable_seller', 'fruit_seller', 'fish_seller'],
-  retail: ['small_shop'],
+  food: ['food_truck', 'restaurant'],
+  food_truck: ['food_truck'],
+  restaurant: ['restaurant'],
+  retail: ['retail_shop'],
+  retail_shop: ['retail_shop'],
+  salon: ['salon'],
   tailoring: ['tailor'],
-  farming: ['farm'],
+  tailor: ['tailor'],
   repair: ['repair_shop'],
+  repair_shop: ['repair_shop'],
   other: ['other'],
 };
-const COUNTRY_MAP = { Kenya: 'KE', India: 'IN', Mexico: 'MX' };
+const COUNTRY_MAP = { 'United States': 'US', USA: 'US', US: 'US', 'San Francisco': 'US', Kenya: 'KE', India: 'IN', Mexico: 'MX' };
+const countryOf = (p) => {
+  const c = (p.rules || []).find((r) => r.key === 'country');
+  return c ? [COUNTRY_MAP[c.value] ?? c.value] : ['US'];
+};
 
+let CUR = 'USD';
 function toCheck(r) {
   switch (r.key) {
     case 'country':
       return { kind: 'country_in', values: [COUNTRY_MAP[r.value] ?? r.value] };
     case 'region':
       return { kind: 'region_in', values: Array.isArray(r.value) ? r.value : [r.value] };
+    case 'town':
+    case 'city':
+      return { kind: 'city_in', values: Array.isArray(r.value) ? r.value : [r.value] };
+    case 'neighborhood':
+      return { kind: 'neighborhood_in', values: Array.isArray(r.value) ? r.value : [r.value] };
     case 'businessType': {
       const vals = Array.isArray(r.value) ? r.value : [r.value];
       return { kind: 'business_type_in', values: vals.flatMap((v) => TYPE_MAP[v] ?? [v]) };
@@ -52,8 +67,8 @@ function toCheck(r) {
       if (r.op === 'lte') return { kind: 'max_years_operating', value: r.value };
       break;
     case 'monthlySales':
-      if (r.op === 'gte') return { kind: 'min_monthly_sales', value: r.value, currency: 'KES' };
-      if (r.op === 'lte') return { kind: 'max_monthly_sales', value: r.value, currency: 'KES' };
+      if (r.op === 'gte') return { kind: 'min_monthly_sales', value: r.value, currency: CUR };
+      if (r.op === 'lte') return { kind: 'max_monthly_sales', value: r.value, currency: CUR };
       break;
     case 'womanOwned':
       if (r.value === true) return { kind: 'gender_is', value: 'woman' };
@@ -75,6 +90,7 @@ function toCheck(r) {
 }
 
 const programs = MF.PROGRAMS.map((p) => {
+  CUR = p.currency || 'USD';
   const loan = p.loan;
   const weekly = loan && loan.freq === 'week';
   return {
@@ -82,32 +98,34 @@ const programs = MF.PROGRAMS.map((p) => {
     name: p.name,
     provider: p.provider,
     type: p.type,
-    countries: ['KE'],
+    countries: countryOf(p),
     regions: [],
     amount_min: p.amountMin,
     amount_max: p.amountMax,
-    currency: p.currency || 'KES',
+    currency: p.currency || 'USD',
     eligibility_rules: (p.rules || []).map((r, i) => ({
       id: `${p.id}-r${i + 1}`,
       text: r.text,
-      source_link: p.sourceLink,
+      source_link: r.sourceLink || p.sourceLink,
       check: toCheck(r),
     })),
-    interest_rate: loan ? { rate: loan.rate, period: loan.ratePer, method: loan.flat ? 'flat' : 'declining' } : null,
-    fees: loan && loan.upfrontFee ? [{ name: 'Processing fee', amount: loan.upfrontFee, percent: null, timing: 'deducted_upfront' }] : [],
-    repayment_term: loan
+    // A rate the program does not state stays null: Terms then says "not stated" and never estimates.
+    interest_rate: loan && typeof loan.rate === 'number' ? { rate: loan.rate, period: loan.ratePer || 'year', method: loan.flat ? 'flat' : 'declining' } : null,
+    fees: loan && typeof loan.upfrontFee === 'number' && loan.upfrontFee > 0 ? [{ name: 'Processing fee', amount: loan.upfrontFee, percent: null, timing: 'deducted_upfront' }] : [],
+    repayment_term: loan && typeof loan.months === 'number'
       ? { payment_count: weekly ? Math.max(1, Math.round((loan.months * 52) / 12)) : loan.months, frequency: weekly ? 'weekly' : 'monthly', grace_payments: 0 }
       : null,
     deadline: p.deadline || null,
     required_documents: p.requiredDocuments || [],
     apply_route: p.applyRoute || 'direct',
     field_partner_name: p.fieldPartner || null,
-    application_link: p.sourceLink || null,
-    languages: ['en', 'sw'],
+    application_link: p.applyLink || p.sourceLink || null,
+    languages: p.languages || ['en', 'es', 'zh', 'vi', 'tl'],
     status: p.status,
     last_verified: p.lastVerified,
     summary: p.story || '',
-    is_sample: true,
+    is_sample: p.sample !== false && !p.real,
+    is_real: !!p.real,
     // Demo-only fields kept from MicroFind (not in the AGENTS.md record):
     trust_rating: p.trust || 'unverified',
     late_payment: loan ? loan.lateFee : null,
@@ -115,32 +133,33 @@ const programs = MF.PROGRAMS.map((p) => {
   };
 });
 
-const BT = { food: 'food_stall', retail: 'small_shop', tailoring: 'tailor', farming: 'farm', repair: 'repair_shop' };
+const BT = { food: 'food_truck', food_truck: 'food_truck', restaurant: 'restaurant', retail: 'retail_shop', retail_shop: 'retail_shop', salon: 'salon', tailoring: 'tailor', tailor: 'tailor', repair: 'repair_shop', repair_shop: 'repair_shop' };
 const owners = (MF.SAMPLE_OWNERS || []).map((o) => {
   const p = o.profile;
   return {
     owner_id: o.id,
     display_name: o.name,
     phone: o.phone,
-    language: 'en',
-    tagline: `${p.businessName}, ${p.town}`,
+    language: (p.languages && p.languages[0]) || 'en',
+    tagline: `${p.businessName}, ${p.neighborhood || p.town}`,
     profile: {
       id: `profile-${o.id}`,
       owner_id: o.id,
-      country: COUNTRY_MAP[p.country] ?? p.country,
+      country: COUNTRY_MAP[p.country] ?? p.country ?? 'US',
       region: p.region,
-      town: p.town,
+      town: p.town || 'San Francisco',
+      neighborhood: p.neighborhood || undefined,
       business_type: BT[p.businessType] ?? 'other',
       years_operating: p.yearsOperating,
       is_registered: p.registered,
       monthly_sales_local: p.monthlySales,
-      local_currency: 'KES',
+      local_currency: p.currency || 'USD',
       worker_count: p.workers,
       amount_needed: p.amountNeeded,
       purpose: p.purpose,
       has_bank_account: p.hasBank,
       has_mobile_money: p.hasMobileMoney,
-      languages: ['en'],
+      languages: p.languages || ['en'],
       optional_traits: p.womanOwned === true ? { gender: 'woman' } : {},
       uncertain_fields: (p.uncertain || []).map((f) => (f === 'registered' ? 'is_registered' : f)),
       updated_at: new Date().toISOString(),

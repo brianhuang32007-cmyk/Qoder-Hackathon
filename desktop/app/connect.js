@@ -13,6 +13,16 @@
   if (!window.MF || !MF.wire || !MF.api) return;
   var W = MF.wire;
   var esc = MF.esc;
+
+  /* Live AI answers (Qwen through Qoder) take 5 to 60 seconds. api.js gives every request 8 s,
+     then marks the server offline and falls back to on-device canned replies. Give the routes
+     that call the model up to 90 s instead. */
+  var AI_ROUTE = /^\/api\/(agent\/chat|profile\/chat|fineprint|scamcheck|programs\/[^/]+\/review)$/;
+  var origPost = MF.api.post;
+  MF.api.post = function (path, body, ms) {
+    if (!ms && AI_ROUTE.test(String(path))) ms = 90000;
+    return origPost.call(this, path, body, ms);
+  };
   var t = function (k, en) { return MF.t ? MF.t(k, en) : en; };
   var passThrough = false;
 
@@ -95,7 +105,7 @@
     if (!text) return false;
     out.innerHTML = '<p class="meta">' + esc(t('connect.reading', 'Your agent is reading the offer')) + '...</p>';
     btn.disabled = true;
-    var cur = (MF.state.profile && MF.state.profile.currency) || 'KES';
+    var cur = (MF.state.profile && MF.state.profile.currency) || 'USD';
     W.fineprint(text, { currency: cur }).then(function (r) {
       btn.disabled = false;
       var qs = r.questions || [];
@@ -197,6 +207,16 @@
     try {
       var p = route();
       if (p === '/agents') { decorateAgents(); loadRuns(); }
+      var pm = p.match(/^\/program\/([^/]+)$/);
+      if (pm && !document.getElementById('mf-review-link')) {
+        var main = root();
+        var a = document.createElement('a');
+        a.id = 'mf-review-link'; a.className = 'btn'; a.href = '#/review/' + encodeURIComponent(pm[1]);
+        a.textContent = t('connect.review', 'Review terms with your agent');
+        var box = document.createElement('div'); box.className = 'actions'; box.style.margin = '0 0 16px'; box.appendChild(a);
+        var h1 = main.querySelector('h1');
+        if (h1 && h1.parentNode) h1.parentNode.insertBefore(box, h1.nextSibling); else main.insertBefore(box, main.firstChild);
+      }
       if (p === '/chat') scrollChat();
     } catch (e) { /* never block the app */ }
     return r;

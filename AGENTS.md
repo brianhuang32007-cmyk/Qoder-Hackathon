@@ -1134,6 +1134,27 @@ How it connects to open-weight models
     or any hosted OpenAI-compatible endpoint serving Qwen.
   - Settings in .env (see .env.example): MODEL_BASE_URL, MODEL_NAME,
     optional MODEL_API_KEY. No model set = mock mode (built-in answers).
+  - Or MODEL_PROVIDER=qoder: model.ts runs `qodercli -p` for each call
+    (Qoder's hosted models, billed to the signed-in Qoder account, no API
+    key). MODEL_NAME picks a model from `qodercli --list-models` (default
+    Qwen4-Max). Each call runs with no tools and no MCP servers (the MCP
+    servers in the user's Qoder settings otherwise load and can stall a
+    call), in an empty temp folder, thinking off, at most
+    QODER_MAX_CONCURRENT (default 3) at once. Finds qodercli in
+    ~/.local/bin when the app's PATH is short, or set QODER_CLI_PATH.
+    This is the current local setup.
+  - Speed: qodercli takes 3-4 s to start before the model sees anything.
+    So QODER_WARM (default 2, about 240 MB each) processes are started
+    ahead in stream-json input mode and wait; each answers one call, then
+    exits, and a new one takes its place (a process remembers earlier
+    messages, so it is never reused). The agent's instructions go at the top
+    of the message, since the system prompt is fixed at process start.
+    About 2.5-3 s per call (was 5-7 s). The server prewarms on start and
+    stops the warm processes on SIGTERM.
+  - Model choice: the app's Agent settings window has an "AI model" picker
+    (GET/POST /api/model, list from `qodercli --list-models`). The choice is
+    saved in server/data/model.json (git-ignored) and wins over MODEL_NAME;
+    "Default" goes back to .env.
   - Handles open-weight quirks: retries without response_format if the
     server rejects it, strips <think> blocks, validates every JSON reply
     with zod and retries once (server/src/lib/json.ts).
@@ -1258,6 +1279,13 @@ How to run
     are not what the desktop app runs yet.
 
 Decisions (newest first; record the choice and why)
+  - 2026-12-04: Demo context changed from Kenya to small San Francisco
+    businesses (user request). Country US, state California, city San
+    Francisco with neighborhoods; currency USD shown as "$12,000"; business
+    types food_truck, restaurant, retail_shop, salon, repair_shop, tailor,
+    other; sample owners Maria Lopez (food truck, Mission), Kevin Tran (bike
+    repair, Outer Sunset), Grace Chen (alterations, Chinatown). The mission
+    and research sections above still describe the original problem.
   - 2026-12-04: Reframed as a personal agent that belongs to the
     individual owner, because the hackathon prompt asks for a personal
     agent. Removed the Advisor role and view. Organizations (NGOs,
@@ -1267,6 +1295,20 @@ Decisions (newest first; record the choice and why)
     ShareConsent record, a sharing checkpoint, and guardrail 10.
 
 Handoff log (newest first; one entry per session)
+  - 2026-12-04, Claude (Qoder speed + model picker): warm qodercli pool in
+    server/src/lib/model.ts cuts calls from 5-7 s to about 2.5-3 s; "AI
+    model" picker in the Agent settings window (desktop/app/pages/agents.js,
+    agents.css) backed by GET/POST /api/model in server/src/app.ts. Live
+    eval 53 of 53 on Qwen4-Max (49 s, was 76 s); mock 46 of 46.
+  - 2026-12-04, Claude (Qoder CLI as the model): the agents now call a
+    model through the Qoder CLI. MODEL_PROVIDER=qoder in server/src/lib/model.ts
+    (see <agent_backend>); local .env set to MODEL_PROVIDER=qoder,
+    MODEL_NAME=Qwen4-Max. Live eval: 38 of 42 on the first full run; the
+    4 misses (a fine print quote check, fair-offer monthly payment and
+    yearly rate, profile business type fish_seller) all passed on a
+    re-run, so they vary run to run. Worth tightening those prompts.
+    Also seen: the fair offer sample is in $ but fine print lines say
+    KES. Restart MicroFind so its agent server picks up .env.
   - 2026-12-04, Claude (connect + agents page): desktop/app/connect.js routes
     the Chatbot, Is this real? and Fine print screens through the agent
     server (on top of wire.js). New Agent system page modeled on BearRok:

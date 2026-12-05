@@ -22,6 +22,12 @@ const RULES: { code: TrustReasonCode; test: RegExp; detail: string; suspicious: 
     suspicious: true,
   },
   {
+    code: 'upfront_fee_requested',
+    test: /\b(gift ?cards?|zelle|venmo|cash ?app|western union|moneygram|wire (the|a|your)?\s*(fee|money|payment)|bitcoin|crypto)\b/i,
+    detail: 'It asks you to pay by gift card, Zelle, wire or crypto. Real grant programs never take payment this way.',
+    suspicious: true,
+  },
+  {
     code: 'payment_to_release_funds',
     test: /\b(release|unlock|claim|activate|clear)\b[^.]{0,40}\b(funds?|grant|money|prize|winnings|loan)\b/i,
     detail: 'It asks for payment or action to "release" money. This is a common trick.',
@@ -29,13 +35,13 @@ const RULES: { code: TrustReasonCode; test: RegExp; detail: string; suspicious: 
   },
   {
     code: 'bank_login_requested',
-    test: /\b(pin|password|passcode|otp|one[- ]time code|verification code|login details|m-?pesa pin|bank details)\b/i,
+    test: /\b(pin|password|passcode|otp|one[- ]time code|verification code|login details|online banking|social security number|ssn|bank details)\b/i,
     detail: 'It asks for a PIN, password, or code. No real lender or grant needs these.',
     suspicious: true,
   },
   {
     code: 'guaranteed_approval',
-    test: /\b(guaranteed|100%|no checks?|everyone qualifies|you have (been selected|won)|congratulations|you are a winner|approved instantly)\b/i,
+    test: /\b(guaranteed|100%|no checks?|everyone qualifies|you have (been selected|won)|congratulations|you are a winner|approved instantly|grant (of \$[\d,]+ )?is approved|is approved)\b/i,
     detail: 'It promises guaranteed money or says you already won. Real programs check eligibility first.',
     suspicious: false,
   },
@@ -53,7 +59,7 @@ export function ruleCheck(text: string): { rating: TrustRating; reasons: TrustRe
   let suspicious = false;
   for (const r of RULES) {
     if (r.test.test(text)) {
-      reasons.push({ code: r.code, detail: r.detail });
+      if (!reasons.some((x) => x.code === r.code)) reasons.push({ code: r.code, detail: r.detail });
       if (r.suspicious) suspicious = true;
     }
   }
@@ -71,6 +77,15 @@ const modelSchema = z.object({
 });
 
 const RANK: Record<TrustRating, number> = { verified: 0, unverified: 1, suspicious: 2 };
+
+/** Model text must not state facts about real organizations or point to their sites. */
+const REAL_ORG = /\b(SBA|Small Business Administration|IRS|FTC|FBI|Treasury|Grants\.gov|[a-z0-9-]+\.gov|Kiva|PayPal|Square|Zelle|Venmo|Cash App)\b/i;
+const GENERIC = 'Real grant programs never charge a fee to release money. Look up the program\u2019s official contact yourself, not the number or link in the message.';
+export function genericize(text: string): string {
+  const kept = text.split(/(?<=[.!?])\s+/).filter((sentence) => !REAL_ORG.test(sentence) || /\b(gift card|zelle|venmo|cash app|wire)\b/i.test(sentence) && !/\b(SBA|IRS|FTC|\.gov)\b/i.test(sentence));
+  const out = kept.join(' ').trim();
+  return out.length >= 20 ? `${out}${/never charge a fee/i.test(out) ? '' : ' ' + GENERIC}` : GENERIC;
+}
 
 function explain(rating: TrustRating, reasons: TrustReason[]): string {
   if (rating === 'suspicious') return `This looks like a scam. ${reasons[0]?.detail ?? ''} Do not send money or share any codes.`.trim();
@@ -100,9 +115,9 @@ export const trustAgent: AgentModule<ScamCheckInput, ScamCheckOutput> = {
       // A pasted message can never be "verified" from its text alone; the model may only raise the rating.
       const modelRating: TrustRating = res.rating === 'verified' ? 'unverified' : res.rating;
       if (RANK[modelRating] > RANK[rating]) rating = modelRating;
-      const extra = res.reasons.filter((r): r is TrustReason => (TRUST_REASON_CODES as readonly string[]).includes(r.code) && !reasons.some((x) => x.code === r.code));
+      const extra = res.reasons.filter((r): r is TrustReason => (TRUST_REASON_CODES as readonly string[]).includes(r.code) && !reasons.some((x) => x.code === r.code)).map((r) => ({ ...r, detail: REAL_ORG.test(r.detail) ? GENERIC : r.detail }));
       reasons = [...reasons.filter((r) => r.code !== 'needs_operator_review' || !extra.length), ...extra];
-      explanation = res.explanation;
+      explanation = genericize(res.explanation);
       // Keep the fixed warning when rules found a hard sign, whatever the model wrote.
       if (floor.rating === 'suspicious' && !/scam|do not (send|pay)/i.test(explanation)) explanation = `${explain('suspicious', floor.reasons)} ${explanation}`;
     }

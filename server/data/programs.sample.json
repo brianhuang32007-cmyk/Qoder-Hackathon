@@ -1,41 +1,123 @@
 [
   {
     "id": "p1",
-    "name": "Sample Women Traders Grant",
-    "provider": "Sample Market Women Fund",
+    "name": "Sample Storefront Refresh Grant",
+    "provider": "Sample SF Storefront Fund",
     "type": "grant",
     "countries": [
-      "KE"
+      "US"
     ],
     "regions": [],
-    "amount_min": 10000,
-    "amount_max": 50000,
-    "currency": "KES",
+    "amount_min": 5000,
+    "amount_max": 20000,
+    "currency": "USD",
     "eligibility_rules": [
       {
         "id": "p1-r1",
-        "text": "Business is in Kenya",
+        "text": "Business is in the United States",
         "source_link": "https://example.org/sample/program-1",
         "check": {
           "kind": "country_in",
           "values": [
-            "KE"
+            "US"
           ]
         }
       },
       {
         "id": "p1-r2",
-        "text": "Business is owned by a woman",
+        "text": "Business is in San Francisco",
         "source_link": "https://example.org/sample/program-1",
+        "check": {
+          "kind": "city_in",
+          "values": [
+            "San Francisco"
+          ]
+        }
+      },
+      {
+        "id": "p1-r3",
+        "text": "Business is registered with the city",
+        "source_link": "https://example.org/sample/program-1",
+        "check": {
+          "kind": "must_be_registered"
+        }
+      }
+    ],
+    "interest_rate": null,
+    "fees": [],
+    "repayment_term": null,
+    "deadline": "2027-02-06",
+    "required_documents": [
+      "Photo ID",
+      "Business registration certificate",
+      "Business bank statements (3 months)"
+    ],
+    "apply_route": "direct",
+    "field_partner_name": null,
+    "application_link": "https://example.org/sample/program-1",
+    "languages": [
+      "en",
+      "es",
+      "zh",
+      "vi",
+      "tl"
+    ],
+    "status": "open",
+    "last_verified": "2026-11-11",
+    "summary": "Helps registered shops fix up their storefront: signs, lighting, paint and safety repairs.",
+    "is_sample": true,
+    "trust_rating": "verified",
+    "late_payment": null,
+    "early_repayment": null
+  },
+  {
+    "id": "p2",
+    "name": "Sample Women Founders Grant",
+    "provider": "Sample Bay Women Founders Fund",
+    "type": "grant",
+    "countries": [
+      "US"
+    ],
+    "regions": [],
+    "amount_min": 2500,
+    "amount_max": 15000,
+    "currency": "USD",
+    "eligibility_rules": [
+      {
+        "id": "p2-r1",
+        "text": "Business is in the United States",
+        "source_link": "https://example.org/sample/program-2",
+        "check": {
+          "kind": "country_in",
+          "values": [
+            "US"
+          ]
+        }
+      },
+      {
+        "id": "p2-r2",
+        "text": "Business is in San Francisco",
+        "source_link": "https://example.org/sample/program-2",
+        "check": {
+          "kind": "city_in",
+          "values": [
+            "San Francisco"
+          ]
+        }
+      },
+      {
+        "id": "p2-r3",
+        "text": "Business is owned by a woman",
+        "source_link": "https://example.org/sample/program-2",
         "check": {
           "kind": "gender_is",
           "value": "woman"
         }
       },
       {
-        "id": "p1-r3",
+        "id": "p2-r4",
         "text": "Operating at least 1 year",
-        "source_link": "https://example.org/sample/program-1",
+        "source_link": "https://example.org/sample/program-2",
         "check": {
           "kind": "min_years_operating",
           "value": 1
@@ -45,78 +127,24 @@
     "interest_rate": null,
     "fees": [],
     "repayment_term": null,
-    "deadline": "2027-02-06",
-    "required_documents": [
-      "National ID",
-      "Mobile money statement (3 months)"
-    ],
-    "apply_route": "direct",
-    "field_partner_name": null,
-    "application_link": "https://example.org/sample/program-1",
-    "languages": [
-      "en",
-      "sw"
-    ],
-    "status": "open",
-    "last_verified": "2026-11-11",
-    "summary": "Helps women who sell in local markets buy stock and grow steady income.",
-    "is_sample": true,
-    "trust_rating": "verified",
-    "late_payment": null,
-    "early_repayment": null
-  },
-  {
-    "id": "p2",
-    "name": "Sample Youth Starter Grant",
-    "provider": "Sample County Youth Office",
-    "type": "grant",
-    "countries": [
-      "KE"
-    ],
-    "regions": [],
-    "amount_min": 5000,
-    "amount_max": 30000,
-    "currency": "KES",
-    "eligibility_rules": [
-      {
-        "id": "p2-r1",
-        "text": "Business is in Kenya",
-        "source_link": "https://example.org/sample/program-2",
-        "check": {
-          "kind": "country_in",
-          "values": [
-            "KE"
-          ]
-        }
-      },
-      {
-        "id": "p2-r2",
-        "text": "Operating 3 years or less",
-        "source_link": "https://example.org/sample/program-2",
-        "check": {
-          "kind": "max_years_operating",
-          "value": 3
-        }
-      }
-    ],
-    "interest_rate": null,
-    "fees": [],
-    "repayment_term": null,
     "deadline": "2027-03-07",
     "required_documents": [
-      "National ID",
-      "Mobile money statement (3 months)"
+      "Photo ID",
+      "Business bank statements (3 months)"
     ],
     "apply_route": "direct",
     "field_partner_name": null,
     "application_link": "https://example.org/sample/program-2",
     "languages": [
       "en",
-      "sw"
+      "es",
+      "zh",
+      "vi",
+      "tl"
     ],
     "status": "open",
     "last_verified": "2026-11-12",
-    "summary": "Gives young owners a first push to buy tools and stock.",
+    "summary": "Backs women who own and run a small business that has been open at least a year.",
     "is_sample": true,
     "trust_rating": "verified",
     "late_payment": null,
@@ -124,37 +152,46 @@
   },
   {
     "id": "p3",
-    "name": "Sample Green Farmers Grant",
-    "provider": "Sample Green Growth Trust",
+    "name": "Sample Legacy Business Grant",
+    "provider": "Sample Legacy Shops Trust",
     "type": "grant",
     "countries": [
-      "KE"
+      "US"
     ],
     "regions": [],
-    "amount_min": 20000,
-    "amount_max": 100000,
-    "currency": "KES",
+    "amount_min": 5000,
+    "amount_max": 25000,
+    "currency": "USD",
     "eligibility_rules": [
       {
         "id": "p3-r1",
-        "text": "Business is in Kenya",
+        "text": "Business is in the United States",
         "source_link": "https://example.org/sample/program-3",
         "check": {
           "kind": "country_in",
           "values": [
-            "KE"
+            "US"
           ]
         }
       },
       {
         "id": "p3-r2",
-        "text": "Business is farming",
+        "text": "Business is in San Francisco",
         "source_link": "https://example.org/sample/program-3",
         "check": {
-          "kind": "business_type_in",
+          "kind": "city_in",
           "values": [
-            "farm"
+            "San Francisco"
           ]
+        }
+      },
+      {
+        "id": "p3-r3",
+        "text": "Operating 10 years or more",
+        "source_link": "https://example.org/sample/program-3",
+        "check": {
+          "kind": "min_years_operating",
+          "value": 10
         }
       }
     ],
@@ -163,19 +200,22 @@
     "repayment_term": null,
     "deadline": "2027-04-08",
     "required_documents": [
-      "National ID",
-      "Mobile money statement (3 months)"
+      "Photo ID",
+      "Business bank statements (3 months)"
     ],
     "apply_route": "direct",
     "field_partner_name": null,
     "application_link": "https://example.org/sample/program-3",
     "languages": [
       "en",
-      "sw"
+      "es",
+      "zh",
+      "vi",
+      "tl"
     ],
     "status": "open",
     "last_verified": "2026-11-13",
-    "summary": "Supports small farmers who want to grow more with less water.",
+    "summary": "Helps long-running neighborhood businesses stay open and upgrade equipment.",
     "is_sample": true,
     "trust_rating": "verified",
     "late_payment": null,
@@ -183,40 +223,56 @@
   },
   {
     "id": "p4",
-    "name": "Sample Food Vendor Hygiene Grant",
-    "provider": "Sample Healthy Markets Fund",
+    "name": "Sample Small Business Resilience Grant",
+    "provider": "Sample Resilience Fund",
     "type": "grant",
     "countries": [
-      "KE"
+      "US"
     ],
     "regions": [],
-    "amount_min": 8000,
-    "amount_max": 25000,
-    "currency": "KES",
+    "amount_min": 2500,
+    "amount_max": 10000,
+    "currency": "USD",
     "eligibility_rules": [
       {
         "id": "p4-r1",
-        "text": "Business is in Kenya",
+        "text": "Business is in the United States",
         "source_link": "https://example.org/sample/program-4",
         "check": {
           "kind": "country_in",
           "values": [
-            "KE"
+            "US"
           ]
         }
       },
       {
         "id": "p4-r2",
-        "text": "Business sells food",
+        "text": "Business is in San Francisco",
         "source_link": "https://example.org/sample/program-4",
         "check": {
-          "kind": "business_type_in",
+          "kind": "city_in",
           "values": [
-            "food_stall",
-            "vegetable_seller",
-            "fruit_seller",
-            "fish_seller"
+            "San Francisco"
           ]
+        }
+      },
+      {
+        "id": "p4-r3",
+        "text": "Monthly sales of $30,000 or less",
+        "source_link": "https://example.org/sample/program-4",
+        "check": {
+          "kind": "max_monthly_sales",
+          "value": 30000,
+          "currency": "USD"
+        }
+      },
+      {
+        "id": "p4-r4",
+        "text": "Operating at least 1 year",
+        "source_link": "https://example.org/sample/program-4",
+        "check": {
+          "kind": "min_years_operating",
+          "value": 1
         }
       }
     ],
@@ -225,19 +281,22 @@
     "repayment_term": null,
     "deadline": "2027-05-09",
     "required_documents": [
-      "National ID",
-      "Mobile money statement (3 months)"
+      "Photo ID",
+      "Business bank statements (3 months)"
     ],
     "apply_route": "direct",
     "field_partner_name": null,
     "application_link": "https://example.org/sample/program-4",
     "languages": [
       "en",
-      "sw"
+      "es",
+      "zh",
+      "vi",
+      "tl"
     ],
     "status": "open",
     "last_verified": "2026-11-14",
-    "summary": "Helps food sellers buy clean storage and cooking equipment.",
+    "summary": "Helps smaller businesses recover from a slow season, a break-in or a repair they did not plan for.",
     "is_sample": true,
     "trust_rating": "verified",
     "late_payment": null,
@@ -245,40 +304,50 @@
   },
   {
     "id": "p5",
-    "name": "Sample Western Kenya Traders Grant",
-    "provider": "Sample Lake Region Fund",
+    "name": "Sample Neighborhood Corridor Grant",
+    "provider": "Sample Corridor Partners",
     "type": "grant",
     "countries": [
-      "KE"
+      "US"
     ],
     "regions": [],
-    "amount_min": 15000,
-    "amount_max": 60000,
-    "currency": "KES",
+    "amount_min": 5000,
+    "amount_max": 15000,
+    "currency": "USD",
     "eligibility_rules": [
       {
         "id": "p5-r1",
-        "text": "Business is in Kenya",
+        "text": "Business is in the United States",
         "source_link": "https://example.org/sample/program-5",
         "check": {
           "kind": "country_in",
           "values": [
-            "KE"
+            "US"
           ]
         }
       },
       {
         "id": "p5-r2",
-        "text": "Business is in western Kenya",
+        "text": "Business is in San Francisco",
         "source_link": "https://example.org/sample/program-5",
         "check": {
-          "kind": "region_in",
+          "kind": "city_in",
           "values": [
-            "Western",
-            "Nyanza",
-            "Kisumu",
-            "Kakamega",
-            "Bungoma"
+            "San Francisco"
+          ]
+        }
+      },
+      {
+        "id": "p5-r3",
+        "text": "Business is on a listed corridor: Mission District, Chinatown, Bayview or Tenderloin",
+        "source_link": "https://example.org/sample/program-5",
+        "check": {
+          "kind": "neighborhood_in",
+          "values": [
+            "Mission District",
+            "Chinatown",
+            "Bayview",
+            "Tenderloin"
           ]
         }
       }
@@ -288,19 +357,22 @@
     "repayment_term": null,
     "deadline": "2027-06-10",
     "required_documents": [
-      "National ID",
-      "Mobile money statement (3 months)"
+      "Photo ID",
+      "Business bank statements (3 months)"
     ],
-    "apply_route": "field_partner",
-    "field_partner_name": "Sample Lakeside Partners",
+    "apply_route": "direct",
+    "field_partner_name": null,
     "application_link": "https://example.org/sample/program-5",
     "languages": [
       "en",
-      "sw"
+      "es",
+      "zh",
+      "vi",
+      "tl"
     ],
     "status": "open",
     "last_verified": "2026-11-15",
-    "summary": "Backs traders in western Kenya who keep their town markets alive.",
+    "summary": "Supports businesses on busy neighborhood shopping streets that keep the block lively.",
     "is_sample": true,
     "trust_rating": "verified",
     "late_payment": null,
@@ -308,35 +380,49 @@
   },
   {
     "id": "p6",
-    "name": "Sample Savings Group Boost Grant",
-    "provider": "Sample Community Savings Trust",
+    "name": "Sample Food Business Equipment Grant",
+    "provider": "Sample Good Food Fund",
     "type": "grant",
     "countries": [
-      "KE"
+      "US"
     ],
     "regions": [],
-    "amount_min": 10000,
-    "amount_max": 40000,
-    "currency": "KES",
+    "amount_min": 5000,
+    "amount_max": 20000,
+    "currency": "USD",
     "eligibility_rules": [
       {
         "id": "p6-r1",
-        "text": "Business is in Kenya",
+        "text": "Business is in the United States",
         "source_link": "https://example.org/sample/program-6",
         "check": {
           "kind": "country_in",
           "values": [
-            "KE"
+            "US"
           ]
         }
       },
       {
         "id": "p6-r2",
-        "text": "Member of a savings group",
+        "text": "Business is in San Francisco",
         "source_link": "https://example.org/sample/program-6",
         "check": {
-          "kind": "member_of",
-          "group_type": "savings_group"
+          "kind": "city_in",
+          "values": [
+            "San Francisco"
+          ]
+        }
+      },
+      {
+        "id": "p6-r3",
+        "text": "Business sells food",
+        "source_link": "https://example.org/sample/program-6",
+        "check": {
+          "kind": "business_type_in",
+          "values": [
+            "food_truck",
+            "restaurant"
+          ]
         }
       }
     ],
@@ -345,19 +431,22 @@
     "repayment_term": null,
     "deadline": "2027-07-11",
     "required_documents": [
-      "National ID",
-      "Mobile money statement (3 months)"
+      "Photo ID",
+      "Business bank statements (3 months)"
     ],
     "apply_route": "direct",
     "field_partner_name": null,
     "application_link": "https://example.org/sample/program-6",
     "languages": [
       "en",
-      "sw"
+      "es",
+      "zh",
+      "vi",
+      "tl"
     ],
     "status": "open",
     "last_verified": "2026-11-16",
-    "summary": "Rewards members of savings groups who save together every week.",
+    "summary": "Helps food trucks and small restaurants buy fridges, ovens and safe storage.",
     "is_sample": true,
     "trust_rating": "verified",
     "late_payment": null,
@@ -365,34 +454,46 @@
   },
   {
     "id": "p7",
-    "name": "Sample Registered Business Upgrade Grant",
-    "provider": "Sample Enterprise Development Office",
+    "name": "Sample Merchant Association Member Grant",
+    "provider": "Sample Merchants Network Fund",
     "type": "grant",
     "countries": [
-      "KE"
+      "US"
     ],
     "regions": [],
-    "amount_min": 30000,
-    "amount_max": 150000,
-    "currency": "KES",
+    "amount_min": 2500,
+    "amount_max": 10000,
+    "currency": "USD",
     "eligibility_rules": [
       {
         "id": "p7-r1",
-        "text": "Business is in Kenya",
+        "text": "Business is in the United States",
         "source_link": "https://example.org/sample/program-7",
         "check": {
           "kind": "country_in",
           "values": [
-            "KE"
+            "US"
           ]
         }
       },
       {
         "id": "p7-r2",
-        "text": "Business is registered",
+        "text": "Business is in San Francisco",
         "source_link": "https://example.org/sample/program-7",
         "check": {
-          "kind": "must_be_registered"
+          "kind": "city_in",
+          "values": [
+            "San Francisco"
+          ]
+        }
+      },
+      {
+        "id": "p7-r3",
+        "text": "Member of a merchants association",
+        "source_link": "https://example.org/sample/program-7",
+        "check": {
+          "kind": "member_of",
+          "group_type": "association"
         }
       }
     ],
@@ -401,20 +502,22 @@
     "repayment_term": null,
     "deadline": "2027-08-12",
     "required_documents": [
-      "National ID",
-      "Business registration certificate",
-      "KRA PIN certificate"
+      "Photo ID",
+      "Business bank statements (3 months)"
     ],
     "apply_route": "direct",
     "field_partner_name": null,
     "application_link": "https://example.org/sample/program-7",
     "languages": [
       "en",
-      "sw"
+      "es",
+      "zh",
+      "vi",
+      "tl"
     ],
     "status": "open",
     "last_verified": "2026-11-17",
-    "summary": "Helps registered small businesses upgrade equipment.",
+    "summary": "Small grants for members of a neighborhood merchants association.",
     "is_sample": true,
     "trust_rating": "verified",
     "late_payment": null,
@@ -422,31 +525,42 @@
   },
   {
     "id": "p8",
-    "name": "Sample Tailors Machine Grant",
-    "provider": "Sample Crafts Fund",
+    "name": "Sample Makers and Tailors Equipment Grant",
+    "provider": "Sample Craft Trades Fund",
     "type": "grant",
     "countries": [
-      "KE"
+      "US"
     ],
     "regions": [],
-    "amount_min": 15000,
-    "amount_max": 45000,
-    "currency": "KES",
+    "amount_min": 2500,
+    "amount_max": 8000,
+    "currency": "USD",
     "eligibility_rules": [
       {
         "id": "p8-r1",
-        "text": "Business is in Kenya",
+        "text": "Business is in the United States",
         "source_link": "https://example.org/sample/program-8",
         "check": {
           "kind": "country_in",
           "values": [
-            "KE"
+            "US"
           ]
         }
       },
       {
         "id": "p8-r2",
-        "text": "Business is tailoring",
+        "text": "Business is in San Francisco",
+        "source_link": "https://example.org/sample/program-8",
+        "check": {
+          "kind": "city_in",
+          "values": [
+            "San Francisco"
+          ]
+        }
+      },
+      {
+        "id": "p8-r3",
+        "text": "Business is tailoring or alterations",
         "source_link": "https://example.org/sample/program-8",
         "check": {
           "kind": "business_type_in",
@@ -461,19 +575,22 @@
     "repayment_term": null,
     "deadline": "2027-09-13",
     "required_documents": [
-      "National ID",
-      "Mobile money statement (3 months)"
+      "Photo ID",
+      "Business bank statements (3 months)"
     ],
     "apply_route": "direct",
     "field_partner_name": null,
     "application_link": "https://example.org/sample/program-8",
     "languages": [
       "en",
-      "sw"
+      "es",
+      "zh",
+      "vi",
+      "tl"
     ],
     "status": "open",
     "last_verified": "2026-11-18",
-    "summary": "Helps tailors buy a sewing machine of their own.",
+    "summary": "Helps tailors and makers buy machines and tools of their own.",
     "is_sample": true,
     "trust_rating": "verified",
     "late_payment": null,
@@ -481,30 +598,41 @@
   },
   {
     "id": "p9",
-    "name": "Sample Fair Microloan",
-    "provider": "Sample Community Microfinance",
+    "name": "Sample Community Microloan",
+    "provider": "Sample Bay Community Lender",
     "type": "microloan",
     "countries": [
-      "KE"
+      "US"
     ],
     "regions": [],
     "amount_min": 5000,
-    "amount_max": 100000,
-    "currency": "KES",
+    "amount_max": 50000,
+    "currency": "USD",
     "eligibility_rules": [
       {
         "id": "p9-r1",
-        "text": "Business is in Kenya",
+        "text": "Business is in the United States",
         "source_link": "https://example.org/sample/program-9",
         "check": {
           "kind": "country_in",
           "values": [
-            "KE"
+            "US"
           ]
         }
       },
       {
         "id": "p9-r2",
+        "text": "Business is in San Francisco",
+        "source_link": "https://example.org/sample/program-9",
+        "check": {
+          "kind": "city_in",
+          "values": [
+            "San Francisco"
+          ]
+        }
+      },
+      {
+        "id": "p9-r3",
         "text": "Operating at least 1 year",
         "source_link": "https://example.org/sample/program-9",
         "check": {
@@ -513,330 +641,375 @@
         }
       },
       {
-        "id": "p9-r3",
-        "text": "Has a mobile money account",
+        "id": "p9-r4",
+        "text": "Has a business bank account",
         "source_link": "https://example.org/sample/program-9",
-        "check": {
-          "kind": "requires_mobile_money"
-        }
-      }
-    ],
-    "interest_rate": {
-      "rate": 18,
-      "period": "year",
-      "method": "declining"
-    },
-    "fees": [
-      {
-        "name": "Processing fee",
-        "amount": 500,
-        "percent": null,
-        "timing": "deducted_upfront"
-      }
-    ],
-    "repayment_term": {
-      "payment_count": 12,
-      "frequency": "monthly",
-      "grace_payments": 0
-    },
-    "deadline": "2027-01-14",
-    "required_documents": [
-      "National ID",
-      "Mobile money statement (3 months)"
-    ],
-    "apply_route": "direct",
-    "field_partner_name": null,
-    "application_link": "https://example.org/sample/program-9",
-    "languages": [
-      "en",
-      "sw"
-    ],
-    "status": "open",
-    "last_verified": "2026-11-19",
-    "summary": "A small loan repaid monthly at a declining balance.",
-    "is_sample": true,
-    "trust_rating": "verified",
-    "late_payment": "KES 200 per late payment",
-    "early_repayment": "Allowed, no charge"
-  },
-  {
-    "id": "p10",
-    "name": "Sample Market Stall Microloan",
-    "provider": "Sample Traders Sacco",
-    "type": "microloan",
-    "countries": [
-      "KE"
-    ],
-    "regions": [],
-    "amount_min": 3000,
-    "amount_max": 50000,
-    "currency": "KES",
-    "eligibility_rules": [
-      {
-        "id": "p10-r1",
-        "text": "Business is in Kenya",
-        "source_link": "https://example.org/sample/program-10",
-        "check": {
-          "kind": "country_in",
-          "values": [
-            "KE"
-          ]
-        }
-      },
-      {
-        "id": "p10-r2",
-        "text": "Monthly sales at least KES 10,000",
-        "source_link": "https://example.org/sample/program-10",
-        "check": {
-          "kind": "min_monthly_sales",
-          "value": 10000,
-          "currency": "KES"
-        }
-      }
-    ],
-    "interest_rate": {
-      "rate": 2,
-      "period": "month",
-      "method": "flat"
-    },
-    "fees": [
-      {
-        "name": "Processing fee",
-        "amount": 1000,
-        "percent": null,
-        "timing": "deducted_upfront"
-      }
-    ],
-    "repayment_term": {
-      "payment_count": 26,
-      "frequency": "weekly",
-      "grace_payments": 0
-    },
-    "deadline": "2027-02-15",
-    "required_documents": [
-      "National ID",
-      "Mobile money statement (3 months)"
-    ],
-    "apply_route": "direct",
-    "field_partner_name": null,
-    "application_link": "https://example.org/sample/program-10",
-    "languages": [
-      "en",
-      "sw"
-    ],
-    "status": "open",
-    "last_verified": "2026-11-20",
-    "summary": "Weekly payments that fit traders who sell every day.",
-    "is_sample": true,
-    "trust_rating": "verified",
-    "late_payment": "KES 100 per day late",
-    "early_repayment": "Allowed, full interest still charged"
-  },
-  {
-    "id": "p11",
-    "name": "Sample Women Group Microloan",
-    "provider": "Sample Village Banking Network",
-    "type": "microloan",
-    "countries": [
-      "KE"
-    ],
-    "regions": [],
-    "amount_min": 5000,
-    "amount_max": 60000,
-    "currency": "KES",
-    "eligibility_rules": [
-      {
-        "id": "p11-r1",
-        "text": "Business is in Kenya",
-        "source_link": "https://example.org/sample/program-11",
-        "check": {
-          "kind": "country_in",
-          "values": [
-            "KE"
-          ]
-        }
-      },
-      {
-        "id": "p11-r2",
-        "text": "Business is owned by a woman",
-        "source_link": "https://example.org/sample/program-11",
-        "check": {
-          "kind": "gender_is",
-          "value": "woman"
-        }
-      },
-      {
-        "id": "p11-r3",
-        "text": "Member of a savings group",
-        "source_link": "https://example.org/sample/program-11",
-        "check": {
-          "kind": "member_of",
-          "group_type": "savings_group"
-        }
-      }
-    ],
-    "interest_rate": {
-      "rate": 1.5,
-      "period": "month",
-      "method": "declining"
-    },
-    "fees": [
-      {
-        "name": "Processing fee",
-        "amount": 300,
-        "percent": null,
-        "timing": "deducted_upfront"
-      }
-    ],
-    "repayment_term": {
-      "payment_count": 12,
-      "frequency": "monthly",
-      "grace_payments": 0
-    },
-    "deadline": "2027-03-16",
-    "required_documents": [
-      "National ID",
-      "Mobile money statement (3 months)"
-    ],
-    "apply_route": "field_partner",
-    "field_partner_name": "Sample Village Banking Network",
-    "application_link": "https://example.org/sample/program-11",
-    "languages": [
-      "en",
-      "sw"
-    ],
-    "status": "open",
-    "last_verified": "2026-11-21",
-    "summary": "Group loans for women who guarantee each other.",
-    "is_sample": true,
-    "trust_rating": "verified",
-    "late_payment": "KES 150 per late payment",
-    "early_repayment": "Allowed, no charge"
-  },
-  {
-    "id": "p12",
-    "name": "Sample Farm Input Microloan",
-    "provider": "Sample Agri Credit",
-    "type": "microloan",
-    "countries": [
-      "KE"
-    ],
-    "regions": [],
-    "amount_min": 10000,
-    "amount_max": 120000,
-    "currency": "KES",
-    "eligibility_rules": [
-      {
-        "id": "p12-r1",
-        "text": "Business is in Kenya",
-        "source_link": "https://example.org/sample/program-12",
-        "check": {
-          "kind": "country_in",
-          "values": [
-            "KE"
-          ]
-        }
-      },
-      {
-        "id": "p12-r2",
-        "text": "Business is farming",
-        "source_link": "https://example.org/sample/program-12",
-        "check": {
-          "kind": "business_type_in",
-          "values": [
-            "farm"
-          ]
-        }
-      }
-    ],
-    "interest_rate": {
-      "rate": 20,
-      "period": "year",
-      "method": "flat"
-    },
-    "fees": [
-      {
-        "name": "Processing fee",
-        "amount": 1500,
-        "percent": null,
-        "timing": "deducted_upfront"
-      }
-    ],
-    "repayment_term": {
-      "payment_count": 9,
-      "frequency": "monthly",
-      "grace_payments": 0
-    },
-    "deadline": "2027-04-17",
-    "required_documents": [
-      "National ID",
-      "Mobile money statement (3 months)"
-    ],
-    "apply_route": "direct",
-    "field_partner_name": null,
-    "application_link": "https://example.org/sample/program-12",
-    "languages": [
-      "en",
-      "sw"
-    ],
-    "status": "open",
-    "last_verified": "2026-11-22",
-    "summary": "Pays for seed and fertilizer, repaid after harvest months.",
-    "is_sample": true,
-    "trust_rating": "verified",
-    "late_payment": "5% of missed payment",
-    "early_repayment": "Allowed, no charge"
-  },
-  {
-    "id": "p13",
-    "name": "Sample Registered SME Loan",
-    "provider": "Sample Business Bank",
-    "type": "microloan",
-    "countries": [
-      "KE"
-    ],
-    "regions": [],
-    "amount_min": 50000,
-    "amount_max": 500000,
-    "currency": "KES",
-    "eligibility_rules": [
-      {
-        "id": "p13-r1",
-        "text": "Business is in Kenya",
-        "source_link": "https://example.org/sample/program-13",
-        "check": {
-          "kind": "country_in",
-          "values": [
-            "KE"
-          ]
-        }
-      },
-      {
-        "id": "p13-r2",
-        "text": "Business is registered",
-        "source_link": "https://example.org/sample/program-13",
-        "check": {
-          "kind": "must_be_registered"
-        }
-      },
-      {
-        "id": "p13-r3",
-        "text": "Has a bank account",
-        "source_link": "https://example.org/sample/program-13",
         "check": {
           "kind": "requires_bank_account"
         }
       }
     ],
     "interest_rate": {
-      "rate": 16,
+      "rate": 8,
       "period": "year",
       "method": "declining"
     },
     "fees": [
       {
         "name": "Processing fee",
-        "amount": 3000,
+        "amount": 150,
+        "percent": null,
+        "timing": "deducted_upfront"
+      }
+    ],
+    "repayment_term": {
+      "payment_count": 36,
+      "frequency": "monthly",
+      "grace_payments": 0
+    },
+    "deadline": "2027-01-14",
+    "required_documents": [
+      "Photo ID",
+      "Business bank statements (3 months)"
+    ],
+    "apply_route": "direct",
+    "field_partner_name": null,
+    "application_link": "https://example.org/sample/program-9",
+    "languages": [
+      "en",
+      "es",
+      "zh",
+      "vi",
+      "tl"
+    ],
+    "status": "open",
+    "last_verified": "2026-11-19",
+    "summary": "A community lender loan repaid monthly; interest is charged only on what you still owe.",
+    "is_sample": true,
+    "trust_rating": "verified",
+    "late_payment": "$25 per late payment",
+    "early_repayment": "Allowed, no charge"
+  },
+  {
+    "id": "p10",
+    "name": "Sample Starter Microloan",
+    "provider": "Sample Mission Community Credit",
+    "type": "microloan",
+    "countries": [
+      "US"
+    ],
+    "regions": [],
+    "amount_min": 5000,
+    "amount_max": 25000,
+    "currency": "USD",
+    "eligibility_rules": [
+      {
+        "id": "p10-r1",
+        "text": "Business is in the United States",
+        "source_link": "https://example.org/sample/program-10",
+        "check": {
+          "kind": "country_in",
+          "values": [
+            "US"
+          ]
+        }
+      },
+      {
+        "id": "p10-r2",
+        "text": "Business is in San Francisco",
+        "source_link": "https://example.org/sample/program-10",
+        "check": {
+          "kind": "city_in",
+          "values": [
+            "San Francisco"
+          ]
+        }
+      },
+      {
+        "id": "p10-r3",
+        "text": "Operating 3 years or less",
+        "source_link": "https://example.org/sample/program-10",
+        "check": {
+          "kind": "max_years_operating",
+          "value": 3
+        }
+      }
+    ],
+    "interest_rate": {
+      "rate": 12,
+      "period": "year",
+      "method": "declining"
+    },
+    "fees": [
+      {
+        "name": "Processing fee",
+        "amount": 100,
+        "percent": null,
+        "timing": "deducted_upfront"
+      }
+    ],
+    "repayment_term": {
+      "payment_count": 24,
+      "frequency": "monthly",
+      "grace_payments": 0
+    },
+    "deadline": "2027-02-15",
+    "required_documents": [
+      "Photo ID",
+      "Business bank statements (3 months)"
+    ],
+    "apply_route": "direct",
+    "field_partner_name": null,
+    "application_link": "https://example.org/sample/program-10",
+    "languages": [
+      "en",
+      "es",
+      "zh",
+      "vi",
+      "tl"
+    ],
+    "status": "open",
+    "last_verified": "2026-11-20",
+    "summary": "For newer businesses that do not yet have a long credit history.",
+    "is_sample": true,
+    "trust_rating": "verified",
+    "late_payment": "$30 per late payment",
+    "early_repayment": "Allowed, no charge"
+  },
+  {
+    "id": "p11",
+    "name": "Sample Women Owned Business Loan",
+    "provider": "Sample Women Capital Fund",
+    "type": "microloan",
+    "countries": [
+      "US"
+    ],
+    "regions": [],
+    "amount_min": 5000,
+    "amount_max": 50000,
+    "currency": "USD",
+    "eligibility_rules": [
+      {
+        "id": "p11-r1",
+        "text": "Business is in the United States",
+        "source_link": "https://example.org/sample/program-11",
+        "check": {
+          "kind": "country_in",
+          "values": [
+            "US"
+          ]
+        }
+      },
+      {
+        "id": "p11-r2",
+        "text": "Business is in San Francisco",
+        "source_link": "https://example.org/sample/program-11",
+        "check": {
+          "kind": "city_in",
+          "values": [
+            "San Francisco"
+          ]
+        }
+      },
+      {
+        "id": "p11-r3",
+        "text": "Business is owned by a woman",
+        "source_link": "https://example.org/sample/program-11",
+        "check": {
+          "kind": "gender_is",
+          "value": "woman"
+        }
+      }
+    ],
+    "interest_rate": {
+      "rate": 7,
+      "period": "year",
+      "method": "declining"
+    },
+    "fees": [],
+    "repayment_term": {
+      "payment_count": 48,
+      "frequency": "monthly",
+      "grace_payments": 0
+    },
+    "deadline": "2027-03-16",
+    "required_documents": [
+      "Photo ID",
+      "Business bank statements (3 months)"
+    ],
+    "apply_route": "direct",
+    "field_partner_name": null,
+    "application_link": "https://example.org/sample/program-11",
+    "languages": [
+      "en",
+      "es",
+      "zh",
+      "vi",
+      "tl"
+    ],
+    "status": "open",
+    "last_verified": "2026-11-21",
+    "summary": "Loans for women-owned businesses with free coaching while you repay.",
+    "is_sample": true,
+    "trust_rating": "verified",
+    "late_payment": "$25 per late payment",
+    "early_repayment": "Allowed, no charge"
+  },
+  {
+    "id": "p12",
+    "name": "Sample Food Truck Equipment Loan",
+    "provider": "Sample Kitchen Capital",
+    "type": "microloan",
+    "countries": [
+      "US"
+    ],
+    "regions": [],
+    "amount_min": 10000,
+    "amount_max": 50000,
+    "currency": "USD",
+    "eligibility_rules": [
+      {
+        "id": "p12-r1",
+        "text": "Business is in the United States",
+        "source_link": "https://example.org/sample/program-12",
+        "check": {
+          "kind": "country_in",
+          "values": [
+            "US"
+          ]
+        }
+      },
+      {
+        "id": "p12-r2",
+        "text": "Business is in San Francisco",
+        "source_link": "https://example.org/sample/program-12",
+        "check": {
+          "kind": "city_in",
+          "values": [
+            "San Francisco"
+          ]
+        }
+      },
+      {
+        "id": "p12-r3",
+        "text": "Business sells food",
+        "source_link": "https://example.org/sample/program-12",
+        "check": {
+          "kind": "business_type_in",
+          "values": [
+            "food_truck",
+            "restaurant"
+          ]
+        }
+      },
+      {
+        "id": "p12-r4",
+        "text": "Monthly sales at least $10,000",
+        "source_link": "https://example.org/sample/program-12",
+        "check": {
+          "kind": "min_monthly_sales",
+          "value": 10000,
+          "currency": "USD"
+        }
+      }
+    ],
+    "interest_rate": {
+      "rate": 10,
+      "period": "year",
+      "method": "declining"
+    },
+    "fees": [
+      {
+        "name": "Processing fee",
+        "amount": 250,
+        "percent": null,
+        "timing": "deducted_upfront"
+      }
+    ],
+    "repayment_term": {
+      "payment_count": 60,
+      "frequency": "monthly",
+      "grace_payments": 0
+    },
+    "deadline": "2027-04-17",
+    "required_documents": [
+      "Photo ID",
+      "Business bank statements (3 months)"
+    ],
+    "apply_route": "direct",
+    "field_partner_name": null,
+    "application_link": "https://example.org/sample/program-12",
+    "languages": [
+      "en",
+      "es",
+      "zh",
+      "vi",
+      "tl"
+    ],
+    "status": "open",
+    "last_verified": "2026-11-22",
+    "summary": "Pays for kitchen equipment and truck upgrades, repaid over up to five years.",
+    "is_sample": true,
+    "trust_rating": "verified",
+    "late_payment": "5% of the missed payment",
+    "early_repayment": "Allowed, no charge"
+  },
+  {
+    "id": "p13",
+    "name": "Sample Repair Shop Tool Loan",
+    "provider": "Sample Trades Credit",
+    "type": "microloan",
+    "countries": [
+      "US"
+    ],
+    "regions": [],
+    "amount_min": 5000,
+    "amount_max": 15000,
+    "currency": "USD",
+    "eligibility_rules": [
+      {
+        "id": "p13-r1",
+        "text": "Business is in the United States",
+        "source_link": "https://example.org/sample/program-13",
+        "check": {
+          "kind": "country_in",
+          "values": [
+            "US"
+          ]
+        }
+      },
+      {
+        "id": "p13-r2",
+        "text": "Business is in San Francisco",
+        "source_link": "https://example.org/sample/program-13",
+        "check": {
+          "kind": "city_in",
+          "values": [
+            "San Francisco"
+          ]
+        }
+      },
+      {
+        "id": "p13-r3",
+        "text": "Business does repairs",
+        "source_link": "https://example.org/sample/program-13",
+        "check": {
+          "kind": "business_type_in",
+          "values": [
+            "repair_shop"
+          ]
+        }
+      }
+    ],
+    "interest_rate": {
+      "rate": 9,
+      "period": "year",
+      "method": "declining"
+    },
+    "fees": [
+      {
+        "name": "Processing fee",
+        "amount": 75,
         "percent": null,
         "timing": "deducted_upfront"
       }
@@ -848,344 +1021,79 @@
     },
     "deadline": "2027-05-18",
     "required_documents": [
-      "National ID",
-      "Business registration certificate",
-      "Bank statement (6 months)"
+      "Photo ID",
+      "Business bank statements (3 months)"
     ],
     "apply_route": "direct",
     "field_partner_name": null,
     "application_link": "https://example.org/sample/program-13",
     "languages": [
       "en",
-      "sw"
+      "es",
+      "zh",
+      "vi",
+      "tl"
     ],
     "status": "open",
     "last_verified": "2026-11-23",
-    "summary": "Larger loans for registered businesses with a bank account.",
+    "summary": "Helps repair shops buy tools and parts that pay for themselves.",
     "is_sample": true,
     "trust_rating": "verified",
-    "late_payment": "3% per month on arrears",
-    "early_repayment": "2% fee on balance"
+    "late_payment": "$20 per late payment",
+    "early_repayment": "Allowed, no charge"
   },
   {
     "id": "p14",
-    "name": "Sample Repair Shop Tool Loan",
-    "provider": "Sample Artisan Credit",
+    "name": "Sample Retail Inventory Loan",
+    "provider": "Sample Corner Shop Lending",
     "type": "microloan",
     "countries": [
-      "KE"
+      "US"
     ],
     "regions": [],
     "amount_min": 5000,
-    "amount_max": 40000,
-    "currency": "KES",
+    "amount_max": 30000,
+    "currency": "USD",
     "eligibility_rules": [
       {
         "id": "p14-r1",
-        "text": "Business is in Kenya",
+        "text": "Business is in the United States",
         "source_link": "https://example.org/sample/program-14",
         "check": {
           "kind": "country_in",
           "values": [
-            "KE"
+            "US"
           ]
         }
       },
       {
         "id": "p14-r2",
-        "text": "Business does repairs",
+        "text": "Business is in San Francisco",
+        "source_link": "https://example.org/sample/program-14",
+        "check": {
+          "kind": "city_in",
+          "values": [
+            "San Francisco"
+          ]
+        }
+      },
+      {
+        "id": "p14-r3",
+        "text": "Business is a shop, salon or food seller",
         "source_link": "https://example.org/sample/program-14",
         "check": {
           "kind": "business_type_in",
           "values": [
-            "repair_shop"
+            "retail_shop",
+            "food_truck",
+            "restaurant",
+            "salon"
           ]
         }
       }
     ],
     "interest_rate": {
-      "rate": 3,
-      "period": "month",
-      "method": "flat"
-    },
-    "fees": [
-      {
-        "name": "Processing fee",
-        "amount": 800,
-        "percent": null,
-        "timing": "deducted_upfront"
-      }
-    ],
-    "repayment_term": {
-      "payment_count": 6,
-      "frequency": "monthly",
-      "grace_payments": 0
-    },
-    "deadline": "2027-06-19",
-    "required_documents": [
-      "National ID",
-      "Mobile money statement (3 months)"
-    ],
-    "apply_route": "direct",
-    "field_partner_name": null,
-    "application_link": "https://example.org/sample/program-14",
-    "languages": [
-      "en",
-      "sw"
-    ],
-    "status": "open",
-    "last_verified": "2026-11-24",
-    "summary": "Helps repair workers buy tools that pay for themselves.",
-    "is_sample": true,
-    "trust_rating": "verified",
-    "late_payment": "KES 300 per late payment",
-    "early_repayment": "Allowed, no charge"
-  },
-  {
-    "id": "p15",
-    "name": "Sample Kiosk Stock Loan",
-    "provider": "Sample City Microfinance",
-    "type": "microloan",
-    "countries": [
-      "KE"
-    ],
-    "regions": [],
-    "amount_min": 5000,
-    "amount_max": 80000,
-    "currency": "KES",
-    "eligibility_rules": [
-      {
-        "id": "p15-r1",
-        "text": "Business is in Kenya",
-        "source_link": "https://example.org/sample/program-15",
-        "check": {
-          "kind": "country_in",
-          "values": [
-            "KE"
-          ]
-        }
-      },
-      {
-        "id": "p15-r2",
-        "text": "Business is a shop or food seller",
-        "source_link": "https://example.org/sample/program-15",
-        "check": {
-          "kind": "business_type_in",
-          "values": [
-            "small_shop",
-            "food_stall",
-            "vegetable_seller",
-            "fruit_seller",
-            "fish_seller"
-          ]
-        }
-      }
-    ],
-    "interest_rate": {
-      "rate": 2.5,
-      "period": "month",
-      "method": "declining"
-    },
-    "fees": [
-      {
-        "name": "Processing fee",
-        "amount": 600,
-        "percent": null,
-        "timing": "deducted_upfront"
-      }
-    ],
-    "repayment_term": {
-      "payment_count": 6,
-      "frequency": "monthly",
-      "grace_payments": 0
-    },
-    "deadline": "2027-07-20",
-    "required_documents": [
-      "National ID",
-      "Mobile money statement (3 months)"
-    ],
-    "apply_route": "direct",
-    "field_partner_name": null,
-    "application_link": "https://example.org/sample/program-15",
-    "languages": [
-      "en",
-      "sw"
-    ],
-    "status": "open",
-    "last_verified": "2026-11-25",
-    "summary": "Short loans to restock a shop before busy seasons.",
-    "is_sample": true,
-    "trust_rating": "verified",
-    "late_payment": "KES 250 per late payment",
-    "early_repayment": "Allowed, no charge"
-  },
-  {
-    "id": "p16",
-    "name": "Sample Crowd Loan for Market Women",
-    "provider": "Sample Crowd Lending Platform",
-    "type": "crowdfunded_loan",
-    "countries": [
-      "KE"
-    ],
-    "regions": [],
-    "amount_min": 10000,
-    "amount_max": 80000,
-    "currency": "KES",
-    "eligibility_rules": [
-      {
-        "id": "p16-r1",
-        "text": "Business is in Kenya",
-        "source_link": "https://example.org/sample/program-16",
-        "check": {
-          "kind": "country_in",
-          "values": [
-            "KE"
-          ]
-        }
-      },
-      {
-        "id": "p16-r2",
-        "text": "Has a mobile money account",
-        "source_link": "https://example.org/sample/program-16",
-        "check": {
-          "kind": "requires_mobile_money"
-        }
-      }
-    ],
-    "interest_rate": {
-      "rate": 0,
-      "period": "year",
-      "method": "declining"
-    },
-    "fees": [],
-    "repayment_term": {
-      "payment_count": 12,
-      "frequency": "monthly",
-      "grace_payments": 0
-    },
-    "deadline": "2027-08-21",
-    "required_documents": [
-      "National ID",
-      "Mobile money statement (3 months)"
-    ],
-    "apply_route": "field_partner",
-    "field_partner_name": "Sample Lakeside Partners",
-    "application_link": "https://example.org/sample/program-16",
-    "languages": [
-      "en",
-      "sw"
-    ],
-    "status": "open",
-    "last_verified": "2026-11-26",
-    "summary": "Lenders from many places each fund a small part of your loan at zero interest.",
-    "is_sample": true,
-    "trust_rating": "verified",
-    "late_payment": "None stated by partner",
-    "early_repayment": "Allowed, no charge"
-  },
-  {
-    "id": "p17",
-    "name": "Sample Crowd Loan for Farmers",
-    "provider": "Sample Crowd Lending Platform",
-    "type": "crowdfunded_loan",
-    "countries": [
-      "KE"
-    ],
-    "regions": [],
-    "amount_min": 15000,
-    "amount_max": 100000,
-    "currency": "KES",
-    "eligibility_rules": [
-      {
-        "id": "p17-r1",
-        "text": "Business is in Kenya",
-        "source_link": "https://example.org/sample/program-17",
-        "check": {
-          "kind": "country_in",
-          "values": [
-            "KE"
-          ]
-        }
-      },
-      {
-        "id": "p17-r2",
-        "text": "Business is farming",
-        "source_link": "https://example.org/sample/program-17",
-        "check": {
-          "kind": "business_type_in",
-          "values": [
-            "farm"
-          ]
-        }
-      }
-    ],
-    "interest_rate": {
-      "rate": 8,
-      "period": "year",
-      "method": "declining"
-    },
-    "fees": [],
-    "repayment_term": {
-      "payment_count": 12,
-      "frequency": "monthly",
-      "grace_payments": 0
-    },
-    "deadline": "2027-09-22",
-    "required_documents": [
-      "National ID",
-      "Mobile money statement (3 months)"
-    ],
-    "apply_route": "field_partner",
-    "field_partner_name": "Sample Rural Partners",
-    "application_link": "https://example.org/sample/program-17",
-    "languages": [
-      "en",
-      "sw"
-    ],
-    "status": "open",
-    "last_verified": "2026-11-27",
-    "summary": "Community lenders help farmers buy equipment, repaid over time.",
-    "is_sample": true,
-    "trust_rating": "verified",
-    "late_payment": "KES 100 per late payment",
-    "early_repayment": "Allowed, no charge"
-  },
-  {
-    "id": "p18",
-    "name": "Sample Crowd Loan for Shops",
-    "provider": "Sample Neighbourhood Lenders",
-    "type": "crowdfunded_loan",
-    "countries": [
-      "KE"
-    ],
-    "regions": [],
-    "amount_min": 10000,
-    "amount_max": 60000,
-    "currency": "KES",
-    "eligibility_rules": [
-      {
-        "id": "p18-r1",
-        "text": "Business is in Kenya",
-        "source_link": "https://example.org/sample/program-18",
-        "check": {
-          "kind": "country_in",
-          "values": [
-            "KE"
-          ]
-        }
-      },
-      {
-        "id": "p18-r2",
-        "text": "Operating at least 1 year",
-        "source_link": "https://example.org/sample/program-18",
-        "check": {
-          "kind": "min_years_operating",
-          "value": 1
-        }
-      }
-    ],
-    "interest_rate": {
-      "rate": 5,
+      "rate": 14,
       "period": "year",
       "method": "declining"
     },
@@ -1198,58 +1106,476 @@
       }
     ],
     "repayment_term": {
-      "payment_count": 10,
+      "payment_count": 12,
+      "frequency": "monthly",
+      "grace_payments": 0
+    },
+    "deadline": "2027-06-19",
+    "required_documents": [
+      "Photo ID",
+      "Business bank statements (3 months)"
+    ],
+    "apply_route": "direct",
+    "field_partner_name": null,
+    "application_link": "https://example.org/sample/program-14",
+    "languages": [
+      "en",
+      "es",
+      "zh",
+      "vi",
+      "tl"
+    ],
+    "status": "open",
+    "last_verified": "2026-11-24",
+    "summary": "Short loans to stock up before a busy season.",
+    "is_sample": true,
+    "trust_rating": "verified",
+    "late_payment": "$35 per late payment",
+    "early_repayment": "Allowed, no charge"
+  },
+  {
+    "id": "p15",
+    "name": "Sample Legacy Shop Loan",
+    "provider": "Sample Legacy Community Lender",
+    "type": "microloan",
+    "countries": [
+      "US"
+    ],
+    "regions": [],
+    "amount_min": 5000,
+    "amount_max": 40000,
+    "currency": "USD",
+    "eligibility_rules": [
+      {
+        "id": "p15-r1",
+        "text": "Business is in the United States",
+        "source_link": "https://example.org/sample/program-15",
+        "check": {
+          "kind": "country_in",
+          "values": [
+            "US"
+          ]
+        }
+      },
+      {
+        "id": "p15-r2",
+        "text": "Business is in San Francisco",
+        "source_link": "https://example.org/sample/program-15",
+        "check": {
+          "kind": "city_in",
+          "values": [
+            "San Francisco"
+          ]
+        }
+      },
+      {
+        "id": "p15-r3",
+        "text": "Operating 10 years or more",
+        "source_link": "https://example.org/sample/program-15",
+        "check": {
+          "kind": "min_years_operating",
+          "value": 10
+        }
+      },
+      {
+        "id": "p15-r4",
+        "text": "Business is registered with the city",
+        "source_link": "https://example.org/sample/program-15",
+        "check": {
+          "kind": "must_be_registered"
+        }
+      }
+    ],
+    "interest_rate": {
+      "rate": 6,
+      "period": "year",
+      "method": "declining"
+    },
+    "fees": [],
+    "repayment_term": {
+      "payment_count": 60,
+      "frequency": "monthly",
+      "grace_payments": 0
+    },
+    "deadline": "2027-07-20",
+    "required_documents": [
+      "Photo ID",
+      "Business registration certificate",
+      "Business bank statements (3 months)"
+    ],
+    "apply_route": "direct",
+    "field_partner_name": null,
+    "application_link": "https://example.org/sample/program-15",
+    "languages": [
+      "en",
+      "es",
+      "zh",
+      "vi",
+      "tl"
+    ],
+    "status": "open",
+    "last_verified": "2026-11-25",
+    "summary": "Low-rate loans for registered businesses that have served their block for a decade.",
+    "is_sample": true,
+    "trust_rating": "verified",
+    "late_payment": "$20 per late payment",
+    "early_repayment": "Allowed, no charge"
+  },
+  {
+    "id": "p16",
+    "name": "Sample Crowd Loan for Women Owners",
+    "provider": "Sample Neighbor Lending Platform",
+    "type": "crowdfunded_loan",
+    "countries": [
+      "US"
+    ],
+    "regions": [],
+    "amount_min": 1000,
+    "amount_max": 15000,
+    "currency": "USD",
+    "eligibility_rules": [
+      {
+        "id": "p16-r1",
+        "text": "Business is in the United States",
+        "source_link": "https://example.org/sample/program-16",
+        "check": {
+          "kind": "country_in",
+          "values": [
+            "US"
+          ]
+        }
+      },
+      {
+        "id": "p16-r2",
+        "text": "Business is in San Francisco",
+        "source_link": "https://example.org/sample/program-16",
+        "check": {
+          "kind": "city_in",
+          "values": [
+            "San Francisco"
+          ]
+        }
+      },
+      {
+        "id": "p16-r3",
+        "text": "Business is owned by a woman",
+        "source_link": "https://example.org/sample/program-16",
+        "check": {
+          "kind": "gender_is",
+          "value": "woman"
+        }
+      }
+    ],
+    "interest_rate": {
+      "rate": 0,
+      "period": "year",
+      "method": "declining"
+    },
+    "fees": [],
+    "repayment_term": {
+      "payment_count": 24,
+      "frequency": "monthly",
+      "grace_payments": 0
+    },
+    "deadline": "2027-08-21",
+    "required_documents": [
+      "Photo ID",
+      "Business bank statements (3 months)"
+    ],
+    "apply_route": "field_partner",
+    "field_partner_name": "Sample Bay Lending Trustee",
+    "application_link": "https://example.org/sample/program-16",
+    "languages": [
+      "en",
+      "es",
+      "zh",
+      "vi",
+      "tl"
+    ],
+    "status": "open",
+    "last_verified": "2026-11-26",
+    "summary": "Many people each lend a small part of your loan at zero interest. You still pay it all back.",
+    "is_sample": true,
+    "trust_rating": "verified",
+    "late_payment": "None stated by the trustee",
+    "early_repayment": "Allowed, no charge"
+  },
+  {
+    "id": "p17",
+    "name": "Sample Crowd Loan for New Shops",
+    "provider": "Sample Neighbor Lending Platform",
+    "type": "crowdfunded_loan",
+    "countries": [
+      "US"
+    ],
+    "regions": [],
+    "amount_min": 1000,
+    "amount_max": 10000,
+    "currency": "USD",
+    "eligibility_rules": [
+      {
+        "id": "p17-r1",
+        "text": "Business is in the United States",
+        "source_link": "https://example.org/sample/program-17",
+        "check": {
+          "kind": "country_in",
+          "values": [
+            "US"
+          ]
+        }
+      },
+      {
+        "id": "p17-r2",
+        "text": "Business is in San Francisco",
+        "source_link": "https://example.org/sample/program-17",
+        "check": {
+          "kind": "city_in",
+          "values": [
+            "San Francisco"
+          ]
+        }
+      },
+      {
+        "id": "p17-r3",
+        "text": "Operating 3 years or less",
+        "source_link": "https://example.org/sample/program-17",
+        "check": {
+          "kind": "max_years_operating",
+          "value": 3
+        }
+      }
+    ],
+    "interest_rate": {
+      "rate": 0,
+      "period": "year",
+      "method": "declining"
+    },
+    "fees": [],
+    "repayment_term": {
+      "payment_count": 18,
+      "frequency": "monthly",
+      "grace_payments": 0
+    },
+    "deadline": "2027-09-22",
+    "required_documents": [
+      "Photo ID",
+      "Business bank statements (3 months)"
+    ],
+    "apply_route": "field_partner",
+    "field_partner_name": "Sample Bay Lending Trustee",
+    "application_link": "https://example.org/sample/program-17",
+    "languages": [
+      "en",
+      "es",
+      "zh",
+      "vi",
+      "tl"
+    ],
+    "status": "open",
+    "last_verified": "2026-11-27",
+    "summary": "Supporters fund newer businesses in small parts at zero interest, repaid monthly.",
+    "is_sample": true,
+    "trust_rating": "verified",
+    "late_payment": "None stated by the trustee",
+    "early_repayment": "Allowed, no charge"
+  },
+  {
+    "id": "p18",
+    "name": "Sample Crowd Loan for Neighborhood Businesses",
+    "provider": "Sample Neighbor Lending Platform",
+    "type": "crowdfunded_loan",
+    "countries": [
+      "US"
+    ],
+    "regions": [],
+    "amount_min": 1000,
+    "amount_max": 15000,
+    "currency": "USD",
+    "eligibility_rules": [
+      {
+        "id": "p18-r1",
+        "text": "Business is in the United States",
+        "source_link": "https://example.org/sample/program-18",
+        "check": {
+          "kind": "country_in",
+          "values": [
+            "US"
+          ]
+        }
+      },
+      {
+        "id": "p18-r2",
+        "text": "Business is in San Francisco",
+        "source_link": "https://example.org/sample/program-18",
+        "check": {
+          "kind": "city_in",
+          "values": [
+            "San Francisco"
+          ]
+        }
+      },
+      {
+        "id": "p18-r3",
+        "text": "Operating at least 1 year",
+        "source_link": "https://example.org/sample/program-18",
+        "check": {
+          "kind": "min_years_operating",
+          "value": 1
+        }
+      }
+    ],
+    "interest_rate": {
+      "rate": 0,
+      "period": "year",
+      "method": "declining"
+    },
+    "fees": [],
+    "repayment_term": {
+      "payment_count": 36,
       "frequency": "monthly",
       "grace_payments": 0
     },
     "deadline": "2027-01-23",
     "required_documents": [
-      "National ID",
-      "Mobile money statement (3 months)"
+      "Photo ID",
+      "Business bank statements (3 months)"
     ],
-    "apply_route": "direct",
-    "field_partner_name": null,
+    "apply_route": "field_partner",
+    "field_partner_name": "Sample Bay Lending Trustee",
     "application_link": "https://example.org/sample/program-18",
     "languages": [
       "en",
-      "sw"
+      "es",
+      "zh",
+      "vi",
+      "tl"
     ],
     "status": "open",
     "last_verified": "2026-11-10",
-    "summary": "Neighbours and supporters fund shop owners in small parts.",
+    "summary": "Neighbors and customers fund local businesses at zero interest.",
     "is_sample": true,
     "trust_rating": "verified",
-    "late_payment": "KES 100 per late payment",
+    "late_payment": "None stated by the trustee",
     "early_repayment": "Allowed, no charge"
   },
   {
     "id": "p19",
-    "name": "Sample Small Business Pitch Competition",
-    "provider": "Sample Innovation Hub",
-    "type": "competition",
+    "name": "Sample Lending Circle Loan",
+    "provider": "Sample Lending Circle Network",
+    "type": "microloan",
     "countries": [
-      "KE"
+      "US"
     ],
     "regions": [],
-    "amount_min": 25000,
-    "amount_max": 200000,
-    "currency": "KES",
+    "amount_min": 1000,
+    "amount_max": 5000,
+    "currency": "USD",
     "eligibility_rules": [
       {
         "id": "p19-r1",
-        "text": "Business is in Kenya",
+        "text": "Business is in the United States",
         "source_link": "https://example.org/sample/program-19",
         "check": {
           "kind": "country_in",
           "values": [
-            "KE"
+            "US"
           ]
         }
       },
       {
         "id": "p19-r2",
-        "text": "Operating at least 1 year",
+        "text": "Business is in San Francisco",
         "source_link": "https://example.org/sample/program-19",
+        "check": {
+          "kind": "city_in",
+          "values": [
+            "San Francisco"
+          ]
+        }
+      },
+      {
+        "id": "p19-r3",
+        "text": "Member of a lending circle or savings group",
+        "source_link": "https://example.org/sample/program-19",
+        "check": {
+          "kind": "member_of",
+          "group_type": "savings_group"
+        }
+      }
+    ],
+    "interest_rate": {
+      "rate": 0,
+      "period": "year",
+      "method": "declining"
+    },
+    "fees": [],
+    "repayment_term": {
+      "payment_count": 10,
+      "frequency": "monthly",
+      "grace_payments": 0
+    },
+    "deadline": "2027-02-24",
+    "required_documents": [
+      "Photo ID",
+      "Business bank statements (3 months)"
+    ],
+    "apply_route": "direct",
+    "field_partner_name": null,
+    "application_link": "https://example.org/sample/program-19",
+    "languages": [
+      "en",
+      "es",
+      "zh",
+      "vi",
+      "tl"
+    ],
+    "status": "open",
+    "last_verified": "2026-11-11",
+    "summary": "Members of a lending circle take turns borrowing from money the group saves together. Everyone in the circle shares responsibility for repayment.",
+    "is_sample": true,
+    "trust_rating": "verified",
+    "late_payment": "Set by your circle",
+    "early_repayment": "Allowed, no charge"
+  },
+  {
+    "id": "p20",
+    "name": "Sample Small Business Pitch Prize",
+    "provider": "Sample Startup Hub",
+    "type": "competition",
+    "countries": [
+      "US"
+    ],
+    "regions": [],
+    "amount_min": 5000,
+    "amount_max": 20000,
+    "currency": "USD",
+    "eligibility_rules": [
+      {
+        "id": "p20-r1",
+        "text": "Business is in the United States",
+        "source_link": "https://example.org/sample/program-20",
+        "check": {
+          "kind": "country_in",
+          "values": [
+            "US"
+          ]
+        }
+      },
+      {
+        "id": "p20-r2",
+        "text": "Business is in San Francisco",
+        "source_link": "https://example.org/sample/program-20",
+        "check": {
+          "kind": "city_in",
+          "values": [
+            "San Francisco"
+          ]
+        }
+      },
+      {
+        "id": "p20-r3",
+        "text": "Operating at least 1 year",
+        "source_link": "https://example.org/sample/program-20",
         "check": {
           "kind": "min_years_operating",
           "value": 1
@@ -1259,54 +1585,68 @@
     "interest_rate": null,
     "fees": [],
     "repayment_term": null,
-    "deadline": "2027-02-24",
+    "deadline": "2027-03-05",
     "required_documents": [
-      "National ID",
-      "Mobile money statement (3 months)"
+      "Photo ID",
+      "Business bank statements (3 months)"
     ],
     "apply_route": "direct",
     "field_partner_name": null,
-    "application_link": "https://example.org/sample/program-19",
+    "application_link": "https://example.org/sample/program-20",
     "languages": [
       "en",
-      "sw"
+      "es",
+      "zh",
+      "vi",
+      "tl"
     ],
     "status": "open",
-    "last_verified": "2026-11-11",
-    "summary": "Tell your business story and win a cash prize plus mentoring.",
+    "last_verified": "2026-11-12",
+    "summary": "Tell your business story in five minutes and compete for a cash prize plus mentoring.",
     "is_sample": true,
     "trust_rating": "verified",
     "late_payment": null,
     "early_repayment": null
   },
   {
-    "id": "p20",
-    "name": "Sample Women in Business Award",
-    "provider": "Sample Enterprise Awards",
+    "id": "p21",
+    "name": "Sample Women in Business Pitch Award",
+    "provider": "Sample Founders Awards",
     "type": "competition",
     "countries": [
-      "KE"
+      "US"
     ],
     "regions": [],
-    "amount_min": 50000,
-    "amount_max": 150000,
-    "currency": "KES",
+    "amount_min": 5000,
+    "amount_max": 15000,
+    "currency": "USD",
     "eligibility_rules": [
       {
-        "id": "p20-r1",
-        "text": "Business is in Kenya",
-        "source_link": "https://example.org/sample/program-20",
+        "id": "p21-r1",
+        "text": "Business is in the United States",
+        "source_link": "https://example.org/sample/program-21",
         "check": {
           "kind": "country_in",
           "values": [
-            "KE"
+            "US"
           ]
         }
       },
       {
-        "id": "p20-r2",
+        "id": "p21-r2",
+        "text": "Business is in San Francisco",
+        "source_link": "https://example.org/sample/program-21",
+        "check": {
+          "kind": "city_in",
+          "values": [
+            "San Francisco"
+          ]
+        }
+      },
+      {
+        "id": "p21-r3",
         "text": "Business is owned by a woman",
-        "source_link": "https://example.org/sample/program-20",
+        "source_link": "https://example.org/sample/program-21",
         "check": {
           "kind": "gender_is",
           "value": "woman"
@@ -1316,69 +1656,24 @@
     "interest_rate": null,
     "fees": [],
     "repayment_term": null,
-    "deadline": "2027-03-05",
-    "required_documents": [
-      "National ID",
-      "Mobile money statement (3 months)"
-    ],
-    "apply_route": "direct",
-    "field_partner_name": null,
-    "application_link": "https://example.org/sample/program-20",
-    "languages": [
-      "en",
-      "sw"
-    ],
-    "status": "open",
-    "last_verified": "2026-11-12",
-    "summary": "Celebrates women owners who grow and hire in their towns.",
-    "is_sample": true,
-    "trust_rating": "verified",
-    "late_payment": null,
-    "early_repayment": null
-  },
-  {
-    "id": "p21",
-    "name": "Sample Green Idea Challenge",
-    "provider": "Sample Climate Lab",
-    "type": "competition",
-    "countries": [
-      "KE"
-    ],
-    "regions": [],
-    "amount_min": 20000,
-    "amount_max": 100000,
-    "currency": "KES",
-    "eligibility_rules": [
-      {
-        "id": "p21-r1",
-        "text": "Business is in Kenya",
-        "source_link": "https://example.org/sample/program-21",
-        "check": {
-          "kind": "country_in",
-          "values": [
-            "KE"
-          ]
-        }
-      }
-    ],
-    "interest_rate": null,
-    "fees": [],
-    "repayment_term": null,
     "deadline": "2027-04-06",
     "required_documents": [
-      "National ID",
-      "Mobile money statement (3 months)"
+      "Photo ID",
+      "Business bank statements (3 months)"
     ],
     "apply_route": "direct",
     "field_partner_name": null,
     "application_link": "https://example.org/sample/program-21",
     "languages": [
       "en",
-      "sw"
+      "es",
+      "zh",
+      "vi",
+      "tl"
     ],
     "status": "open",
     "last_verified": "2026-11-13",
-    "summary": "Prizes for simple ideas that cut waste or save energy.",
+    "summary": "Celebrates women owners who grow and hire in their neighborhood.",
     "is_sample": true,
     "trust_rating": "verified",
     "late_payment": null,
@@ -1386,35 +1681,37 @@
   },
   {
     "id": "p22",
-    "name": "Sample Cooperative Equipment Grant",
-    "provider": "Sample Cooperative Union",
-    "type": "grant",
+    "name": "Sample Green Storefront Challenge",
+    "provider": "Sample Climate Lab",
+    "type": "competition",
     "countries": [
-      "KE"
+      "US"
     ],
     "regions": [],
-    "amount_min": 40000,
-    "amount_max": 200000,
-    "currency": "KES",
+    "amount_min": 5000,
+    "amount_max": 10000,
+    "currency": "USD",
     "eligibility_rules": [
       {
         "id": "p22-r1",
-        "text": "Business is in Kenya",
+        "text": "Business is in the United States",
         "source_link": "https://example.org/sample/program-22",
         "check": {
           "kind": "country_in",
           "values": [
-            "KE"
+            "US"
           ]
         }
       },
       {
         "id": "p22-r2",
-        "text": "Member of a cooperative",
+        "text": "Business is in San Francisco",
         "source_link": "https://example.org/sample/program-22",
         "check": {
-          "kind": "member_of",
-          "group_type": "cooperative"
+          "kind": "city_in",
+          "values": [
+            "San Francisco"
+          ]
         }
       }
     ],
@@ -1423,19 +1720,22 @@
     "repayment_term": null,
     "deadline": "2027-05-07",
     "required_documents": [
-      "National ID",
-      "Mobile money statement (3 months)"
+      "Photo ID",
+      "Business bank statements (3 months)"
     ],
     "apply_route": "direct",
     "field_partner_name": null,
     "application_link": "https://example.org/sample/program-22",
     "languages": [
       "en",
-      "sw"
+      "es",
+      "zh",
+      "vi",
+      "tl"
     ],
     "status": "open",
     "last_verified": "2026-11-14",
-    "summary": "Helps cooperative members share equipment they could not buy alone.",
+    "summary": "Prizes for simple ideas that cut waste or save energy in a small shop.",
     "is_sample": true,
     "trust_rating": "verified",
     "late_payment": null,
@@ -1443,25 +1743,36 @@
   },
   {
     "id": "p23",
-    "name": "Sample Instant Business Grant",
-    "provider": "Sample Quick Funds Agency",
+    "name": "Sample Federal Small Business Grant Release",
+    "provider": "Sample Grant Release Office",
     "type": "grant",
     "countries": [
-      "KE"
+      "US"
     ],
     "regions": [],
-    "amount_min": 50000,
-    "amount_max": 500000,
-    "currency": "KES",
+    "amount_min": 15000,
+    "amount_max": 15000,
+    "currency": "USD",
     "eligibility_rules": [
       {
         "id": "p23-r1",
-        "text": "Business is in Kenya",
+        "text": "Business is in the United States",
         "source_link": "https://example.org/sample/program-23",
         "check": {
           "kind": "country_in",
           "values": [
-            "KE"
+            "US"
+          ]
+        }
+      },
+      {
+        "id": "p23-r2",
+        "text": "Business is in San Francisco",
+        "source_link": "https://example.org/sample/program-23",
+        "check": {
+          "kind": "city_in",
+          "values": [
+            "San Francisco"
           ]
         }
       }
@@ -1471,19 +1782,22 @@
     "repayment_term": null,
     "deadline": "2027-06-08",
     "required_documents": [
-      "National ID",
-      "Release fee of KES 2,500 paid upfront"
+      "Photo ID",
+      "Processing fee of $250 paid upfront by gift card or Zelle"
     ],
     "apply_route": "direct",
     "field_partner_name": null,
     "application_link": "https://example.org/sample/program-23",
     "languages": [
       "en",
-      "sw"
+      "es",
+      "zh",
+      "vi",
+      "tl"
     ],
     "status": "pending_review",
     "last_verified": "2026-11-15",
-    "summary": "Claims to give large grants to anyone within one day.",
+    "summary": "Claims a federal grant is already approved and asks for a processing fee to release it.",
     "is_sample": true,
     "trust_rating": "suspicious",
     "late_payment": null,
@@ -1491,65 +1805,72 @@
   },
   {
     "id": "p24",
-    "name": "Sample Rural Traders Microloan",
-    "provider": "Sample New Lender",
+    "name": "Sample Fast Cash Advance",
+    "provider": "Sample Quick Capital",
     "type": "microloan",
     "countries": [
-      "KE"
+      "US"
     ],
     "regions": [],
     "amount_min": 5000,
     "amount_max": 50000,
-    "currency": "KES",
+    "currency": "USD",
     "eligibility_rules": [
       {
         "id": "p24-r1",
-        "text": "Business is in Kenya",
+        "text": "Business is in the United States",
         "source_link": "https://example.org/sample/program-24",
         "check": {
           "kind": "country_in",
           "values": [
-            "KE"
+            "US"
+          ]
+        }
+      },
+      {
+        "id": "p24-r2",
+        "text": "Business is in San Francisco",
+        "source_link": "https://example.org/sample/program-24",
+        "check": {
+          "kind": "city_in",
+          "values": [
+            "San Francisco"
           ]
         }
       }
     ],
     "interest_rate": {
-      "rate": 4,
+      "rate": 5,
       "period": "month",
       "method": "flat"
     },
-    "fees": [
-      {
-        "name": "Processing fee",
-        "amount": 1000,
-        "percent": null,
-        "timing": "deducted_upfront"
-      }
-    ],
+    "fees": [],
     "repayment_term": {
-      "payment_count": 26,
-      "frequency": "weekly",
+      "payment_count": 8,
+      "frequency": "monthly",
       "grace_payments": 0
     },
     "deadline": "2027-07-09",
     "required_documents": [
-      "National ID",
-      "Mobile money statement (3 months)"
+      "Photo ID",
+      "Business bank statements (3 months)"
     ],
     "apply_route": "direct",
     "field_partner_name": null,
     "application_link": "https://example.org/sample/program-24",
     "languages": [
       "en",
-      "sw"
+      "es",
+      "zh",
+      "vi",
+      "tl"
     ],
     "status": "pending_review",
     "last_verified": "2026-11-16",
-    "summary": "A new lender we are still checking.",
+    "summary": "A merchant cash advance: sold as an advance, repaid like a loan by daily debits from your bank account. We are still checking it.",
     "is_sample": true,
-    "trust_rating": "verified",
+    "trust_rating": "suspicious",
     "late_payment": "Not stated",
-    "early_repayment": "Not stated"
+    "early_repayment": "Not stated; the full factor amount is still owed"
   }
 ]

@@ -141,6 +141,8 @@
 .agx-jobtext b { display: block; font-size: 14px; }
 .agx-jobtext span { display: block; margin-top: 2px; color: #6b7588; font-size: 12px; line-height: 1.4; }
 .agx-jobrow select { min-height: 38px; padding: 0 10px; border: 1px solid #cfd6e3; background: #fff; font: inherit; font-size: 13px; color: #12203a; }
+.agx-modelrow { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.agx-modelrow select { min-height: 38px; min-width: 220px; padding: 0 10px; border: 1px solid #cfd6e3; background: #fff; font: inherit; font-size: 13px; color: #12203a; }
 
 .agx-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .agx-grid > .agx-box:first-child:not([data-day]) { grid-column: 1 / -1; }

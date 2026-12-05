@@ -6,7 +6,7 @@
 import express, { type Express, type NextFunction, type Request, type Response } from 'express';
 import cors from 'cors';
 import { AGENT_NAMES, FIRST_VERSION_AGENTS, type AgentStatus } from '@gff/shared';
-import { isMockMode, modelConfig, setForceMock } from './lib/model';
+import { isMockMode, listModels, modelChoice, modelConfig, QODER_DEFAULT_MODEL, setForceMock, setModelChoice } from './lib/model';
 import * as store from './lib/store';
 import { sseHandler } from './lib/events';
 import { cleanMemory } from './lib/memory';
@@ -169,6 +169,32 @@ export function createApp(): Express {
     if (typeof req.body?.force_mock === 'boolean') setForceMock(req.body.force_mock);
     if (typeof req.body?.schedules_paused === 'boolean') updateSchedules({ paused: req.body.schedules_paused });
     res.json({ schedules_paused: getSchedules().paused, mock_mode: isMockMode() });
+  });
+
+  /* ---------- model choice (Agent settings) ---------- */
+  const modelInfo = async () => {
+    const cfg = modelConfig();
+    const fromEnv = (process.env.MODEL_NAME ?? '').trim() || (cfg.provider === 'qoder' ? QODER_DEFAULT_MODEL : '');
+    return { provider: cfg.provider, model: cfg.model || null, chosen: modelChoice(), default_model: fromEnv || null, mock_mode: cfg.mock, models: await listModels() };
+  };
+  app.get('/api/model', async (_req, res, next) => {
+    try {
+      res.json(await modelInfo());
+    } catch (e) {
+      next(e);
+    }
+  });
+  app.post('/api/model', async (req, res, next) => {
+    try {
+      const name = req.body?.model;
+      if (name !== null && (typeof name !== 'string' || name.length > 100)) return void res.status(400).json({ error: { code: 'bad_request', message: 'model must be a model name, or null for the default.' } });
+      const models = await listModels();
+      if (name && models.length && !models.includes(name)) return void res.status(400).json({ error: { code: 'bad_request', message: `Unknown model "${name}". Models: ${models.join(', ')}` } });
+      setModelChoice(name);
+      res.json(await modelInfo());
+    } catch (e) {
+      next(e);
+    }
   });
 
   /* ---------- live updates ---------- */

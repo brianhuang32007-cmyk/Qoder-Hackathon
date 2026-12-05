@@ -6,8 +6,8 @@
   var t = function (k, e) { return MF.t ? MF.t(k, e) : e; };
   var esc = function (s) { return MF.esc(s == null ? '' : s); };
 
-  var TYPE_LABEL = { food: 'Food', retail: 'Shop or kiosk', tailoring: 'Tailoring', farming: 'Farming', repair: 'Repair', other: 'Something else' };
-  var GROUP_LABEL = { savings_group: 'Savings group', cooperative: 'Cooperative', association: 'Traders association', other: 'Group' };
+  var TYPE_LABEL = { food: 'Food truck or restaurant', retail: 'Retail shop', tailoring: 'Tailoring or alterations', salon: 'Salon', repair: 'Repairs', other: 'Something else' };
+  var GROUP_LABEL = { savings_group: 'Lending circle or savings group', cooperative: 'Cooperative', association: 'Merchants association', other: 'Group' };
   var COLORS = { note: '#1e7a4f', tag: '#e3a33b', profile: '#0f3d2a', fact: '#1a7fc1' };
 
   /* ------------------------------------------------------------ helpers */
@@ -38,7 +38,7 @@
     if (diff === 1) return t('mem_yesterday', 'Yesterday') + ' ' + time;
     return d.toLocaleDateString();
   }
-  function kes(n) { return MF.kes ? MF.kes(n) : String(n); }
+  function money(n) { return MF.money ? MF.money(n) : String(n); }
   function yesNo(v) { return v ? t('yes', 'Yes') : t('no', 'No'); }
 
   /* ------------------------------------------------------------ parsing */
@@ -74,16 +74,16 @@
     if (!p) return f;
     if (has(p.businessName)) f.push(['Business name', p.businessName]);
     if (has(p.businessType)) f.push(['Business type', TYPE_LABEL[p.businessType] || p.businessType]);
-    var place = [p.town, p.region, p.country].filter(has).join(', ');
+    var place = [p.neighborhood, p.town, p.region, p.country].filter(has).join(', ');
     if (place) f.push(['Place', place]);
     if (has(p.yearsOperating)) f.push(['Years running', p.yearsOperating + ' ' + (Number(p.yearsOperating) === 1 ? 'year' : 'years')]);
     if (typeof p.registered === 'boolean') f.push(['Registered', yesNo(p.registered)]);
-    if (has(p.monthlySales)) f.push(['Sales each month', 'about ' + kes(p.monthlySales)]);
+    if (has(p.monthlySales)) f.push(['Sales each month', 'about ' + money(p.monthlySales)]);
     if (has(p.workers)) f.push(['Workers', p.workers]);
-    if (has(p.amountNeeded)) f.push(['Money needed', kes(p.amountNeeded)]);
+    if (has(p.amountNeeded)) f.push(['Money needed', money(p.amountNeeded)]);
     if (has(p.purpose)) f.push(['Money is for', p.purpose]);
-    if (typeof p.hasMobileMoney === 'boolean') f.push(['Mobile money', yesNo(p.hasMobileMoney)]);
-    if (typeof p.hasBank === 'boolean') f.push(['Bank account', yesNo(p.hasBank)]);
+    if (typeof p.hasBank === 'boolean') f.push(['Business bank account', yesNo(p.hasBank)]);
+    if (typeof p.hasMobileMoney === 'boolean') f.push(['Payment apps (Zelle, Square, Cash App)', yesNo(p.hasMobileMoney)]);
     if (typeof p.womanOwned === 'boolean') f.push(['Woman owned', yesNo(p.womanOwned)]);
     if (!opts.noGroups) (p.memberships || []).forEach(function (g) {
       if (!g || !has(g.name)) return;
@@ -114,13 +114,13 @@
     var goals = goalList(p);
     var gl = '# My goals\n\n' +
       (goals.length ? goals.map(function (g) { return '- ' + g; }).join('\n') : 'No goals written down yet. Write what you want your business to do next.') +
-      (p && has(p.amountNeeded) ? '\n- Money needed: ' + kes(p.amountNeeded) + (has(p.purpose) ? ' for ' + p.purpose : '') : '') +
+      (p && has(p.amountNeeded) ? '\n- Money needed: ' + money(p.amountNeeded) + (has(p.purpose) ? ' for ' + p.purpose : '') : '') +
       '\n\nBack to [[My business]].\n\n#goals';
     var groups = ((p && p.memberships) || []).filter(function (g) { return g && has(g.name); });
     var gr = '# My groups\n\n' +
       (groups.length ? groups.map(function (g) {
         return '- **' + g.name + '** (' + (GROUP_LABEL[g.groupType] || g.groupType || 'group').toLowerCase() + ')' + (g.borrowsThroughIt ? '. I borrow through this group.' : '');
-      }).join('\n') : 'No groups written down yet. A savings group, cooperative or traders association can open more programs.') +
+      }).join('\n') : 'No groups written down yet. A lending circle or savings group, a cooperative or a merchants association can open more programs.') +
       '\n\nSome money only reaches people through a group. Your agent uses this note to find those programs.\n\nBack to [[My business]].\n\n#groups';
     var how = '# How to use memory\n\n' +
       'Your agent reads these notes, so you never have to say the same thing twice.\n\n' +
@@ -592,7 +592,8 @@
       add({ key: 'profile', type: 'profile', label: t('mem_profile', 'Profile'), full: p.businessName || '' });
       var facts = [];
       if (has(p.businessType)) facts.push(['fact:type', 'Business: ' + (TYPE_LABEL[p.businessType] || p.businessType)]);
-      if (has(p.town)) facts.push(['fact:town', 'Town: ' + p.town]);
+      if (has(p.neighborhood)) facts.push(['fact:town', 'Neighborhood: ' + p.neighborhood]);
+      else if (has(p.town)) facts.push(['fact:town', 'City: ' + p.town]);
       (p.memberships || []).forEach(function (g, i) { if (g && has(g.name)) facts.push(['fact:group' + i, 'Group: ' + g.name]); });
       var goals = goalList(p);
       if (goals.length) facts.push(['fact:goal', 'Goal: ' + goals[0]]);
@@ -651,7 +652,7 @@
         '<li>' + sw('<circle cx="11" cy="11" r="9" fill="' + COLORS.note + '"/>') + esc(t('mem_lg_note', 'Green circle: one of your notes. A bigger circle has more links.')) + '</li>' +
         '<li>' + sw('<path d="M11,3 L19,11 L11,19 L3,11 Z" fill="' + COLORS.tag + '"/>') + esc(t('mem_lg_tag', 'Yellow diamond: a tag, a word with # in front.')) + '</li>' +
         '<li>' + sw('<circle cx="11" cy="11" r="10" fill="' + COLORS.profile + '"/>') + esc(t('mem_lg_profile', 'Dark green circle: your profile.')) + '</li>' +
-        '<li>' + sw('<circle cx="11" cy="11" r="6" fill="' + COLORS.fact + '"/>') + esc(t('mem_lg_fact', 'Blue circle: a fact from your basic info, like your town or your group.')) + '</li>' +
+        '<li>' + sw('<circle cx="11" cy="11" r="6" fill="' + COLORS.fact + '"/>') + esc(t('mem_lg_fact', 'Blue circle: a fact from your basic info, like your neighborhood or your group.')) + '</li>' +
         '<li>' + sw('<line x1="1" y1="11" x2="21" y2="11" stroke="#9fb3a8" stroke-width="2"/>') + esc(t('mem_lg_line', 'Line: these two things are linked.')) + '</li>' +
         '</ul></section>';
     },

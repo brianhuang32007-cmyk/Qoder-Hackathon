@@ -57,22 +57,23 @@
   // ---------- /profile ----------
   var FIELDS = [
     ['businessName', 'Business name', 'text', 'Lenders and grants need to know who you are.'],
-    ['businessType', 'Kind of business', ['food', 'retail', 'tailoring', 'farming', 'repair', 'other'], 'Many programs are only for some trades.'],
-    ['region', 'Region', 'text', 'Some programs only serve certain regions.'],
-    ['town', 'Town', 'text', 'Helps find offices near you.'],
+    ['businessType', 'Kind of business', ['food', 'retail', 'tailoring', 'salon', 'repair', 'other'], 'Many programs are only for some trades.'],
+    ['region', 'State', 'text', 'Some programs only serve one state.'],
+    ['town', 'City', 'text', 'Helps find offices near you.'],
+    ['neighborhood', 'Neighborhood', 'text', 'Some programs only serve one neighborhood or corridor.'],
     ['yearsOperating', 'Years in business', 'number', 'Many programs need at least 1 year.'],
     ['registered', 'Business registered', 'bool', 'Some grants need registration.'],
-    ['monthlySales', 'Sales per month (KES)', 'number', 'Used to check how much borrowing you can afford.'],
+    ['monthlySales', 'Sales per month', 'number', 'Used to check how much borrowing you can afford.'],
     ['workers', 'Workers', 'number', 'Some programs support businesses that hire.'],
-    ['amountNeeded', 'Amount needed (KES)', 'number', 'Matches you with the right size of program.'],
+    ['amountNeeded', 'Amount needed', 'number', 'Matches you with the right size of program.'],
     ['purpose', 'What the money is for', 'text', 'Programs fund different things.'],
-    ['hasMobileMoney', 'Uses mobile money', 'bool', 'Most loans pay out by mobile money.'],
-    ['hasBank', 'Has a bank account', 'bool', 'Some programs pay only into a bank.'],
+    ['hasMobileMoney', 'Uses payment apps like Zelle, Square or Cash App', 'bool', 'Some lenders look at payment app sales.'],
+    ['hasBank', 'Has a business bank account', 'bool', 'Most programs pay into a bank account.'],
     ['womanOwned', 'Woman owned', 'bool', 'Some grants are for women owners.'],
     ['goals', 'Goals', 'text', 'Helps your agent find the right next step.']
   ];
   var FIELD_GROUPS = [
-    ['Your business', ['businessName', 'businessType', 'region', 'town', 'yearsOperating', 'registered', 'workers']],
+    ['Your business', ['businessName', 'businessType', 'region', 'town', 'neighborhood', 'yearsOperating', 'registered', 'workers']],
     ['Money', ['monthlySales', 'amountNeeded', 'purpose', 'hasMobileMoney', 'hasBank']],
     ['About you', ['womanOwned', 'goals']]
   ];
@@ -105,7 +106,7 @@
         return '<div class="card" data-field="' + f[0] + '" data-kind="' + kind + '">' +
           '<div class="pf-view" style="cursor:pointer;justify-content:space-between;align-items:center">' +
             '<div><div class="meta">' + esc(t(f[1], f[1])) + (unc.indexOf(f[0]) >= 0 ? ' <span class="badge caution">' + t('unsure', 'Unsure') + '</span>' : '') + '</div>' +
-            '<b style="font-size:var(--t-lg)">' + (kind === 'number' && v != null && /KES/.test(f[1]) ? MF.kes(v) : showVal(v, kind)) + '</b></div>' +
+            '<b style="font-size:var(--t-lg)">' + (kind === 'number' && v != null && (f[0] === 'monthlySales' || f[0] === 'amountNeeded') ? MF.money(v) : showVal(v, kind)) + '</b></div>' +
             '<button type="button" class="btn ghost small">' + t('change', 'Change') + '</button>' +
           '</div>' +
           '<div class="pf-edit" hidden>' + input + '</div></div>';
@@ -117,10 +118,10 @@
         (missing.length ? '<p class="sub">' + t('missingWhy', 'Still missing or unsure') + ':</p><ul>' + missing.map(function (f) { return '<li><b>' + esc(t(f[1], f[1])) + '</b> - ' + esc(f[3]) + '</li>'; }).join('') + '</ul>' : '<p>' + t('complete', 'Your profile is complete.') + '</p>');
       var groupBody = (groups.length ? '<div class="stack">' + groups.map(function (g) {
           return '<div class="card"><div class="row"><b>' + esc(g.name) + '</b><span class="badge info">' + esc(String(g.groupType).replace('_', ' ')) + '</span>' + (g.borrowsThroughIt ? '<span class="badge ok">' + t('borrowsVia', 'Borrows through it') + '</span>' : '') + '</div></div>';
-        }).join('') + '</div>' : '<p class="sub">' + t('noGroups', 'No groups yet. A savings group or cooperative can open more programs.') + '</p>') +
+        }).join('') + '</div>' : '<p class="sub">' + t('noGroups', 'No groups yet. A lending circle or savings group, a cooperative or a merchants association can open more programs.') + '</p>') +
         '<label for="pf-group" style="margin-top:24px">' + t('groupName', 'Group name') + '</label>' +
-        '<div class="row"><div class="with-mic" style="flex:1;min-width:240px"><input id="pf-group" placeholder="' + t('groupEx', 'For example: Kakamega Women Savings Group') + '">' + MF.micBtn('pf-group') + '</div>' +
-        '<button type="button" class="btn" id="pf-addgroup">' + MF.icon('plus') + ' ' + t('addGroup', 'Add savings group') + '</button></div>';
+        '<div class="row"><div class="with-mic" style="flex:1;min-width:240px"><input id="pf-group" placeholder="' + t('groupEx', 'For example: Mission Merchants Association') + '">' + MF.micBtn('pf-group') + '</div>' +
+        '<button type="button" class="btn" id="pf-addgroup">' + MF.icon('plus') + ' ' + t('addGroup', 'Add group') + '</button></div>';
       return head(t('profileT', 'Your business profile'), t('profileDesc', 'What your agent knows about you. Change any line and it checks for new matches.'), null, 'Your profile. Press Change on any line to change it.') +
         MF.section(t('strength', 'Profile strength'), strength, '<span class="badge ' + (pct >= 80 ? 'ok' : 'caution') + '">' + pct + '%</span>') +
         FIELD_GROUPS.map(function (g) {
@@ -171,7 +172,7 @@
   });
 
   // ---------- /papers ----------
-  var DOCS = [['id', 'National ID card'], ['photo', 'Photo of your business'], ['mm', 'Mobile money statement (3 months)'], ['group', 'Letter from your group'], ['permit', 'Business permit or registration'], ['sales', 'Sales record'], ['ref', 'Reference from a local leader']];
+  var DOCS = [['id', 'Photo ID'], ['photo', 'Photo of your business'], ['mm', 'Business bank statements (3 months)'], ['group', 'Letter from your group'], ['permit', 'Business registration or license'], ['sales', 'Sales record'], ['ref', 'Reference from a customer or business group']];
   function papers() {
     var have = {};
     (S().papers || []).forEach(function (p) { have[p.id] = p.status; });
@@ -223,7 +224,7 @@
   MF.parseSale = parseEntry;
   function addEntry(e) {
     var s = (S().sales || []).concat([{ id: uid(), date: new Date().toISOString().slice(0, 10), type: e.type, amount: e.amount, note: e.note || '' }]);
-    MF.log('Recorded ' + e.type + ' ' + MF.kes(e.amount));
+    MF.log('Recorded ' + e.type + ' ' + MF.money(e.amount));
     MF.set({ sales: s });
   }
   MF.page('/sales', {
@@ -234,12 +235,12 @@
       var sold = 0, spent = 0;
       month.forEach(function (x) { if (x.type === 'sale') sold += x.amount; else spent += x.amount; });
       var name = (S().profile && S().profile.businessName) || (S().user && S().user.name) || '';
-      function stat(label, v) { return '<div class="card"><div class="eyebrow">' + label + '</div><div class="amt" style="font-size:var(--t-2xl)">' + MF.kes(v) + '</div></div>'; }
+      function stat(label, v) { return '<div class="card"><div class="eyebrow">' + label + '</div><div class="amt" style="font-size:var(--t-2xl)">' + MF.money(v) + '</div></div>'; }
       var add = '<div class="cols-2">' +
         '<div><label for="sl-text">' + t('quickAdd', 'Say or type what happened') + '</label>' +
-          '<div class="row"><div class="with-mic" style="flex:1;min-width:200px"><input id="sl-text" placeholder="sold 3000">' + MF.micBtn('sl-text') + '</div>' +
+          '<div class="row"><div class="with-mic" style="flex:1;min-width:200px"><input id="sl-text" placeholder="sold 900">' + MF.micBtn('sl-text') + '</div>' +
           '<button type="button" class="btn" id="sl-add">' + MF.icon('plus') + ' ' + t('add', 'Add') + '</button></div>' +
-          '<p class="hint">' + t('quickHint', 'For example "sold 3000" or "bought stock 1200".') + '</p></div>' +
+          '<p class="hint">' + t('quickHint', 'For example "sold 900" or "bought supplies 250".') + '</p></div>' +
         '<div><label for="sl-amt">' + t('orAmount', 'Or type an amount') + '</label>' +
           '<input id="sl-amt" type="number" min="0" placeholder="' + t('amount', 'Amount') + '">' +
           '<div class="actions" style="margin-top:12px"><button type="button" class="btn ghost" data-t="sale">' + MF.icon('plus') + ' ' + t('addSale', 'Add as sale') + '</button>' +
@@ -247,7 +248,7 @@
         '</div>';
       var entries = all.length ? '<div class="table-wrap"><table class="table"><thead><tr><th>' + t('date', 'Date') + '</th><th>' + t('kind', 'Kind') + '</th><th class="num">' + t('amount', 'Amount') + '</th><th>' + t('note', 'Note') + '</th><th></th></tr></thead><tbody>' +
         all.slice().reverse().map(function (x) {
-          return '<tr><td>' + esc(x.date) + '</td><td><span class="badge ' + (x.type === 'sale' ? 'ok' : 'info') + '">' + (x.type === 'sale' ? t('sale', 'Sale') : t('expense', 'Expense')) + '</span></td><td class="num">' + MF.kes(x.amount) + '</td><td>' + esc(x.note) + '</td>' +
+          return '<tr><td>' + esc(x.date) + '</td><td><span class="badge ' + (x.type === 'sale' ? 'ok' : 'info') + '">' + (x.type === 'sale' ? t('sale', 'Sale') : t('expense', 'Expense')) + '</span></td><td class="num">' + MF.money(x.amount) + '</td><td>' + esc(x.note) + '</td>' +
             '<td style="text-align:end"><button type="button" class="btn danger small" data-del="' + x.id + '">' + MF.icon('x') + ' ' + t('remove', 'Remove') + '</button></td></tr>';
         }).join('') + '</tbody></table></div>' : '<div class="empty">' + t('noSales', 'No entries yet. Add your first sale above.') + '</div>';
       return head(t('sales', 'My sales'), t('salesDesc', 'Write down what you sell and spend. Your agent adds it up for you.'), DASH, 'Bookkeeper. Say what you sold or bought.') +
@@ -257,15 +258,15 @@
         '<section class="section" id="lender-summary"><div class="section-head"><h2>' + t('lenderSummary', 'Monthly summary for a lender') + '</h2>' +
           '<div class="actions"><span class="badge caution">' + t('selfReported', 'Self-reported') + '</span><button type="button" class="btn ghost" id="sl-print">' + MF.icon('doc') + ' ' + t('print', 'Print') + '</button></div></div>' +
           '<table class="fp"><tr><th>' + t('business', 'Business') + '</th><td>' + esc(name) + '</td></tr><tr><th>' + t('month', 'Month') + '</th><td>' + ym + '</td></tr>' +
-          '<tr><th>' + t('sales', 'Sales') + '</th><td>' + MF.kes(sold) + '</td></tr><tr><th>' + t('expenses', 'Expenses') + '</th><td>' + MF.kes(spent) + '</td></tr>' +
-          '<tr><th>' + t('net', 'Net') + '</th><td>' + MF.kes(sold - spent) + '</td></tr><tr><th>' + t('entries', 'Entries') + '</th><td>' + month.length + '</td></tr></table>' +
+          '<tr><th>' + t('sales', 'Sales') + '</th><td>' + MF.money(sold) + '</td></tr><tr><th>' + t('expenses', 'Expenses') + '</th><td>' + MF.money(spent) + '</td></tr>' +
+          '<tr><th>' + t('net', 'Net') + '</th><td>' + MF.money(sold - spent) + '</td></tr><tr><th>' + t('entries', 'Entries') + '</th><td>' + month.length + '</td></tr></table>' +
           '<p class="meta" style="margin-top:16px">' + t('selfNote', 'Recorded by the owner in MicroFind. Not verified by a bank.') + '</p></section>' +
         src('Your own entries, totals computed on this device');
     },
     mount: function (root) {
       root.querySelector('#sl-add').onclick = function () {
         var e = parseEntry(root.querySelector('#sl-text').value);
-        if (!e) return MF.toast(t('noNumber', 'Please include an amount, like "sold 3000"'));
+        if (!e) return MF.toast(t('noNumber', 'Please include an amount, like "sold 900"'));
         addEntry(e);
       };
       root.querySelectorAll('[data-t]').forEach(function (b) {
@@ -344,9 +345,9 @@
 
   // ---------- /sharing ----------
   var DEFAULT_CONSENTS = [
-    { id: 'c1', who: 'Field partner (when you apply)', what: 'Name, phone, business profile', granted: false },
+    { id: 'c1', who: 'Local partner (when you apply)', what: 'Name, phone, business profile', granted: false },
     { id: 'c2', who: 'Lender you choose', what: 'Monthly sales summary', granted: false },
-    { id: 'c3', who: 'Your savings group', what: 'Which programs you saved', granted: false },
+    { id: 'c3', who: 'Your lending circle or savings group', what: 'Which programs you saved', granted: false },
     { id: 'c4', who: 'MicroFind team', what: 'Anonymous usage counts', granted: false }
   ];
   MF.page('/sharing', {
@@ -489,7 +490,7 @@
   // ---------- /chat ----------
   function reply(text) {
     var s = String(text).toLowerCase(), m;
-    if ((m = s.match(/sold\s+([\d,]+)/))) { var a = Number(m[1].replace(/,/g, '')); addEntry({ type: 'sale', amount: a, note: text }); return 'I recorded a sale of ' + MF.kes(a) + '. See <a href="#/sales">My sales</a>.'; }
+    if ((m = s.match(/sold\s+([\d,]+)/))) { var a = Number(m[1].replace(/,/g, '')); addEntry({ type: 'sale', amount: a, note: text }); return 'I recorded a sale of ' + MF.money(a) + '. See <a href="#/sales">My sales</a>.'; }
     if (/grant|loan|money|pesa|mkopo/.test(s)) {
       var ms = [];
       try { ms = S().profile ? MF.match(S().profile) : []; } catch (e) {}
@@ -499,7 +500,7 @@
     if (/cost|afford/.test(s)) return 'Let us check what you can afford: <a href="#/afford">Check the cost</a>.';
     if (/scam|real|fake/.test(s)) return 'Paste the message and I will check it: <a href="#/scam">Check for scams</a>.';
     if (/deadline|remind/.test(s)) return 'Here are your <a href="#/reminders">reminders and deadlines</a>.';
-    return 'I can find grants and loans, check loan cost, spot scams, record sales ("sold 3000") and remind you of deadlines. What would you like?';
+    return 'I can find grants and loans, check loan cost, spot scams, record sales ("sold 900") and remind you of deadlines. What would you like?';
   }
   MF.page('/chat', {
     title: 'Talk to your agent', nav: true, auth: true,
@@ -510,7 +511,7 @@
         '<section class="section"><div class="chat" id="ch-list" style="max-height:52vh;overflow-y:auto;padding:4px 4px 8px;margin:0">' + c.map(function (x) { return '<div class="msg ' + (x.from === 'me' ? 'me' : 'agent') + '">' + (x.from === 'me' ? esc(x.text) : x.text) + '</div>'; }).join('') + '</div>' +
         '<div class="row" style="margin-top:16px;padding-top:16px;border-top:1px solid var(--line)"><div class="with-mic" style="flex:1;min-width:240px"><input id="ch-in" aria-label="' + t('askHere', 'Type or speak') + '" placeholder="' + t('askHere', 'Type or speak') + '">' + MF.micBtn('ch-in') + '</div>' +
         '<button type="button" class="btn" id="ch-send">' + MF.icon('arrow') + ' ' + t('send', 'Send') + '</button></div>' +
-        '<p class="hint" style="margin-top:12px">' + t('chatHint', 'Try: "find a loan", "is this real?", "sold 3000", "my deadlines".') + '</p></section>' +
+        '<p class="hint" style="margin-top:12px">' + t('chatHint', 'Try: "find a loan", "is this real?", "sold 900", "my deadlines".') + '</p></section>' +
         src('Your agent, using sample programs on this device');
     },
     mount: function (root) {

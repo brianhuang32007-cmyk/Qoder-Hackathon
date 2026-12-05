@@ -94,7 +94,7 @@
           ms.length ? T('found', 'We found') + ' ' + ms.length + ' ' + T('programs_for_you', 'programs for you') + '. ' + T('open_card', 'Open a card to see why you qualify.') : T('none_yet', 'No programs yet.'),
           MF.speakBtn('We found ' + ms.length + ' programs for you. Loans must be paid back.'));
       if (!ms.length) {
-        return h + '<div class="empty">' + MF.icon('results') + '<p>' + T('no_matches', 'No matches yet. Add your town to find some.') + '</p>' +
+        return h + '<div class="empty">' + MF.icon('results') + '<p>' + T('no_matches', 'No matches yet. Add your neighborhood to find some.') + '</p>' +
           '<div class="actions"><a class="btn" href="#/profile">' + MF.icon('user') + ' ' + T('edit_profile', 'Add details') + '</a></div></div></div>';
       }
       return h +
@@ -119,7 +119,7 @@
       var m = matchFor(p), pr = prof();
       var saved = (MF.state.saved || []).indexOf(p.id) >= 0;
       var loan = isLoan(p.type);
-      var amount = p.amountMin === p.amountMax ? MF.kes(p.amountMax) : MF.kes(p.amountMin) + ' - ' + MF.kes(p.amountMax);
+      var amount = p.amountMin === p.amountMax ? MF.money(p.amountMax) : MF.money(p.amountMin) + ' - ' + MF.money(p.amountMax);
       var typeWord = p.type === 'grant' ? T('grant_word', 'Grant - not repaid') : loan ? T('loan_word', 'Loan - must be paid back') : p.type === 'competition' ? T('comp_word', 'Competition - prize') : MF.esc(p.type);
 
       var h = '<div class="program-page">' + MF.backLink('/matches', T('matches', 'Matches')) +
@@ -158,13 +158,13 @@
         var a = MF.loan.analyze({ principal: p.amountMax, upfrontFee: p.loan.upfrontFee, rate: p.loan.rate, ratePer: p.loan.ratePer, flat: p.loan.flat, months: p.loan.months, freq: p.loan.freq, weeklySales: wk });
         h += section(T('cost_summary', 'Cost of this loan'),
           '<div class="result r-' + a.level + '" style="margin-top:0"><div class="cols-2">' +
-            fact(T('in_hand', 'Money in your hand'), MF.kes(a.moneyInHand)) +
-            fact(T('total_back', 'Total you pay back'), MF.kes(a.totalRepaid)) +
+            fact(T('in_hand', 'Money in your hand'), MF.money(a.moneyInHand)) +
+            fact(T('total_back', 'Total you pay back'), MF.money(a.totalRepaid)) +
             fact(T('real_yearly', 'Real yearly cost'), Math.round(a.realYearlyPct) + '%') +
-            fact(T('payment', 'Payment'), MF.kes(a.payment) + ' ' + T('every', 'every') + ' ' + MF.esc(a.freq)) +
+            fact(T('payment', 'Payment'), MF.money(a.payment) + ' ' + T('every', 'every') + ' ' + MF.esc(a.freq)) +
           '</div></div>' +
           '<p class="sub">' + T('compare_note', 'This is a loan. It must be paid back. Compare before you choose.') + '</p>' +
-          src('Cost helper agent, calculated from the sample terms and your weekly sales of ' + MF.kes(wk)),
+          src('Cost helper agent, calculated from the sample terms and your weekly sales of ' + MF.money(wk)),
           '<a class="btn info small" href="#/afford?id=' + p.id + '">' + MF.icon('chart') + ' ' + T('full_cost', 'See the full cost') + '</a>');
       }
 
@@ -173,7 +173,7 @@
 
       var how = '';
       if (p.applyRoute === 'field_partner' && p.office) {
-        how += '<p>' + T('visit_partner', 'Visit this field partner') + ':</p>' + officeBlock(p);
+        how += '<p>' + T('visit_partner', 'Contact this local partner') + ':</p>' + officeBlock(p);
       } else {
         how += '<p>' + T('apply_direct', 'Apply directly with the provider.') + '</p>' +
           '<div class="actions" style="margin:0 0 var(--s4)"><a class="btn info" href="' + MF.esc(p.sourceLink) + '" target="_blank">' + MF.icon('globe') + ' ' + T('program_page', 'Program page') + '</a></div>';
@@ -200,7 +200,7 @@
   });
 
   /* ---------- Apply step by step ---------- */
-  var typeWords = { food: 'food', retail: 'shop goods', tailoring: 'tailoring', farming: 'farm produce', repair: 'repairs', other: 'goods and services' };
+  var typeWords = { food: 'food', retail: 'retail goods', tailoring: 'tailoring and alterations', salon: 'salon services', repair: 'repair services', other: 'goods and services' };
   function draftFor(p) {
     var d = (MF.state.drafts || {})[p.id];
     if (d) return d;
@@ -209,14 +209,16 @@
     if (pr.businessName) story.push('My business is ' + pr.businessName + (pr.town ? ' in ' + pr.town : '') + '.');
     if (pr.businessType) story.push('I sell ' + (typeWords[pr.businessType] || pr.businessType) + '.');
     if (pr.yearsOperating != null) story.push('I have been operating for ' + pr.yearsOperating + ' years.');
-    if (pr.monthlySales) story.push('My monthly sales are about ' + MF.kes(pr.monthlySales) + '.');
+    if (pr.monthlySales) story.push('My monthly sales are about ' + MF.money(pr.monthlySales) + '.');
     if (pr.purpose) story.push('I need the money to ' + pr.purpose + '.');
     return { step: 0, answers: {
       businessName: pr.businessName || '', sell: typeWords[pr.businessType] || '', years: pr.yearsOperating != null ? String(pr.yearsOperating) : '',
       sales: pr.monthlySales ? String(pr.monthlySales) : '', amount: pr.amountNeeded ? String(pr.amountNeeded) : '', purpose: pr.purpose || '', story: story.join(' ')
     } };
   }
-  var QS = [['businessName', 'Business name'], ['sell', 'What you sell'], ['years', 'Years operating'], ['sales', 'Monthly sales (KES)'], ['amount', 'Amount you need (KES)'], ['purpose', 'What the money is for'], ['story', 'Short business story']];
+  var QS = [['businessName', 'Business name'], ['sell', 'What you sell'], ['years', 'Years operating'], ['sales', 'Monthly sales (USD)'], ['amount', 'Amount you need (USD)'], ['purpose', 'What the money is for'], ['story', 'Short business story']];
+
+  function qLabel(q) { return String(q[1]).replace('(USD)', '(' + ((prof().currency || 'USD').toUpperCase()) + ')'); }
 
   MF.page('/apply/:id', {
     title: 'Apply', nav: true, auth: true,
@@ -236,7 +238,7 @@
       var body = '', title = '', say = '';
       if (st < QS.length) {
         var q = QS[st], v = d.answers[q[0]] || '';
-        title = T('q_' + q[0], q[1]); say = q[1] + '. ' + v;
+        title = T('q_' + q[0], qLabel(q)); say = qLabel(q) + '. ' + v;
         body = '<div class="with-mic">' +
           (q[0] === 'story' ? '<textarea id="mf-ans" rows="5" aria-labelledby="mf-q">' + MF.esc(v) + '</textarea>' : '<input id="mf-ans" value="' + MF.esc(v) + '" aria-labelledby="mf-q">') +
           MF.micBtn('mf-ans') + '</div>' +
@@ -247,7 +249,7 @@
       } else if (st === QS.length + 1) {
         title = T('review', 'Review your draft'); say = 'Review your draft. MicroFind never submits for you. ' + d.answers.story;
         body = '<table class="fp">' +
-          QS.map(function (q) { return '<tr><td>' + T('q_' + q[0], q[1]) + '</td><td>' + MF.esc(d.answers[q[0]] || '-') + '</td></tr>'; }).join('') +
+          QS.map(function (q) { return '<tr><td>' + T('q_' + q[0], qLabel(q)) + '</td><td>' + MF.esc(d.answers[q[0]] || '-') + '</td></tr>'; }).join('') +
           '</table><div class="note" style="margin:var(--s4) 0">' + MF.icon('shield') + '<span>' + T('never_submit', 'MicroFind never submits for you') + '</span></div>' +
           src('Paper helper agent, drafted only from your profile facts');
       } else if (p.applyRoute === 'field_partner' && p.office) {

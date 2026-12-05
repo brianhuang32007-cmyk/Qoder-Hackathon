@@ -20,18 +20,18 @@
   // Generic search words chosen from the program text, so photos fit the program.
   function keywordsFor(p) {
     var s = ((p.name || '') + ' ' + (p.story || '') + ' ' + (p.provider || '')).toLowerCase();
-    if (/fish/.test(s)) return 'fish market Kenya';
-    if (/cold|storage|cool/.test(s)) return 'fish market Lake Victoria';
-    if (/tailor|sew|cloth|garment/.test(s)) return 'tailor sewing machine Kenya';
-    if (/farm|agri|crop|dairy|poultry/.test(s)) return 'smallholder farmer Kenya';
-    if (/kiosk|shop|retail|duka/.test(s)) return 'kiosk shop Kenya';
-    if (/hygiene|cook|food vendor|food stall|kitchen/.test(s)) return 'street food vendor Kenya';
-    if (/youth|young|challenge|competition|prize|pitch/.test(s)) return 'young entrepreneurs Kenya';
-    if (/women|woman|mama/.test(s)) return 'women traders market Kenya';
-    if (/vegetable|market|trader|fruit/.test(s)) return 'vegetable market Kenya';
-    if (/repair|mechanic|phone/.test(s)) return 'repair workshop Kenya';
-    if (/savings|group|cooperative|chama/.test(s)) return 'women savings group Kenya';
-    return 'market traders Kenya';
+    if (/food truck|truck|taqueria|mobile food/.test(s)) return 'San Francisco food truck';
+    if (/kitchen|fridge|refrigerat|restaurant|cafe|bakery|food/.test(s)) return 'San Francisco restaurant kitchen';
+    if (/tailor|sew|alteration|cloth|garment/.test(s)) return 'tailor sewing';
+    if (/bike|bicycle|cycle/.test(s)) return 'bicycle repair shop';
+    if (/repair|mechanic|phone|tools/.test(s)) return 'bicycle repair shop';
+    if (/chinatown|legacy|heritage/.test(s)) return 'San Francisco Chinatown shop';
+    if (/storefront|facade|corridor|mission|neighborhood|retail|shop/.test(s)) return 'Mission District San Francisco storefront';
+    if (/farmers market|market|produce/.test(s)) return 'farmers market San Francisco';
+    if (/youth|young|challenge|competition|prize|pitch/.test(s)) return 'San Francisco small business street';
+    if (/women|woman|founder/.test(s)) return 'Mission District San Francisco storefront';
+    if (/lending circle|savings|circle|cooperative/.test(s)) return 'San Francisco Chinatown shop';
+    return 'San Francisco small business street';
   }
   function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h); }
   function stripTags(html) { var d = document.createElement('div'); d.innerHTML = html || ''; return (d.textContent || '').trim().slice(0, 60); }
@@ -89,7 +89,13 @@
 
   function S() { return MF.state || {}; }
   function daysLeft(d) { if (!d) return null; var n = Math.ceil((new Date(d) - new Date()) / 86400000); return isNaN(n) ? null : n; }
-  function amountText(p) { return p.amountMin && p.amountMax && p.amountMin !== p.amountMax ? MF.kes(p.amountMin) + ' - ' + MF.kes(p.amountMax) : MF.kes(p.amountMax || p.amountMin || 0); }
+  var COUNTRY_NAMES = { US: 'United States', USA: 'United States' };
+  function placeText(p) {
+    var regions = (p.regions || []).filter(Boolean), countries = (p.countries || []).filter(Boolean).map(function (c) { return COUNTRY_NAMES[c] || c; });
+    var parts = regions.concat(countries);
+    return parts.length ? parts.join(', ') : 'San Francisco';
+  }
+  function amountText(p) { return p.amountMin && p.amountMax && p.amountMin !== p.amountMax ? MF.money(p.amountMin) + ' - ' + MF.money(p.amountMax) : MF.money(p.amountMax || p.amountMin || 0); }
   var TYPE = {
     grant: ['Grant', 'not repaid', 'feed-t-grant'], microloan: ['Small loan', 'must be repaid', 'feed-t-loan'],
     crowdfunded_loan: ['Crowdfunded loan', 'must be repaid', 'feed-t-loan'], competition: ['Competition', 'prize', 'feed-t-comp']
@@ -143,13 +149,13 @@
     var p = m.program, ty = TYPE[p.type] || ['Program', '', ''], d = daysLeft(p.deadline);
     var saved = (S().saved || []).indexOf(p.id) >= 0, hidden = (S().hiddenPrograms || []).indexOf(p.id) >= 0;
     var due = d == null ? '' : d < 0 ? t('closed', 'Closed') : d === 0 ? t('closes_today', 'Closes today') : t('closes_in', 'Closes in') + ' ' + d + ' ' + t('days', 'days');
-    var place = (p.regions && p.regions.length ? p.regions.join(', ') + ', ' : '') + ((p.countries || ['Kenya']).join(', '));
+    var place = placeText(p);
     var status = m.status === 'likely' ? '<span class="feed-status likely">? ' + esc(t('likely', 'You may qualify')) + '</span>' : '<span class="feed-status yes">&#10003; ' + esc(t('qualify', 'You qualify')) + '</span>';
     var actions = hidden
       ? '<button type="button" class="btn ghost" data-feed-unhide="' + esc(p.id) + '">' + MF.icon('arrow') + ' ' + esc(t('bring_back', 'Bring back')) + '</button>'
       : '<button type="button" class="btn ghost" data-feed-save="' + esc(p.id) + '" aria-pressed="' + saved + '">' + MF.icon('star') + ' ' + esc(saved ? t('saved', 'Saved') : t('save', 'Save')) + '</button>' +
         '<button type="button" class="btn ghost" data-feed-hide="' + esc(p.id) + '">' + MF.icon('x') + ' ' + esc(t('not_for_me', 'Not for me')) + '</button>' +
-        (p.loan ? '<a class="btn ghost" href="#/afford?id=' + esc(p.id) + '">' + MF.icon('scale') + ' ' + esc(t('check_cost', 'Check the cost')) + '</a>' : '') +
+        '<a class="btn ghost" href="#/review/' + esc(p.id) + '">' + MF.icon('scale') + ' ' + esc(t('review_terms', 'Review terms')) + '</a>' +
         '<a class="btn" href="#/program/' + esc(p.id) + '">' + esc(t('details', 'Details')) + ' ' + MF.icon('arrow') + '</a>';
     return '<li class="feed-row">' +
       '<div class="feed-media"><a class="feed-photo ' + ty[2] + '" href="#/program/' + esc(p.id) + '" data-photo-for="' + esc(p.id) + '" aria-label="' + esc(p.name) + '">' + MF.icon(p.type === 'grant' ? 'leaf' : p.type === 'competition' ? 'star' : 'money') + '</a><p class="feed-credit"></p></div>' +

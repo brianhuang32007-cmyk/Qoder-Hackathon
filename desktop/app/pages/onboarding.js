@@ -8,7 +8,7 @@
   }
 
   // WELCOME
-  var LANGS = [['en', 'English'], ['sw', 'Kiswahili'], ['fr', 'Francais'], ['es', 'Espanol'], ['hi', 'हिन्दी']];
+  var LANGS = [['en', 'English'], ['es', 'Español'], ['zh', '中文'], ['vi', 'Tiếng Việt'], ['tl', 'Filipino']];
   MF.page('/welcome', {
     title: 'Welcome', nav: false, auth: false,
     render: function () {
@@ -32,8 +32,8 @@
         b.onclick = function () {
           var l = b.getAttribute('data-lang');
           MF.speak(b.textContent.trim());
-          if (l === 'en' || l === 'sw') MF.set({ lang: l });
-          else MF.toast(t('soon', 'Coming soon'));
+          MF.set({ lang: l });
+          if (l !== 'en' && l !== 'sw') MF.toast(t('soon', 'Some screens are still in English for now'));
         };
       });
       root.querySelectorAll('[data-go]').forEach(function (b) { b.onclick = function () { MF.go(b.getAttribute('data-go')); }; });
@@ -53,7 +53,7 @@
         '<section class="panel narrow"><h2>' + t('trySample', 'Try a sample owner') + '</h2><div class="choices samples">' +
         (owners.length ? owners.map(function (o, i) {
           var p = o.profile || {};
-          return '<button class="choice" data-owner="' + i + '">' + MF.icon('store') + ' <b>' + esc(o.name) + '</b><span class="meta"> ' + esc(p.businessName || '') + ' - ' + esc(p.town || '') + '</span></button>';
+          return '<button class="choice" data-owner="' + i + '">' + MF.icon('store') + ' <b>' + esc(o.name) + '</b><span class="meta"> ' + esc(p.businessName || '') + ' - ' + esc(p.neighborhood || p.town || '') + '</span></button>';
         }).join('') : '<div class="empty">' + t('noSamples', 'No sample owners loaded') + '</div>') + '</div></section>';
     },
     mount: function (root) {
@@ -122,7 +122,7 @@
   // SETUP
   function prof() { return MF.state.profile || {}; }
   function patch(p) {
-    var cur = Object.assign({ country: 'Kenya', uncertain: [], memberships: [] }, prof(), p);
+    var cur = Object.assign({ country: 'United States', region: 'California', town: 'San Francisco', currency: 'USD', uncertain: [], memberships: [] }, prof(), p);
     MF.state.profile = cur; MF.save();
   }
   function markUnsure(field, unsure) {
@@ -131,16 +131,16 @@
     patch({ uncertain: u });
   }
   var Q = [
-    { f: 'businessType', q: 'What kind of business do you run?', kind: 'choice', opts: [['food', 'Food', 'leaf'], ['retail', 'Shop or kiosk', 'store'], ['tailoring', 'Tailoring', 'user'], ['farming', 'Farming', 'leaf'], ['repair', 'Repair', 'settings'], ['other', 'Something else', 'help']] },
+    { f: 'businessType', q: 'What kind of business do you run?', kind: 'choice', opts: [['food', 'Food truck or restaurant', 'leaf'], ['retail', 'Retail shop', 'store'], ['tailoring', 'Tailoring or alterations', 'user'], ['salon', 'Salon', 'star'], ['repair', 'Repairs', 'settings'], ['other', 'Something else', 'help']] },
     { f: 'businessName', q: 'What is your business called?', kind: 'text' },
-    { f: 'town', q: 'Which town and region are you in?', kind: 'place' },
+    { f: 'town', q: 'Which city and neighborhood are you in?', kind: 'place' },
     { f: 'yearsOperating', q: 'How many years has it been running?', kind: 'number' },
     { f: 'registered', q: 'Is your business registered with the government?', kind: 'choice', opts: [[true, 'Yes', 'check'], [false, 'No', 'x'], [null, 'Not sure', 'help']] },
-    { f: 'monthlySales', q: 'Roughly how much do you sell in a month (KES)?', kind: 'number' },
+    { f: 'monthlySales', q: 'Roughly how much do you sell in a month (in dollars)?', kind: 'number' },
     { f: 'workers', q: 'How many people work with you?', kind: 'number' },
-    { f: 'amountNeeded', q: 'How much money do you need (KES)?', kind: 'number' },
+    { f: 'amountNeeded', q: 'How much money do you need (in dollars)?', kind: 'number' },
     { f: 'purpose', q: 'What would you use the money for?', kind: 'text' },
-    { f: 'money', q: 'Do you use mobile money or a bank account?', kind: 'money' },
+    { f: 'money', q: 'Do you have a business bank account, or take payments with apps like Zelle, Square or Cash App?', kind: 'money' },
     { f: 'womanOwned', q: 'Is the business owned by a woman? (optional)', help: 'Some programs are reserved for women owners. You can skip this.', kind: 'choice', opts: [[true, 'Yes', 'check'], [false, 'No', 'x'], [null, 'Prefer not to say', 'help']] },
     { f: 'memberships', q: 'Do you belong to any groups?', kind: 'groups' },
     { f: 'goals', q: 'What is your main goal for the business?', kind: 'text' }
@@ -162,18 +162,18 @@
       } else if (q.kind === 'text') {
         body = input('st-in', t('answer', 'Your answer'), 'text', p[q.f]) + '<button class="btn" id="st-next">' + MF.icon('arrow') + ' ' + t('next', 'Next') + '</button>';
       } else if (q.kind === 'place') {
-        body = input('st-town', t('town', 'Town'), 'text', p.town) + input('st-region', t('region', 'Region or county'), 'text', p.region) + '<button class="btn" id="st-next">' + MF.icon('arrow') + ' ' + t('next', 'Next') + '</button>';
+        body = input('st-town', t('city', 'City'), 'text', p.town) + input('st-hood', t('neighborhood', 'Neighborhood'), 'text', p.neighborhood) + '<button class="btn" id="st-next">' + MF.icon('arrow') + ' ' + t('next', 'Next') + '</button>';
       } else if (q.kind === 'number') {
         body = input('st-in', t('number', 'A rough number is fine'), 'number', p[q.f]) +
           '<button class="btn" id="st-next">' + MF.icon('arrow') + ' ' + t('next', 'Next') + '</button> ' +
           '<button class="btn ghost" id="st-unsure">' + MF.icon('help') + ' ' + t('dontKnow', "I don't know") + '</button>';
       } else if (q.kind === 'money') {
-        body = '<div class="choices"><label class="choice"><input type="checkbox" id="st-mm"' + (p.hasMobileMoney ? ' checked' : '') + '> ' + MF.icon('money') + ' ' + t('mobileMoney', 'Mobile money') + '</label>' +
-          '<label class="choice"><input type="checkbox" id="st-bank"' + (p.hasBank ? ' checked' : '') + '> ' + MF.icon('money') + ' ' + t('bank', 'Bank account') + '</label></div>' +
+        body = '<div class="choices"><label class="choice"><input type="checkbox" id="st-mm"' + (p.hasMobileMoney ? ' checked' : '') + '> ' + MF.icon('money') + ' ' + t('paymentApps', 'Payment apps (Zelle, Square, Cash App)') + '</label>' +
+          '<label class="choice"><input type="checkbox" id="st-bank"' + (p.hasBank ? ' checked' : '') + '> ' + MF.icon('money') + ' ' + t('bank', 'Business bank account') + '</label></div>' +
           '<button class="btn" id="st-next">' + MF.icon('arrow') + ' ' + t('next', 'Next') + '</button>';
       } else if (q.kind === 'groups') {
         var ms = p.memberships || [];
-        var types = [['savings_group', 'Savings group'], ['cooperative', 'Cooperative'], ['association', 'Traders association']];
+        var types = [['savings_group', 'Lending circle or savings group'], ['cooperative', 'Cooperative'], ['association', 'Merchants association']];
         body = types.map(function (ty) {
           var m = ms.filter(function (x) { return x.groupType === ty[0]; })[0];
           return '<div class="card"><label class="choice"><input type="checkbox" data-g="' + ty[0] + '"' + (m ? ' checked' : '') + '> ' + MF.icon('user') + ' ' + t(ty[0], ty[1]) + '</label>' +
@@ -205,7 +205,7 @@
       if (nx) nx.onclick = function () {
         var o = {};
         if (q.kind === 'text') o[q.f] = root.querySelector('#st-in').value.trim();
-        else if (q.kind === 'place') { o.town = root.querySelector('#st-town').value.trim(); o.region = root.querySelector('#st-region').value.trim(); }
+        else if (q.kind === 'place') { o.town = root.querySelector('#st-town').value.trim(); o.neighborhood = root.querySelector('#st-hood').value.trim(); if (!prof().region) o.region = 'California'; }
         else if (q.kind === 'number') {
           var raw = root.querySelector('#st-in').value;
           if (raw === '') { MF.toast(t('needNum', 'Type a number, or tap I don\'t know')); return; }
@@ -233,10 +233,10 @@
       var p = prof();
       if (!MF.state.profile) return '<div class="empty">' + t('noProfile', 'No answers yet.') + ' <a href="#/setup">' + t('startSetup', 'Start') + '</a></div>';
       var rows = [
-        [0, 'Business type', p.businessType], [1, 'Name', p.businessName], [2, 'Place', [p.town, p.region].filter(Boolean).join(', ')],
-        [3, 'Years running', p.yearsOperating], [4, 'Registered', yn(p.registered)], [5, 'Monthly sales', p.monthlySales != null ? MF.kes(p.monthlySales) : null],
-        [6, 'Workers', p.workers], [7, 'Money needed', p.amountNeeded != null ? MF.kes(p.amountNeeded) : null], [8, 'Use of money', p.purpose],
-        [9, 'Mobile money / bank', (p.hasMobileMoney ? 'Mobile money' : 'No mobile money') + ', ' + (p.hasBank ? 'bank' : 'no bank')],
+        [0, 'Business type', p.businessType], [1, 'Name', p.businessName], [2, 'Place', [p.neighborhood, p.town, p.region].filter(Boolean).join(', ')],
+        [3, 'Years running', p.yearsOperating], [4, 'Registered', yn(p.registered)], [5, 'Monthly sales', p.monthlySales != null ? MF.money(p.monthlySales) : null],
+        [6, 'Workers', p.workers], [7, 'Money needed', p.amountNeeded != null ? MF.money(p.amountNeeded) : null], [8, 'Use of money', p.purpose],
+        [9, 'Bank / payment apps', (p.hasBank ? 'Business bank account' : 'No business bank account') + ', ' + (p.hasMobileMoney ? 'payment apps' : 'no payment apps')],
         [10, 'Woman-owned', yn(p.womanOwned)], [11, 'Groups', (p.memberships || []).map(function (m) { return (m.name || m.groupType) + (m.borrowsThroughIt ? ' (borrows)' : ''); }).join(', ') || 'None'],
         [12, 'Goal', p.goals]
       ];

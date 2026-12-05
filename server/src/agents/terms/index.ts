@@ -22,7 +22,12 @@ export const termsAgent: AgentModule<TermsAgentInput, TermsAgentOutput> = {
     if (ctx.mock) await ctx.delay(500);
     const reports: TermsReport[] = [];
     for (const p of programs) {
-      if (!p.interest_rate || !p.repayment_term) continue; // grants and competitions are not loans
+      if (p.type === 'grant' || p.type === 'competition') continue; // not loans
+      if (!p.interest_rate || !p.repayment_term) {
+        // The program does not state its rate or term: say so, never estimate.
+        reports.push({ id: randomUUID(), program_id: p.id, pasted_offer: null, apr: null, total_repaid_local: null, payment_amount: null, payment_frequency: null, currency_risk: p.currency !== profile.local_currency ? 'yes' : 'no', warning_flags: [], created_at: ctx.now().toISOString() });
+        continue;
+      }
       const wanted = amount_local ?? profile.amount_needed ?? p.amount_min;
       const principal = Math.min(Math.max(wanted, p.amount_min), p.amount_max);
       const a = analyzeLoan({ principal, rate: p.interest_rate, term: p.repayment_term, fees: p.fees });

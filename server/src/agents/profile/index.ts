@@ -27,8 +27,8 @@ export const REQUIRED_FIELDS = [
 ] as const;
 type Field = (typeof REQUIRED_FIELDS)[number];
 
-const BUSINESS_TYPES = ['vegetable_seller', 'fruit_seller', 'fish_seller', 'food_stall', 'small_shop', 'tailor', 'hair_salon', 'repair_shop', 'farm', 'other'] as const;
-const CURRENCY_BY_COUNTRY: Record<string, string> = { KE: 'KES', IN: 'INR', MX: 'MXN', UG: 'UGX', TZ: 'TZS', NG: 'NGN', GH: 'GHS' };
+const BUSINESS_TYPES = ['food_truck', 'restaurant', 'retail_shop', 'salon', 'repair_shop', 'tailor', 'other'] as const;
+const CURRENCY_BY_COUNTRY: Record<string, string> = { US: 'USD', KE: 'KES', IN: 'INR', MX: 'MXN', CA: 'CAD' };
 
 const num = z.preprocess((v) => (typeof v === 'string' ? Number(v.replace(/[^\d.]/g, '')) : v), z.number().nonnegative());
 const bool = z.preprocess((v) => (v === 'yes' ? true : v === 'no' ? false : v), z.boolean());
@@ -106,9 +106,9 @@ export function mergeProfile(p: DraftOwnerProfile, updates: DraftOwnerProfile, u
 
 const QUESTIONS: Record<Field, string> = {
   country: 'Hello, I am your agent. I will ask a few short questions so I can find money you qualify for. Which country is your business in?',
-  region: 'Which region or county?',
-  town: 'Which town or village?',
-  business_type: 'What kind of business do you run? For example: vegetables, fish, food stall, shop, tailoring, salon, repairs, or farming.',
+  region: 'Which state?',
+  town: 'Which city or neighborhood?',
+  business_type: 'What kind of business do you run? For example: food truck, restaurant, shop, salon, repairs, or tailoring.',
   years_operating: 'How many years has your business been running? A rough answer is fine.',
   is_registered: 'Is your business formally registered? You can continue either way.',
   monthly_sales_local: 'About how much do you sell in a month?',
@@ -129,7 +129,7 @@ function parseAnswer(field: Field, text: string): Record<string, unknown> | null
   const no = /\b(no|nope|hapana|not|don'?t have)\b/i.test(t);
   switch (field) {
     case 'country': {
-      const map: Record<string, string> = { kenya: 'KE', india: 'IN', mexico: 'MX', uganda: 'UG', tanzania: 'TZ', nigeria: 'NG', ghana: 'GH' };
+      const map: Record<string, string> = { 'united states': 'US', usa: 'US', america: 'US', 'san francisco': 'US', california: 'US', kenya: 'KE', india: 'IN', mexico: 'MX', canada: 'CA' };
       const hit = Object.keys(map).find((k) => lower.includes(k));
       return hit ? { country: map[hit] } : t.length === 2 ? { country: t.toUpperCase() } : null;
     }
@@ -139,8 +139,8 @@ function parseAnswer(field: Field, text: string): Record<string, unknown> | null
       return t ? { [field]: t } : null;
     case 'business_type': {
       const rules: [RegExp, string][] = [
-        [/vegetable/i, 'vegetable_seller'], [/fruit/i, 'fruit_seller'], [/fish/i, 'fish_seller'], [/food|kiosk|cook|restaurant/i, 'food_stall'],
-        [/shop|retail|duka/i, 'small_shop'], [/tailor|sew/i, 'tailor'], [/salon|hair|barber/i, 'hair_salon'], [/repair|mechanic/i, 'repair_shop'], [/farm/i, 'farm'],
+        [/truck|taco|cart/i, 'food_truck'], [/restaurant|cafe|caf\u00e9|bakery|kitchen|diner/i, 'restaurant'],
+        [/repair|mechanic|bike/i, 'repair_shop'], [/tailor|sew|alteration/i, 'tailor'], [/salon|hair|barber|nail/i, 'salon'], [/shop|store|retail|boutique|market/i, 'retail_shop'],
       ];
       return { business_type: rules.find(([re]) => re.test(t))?.[1] ?? 'other' };
     }

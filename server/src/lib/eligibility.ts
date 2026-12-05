@@ -51,6 +51,18 @@ export function checkRule(rule: ExtEligibilityRule, p: OwnerProfile): RuleOutcom
       return cmp('optional_traits', p.optional_traits?.gender, (v: string) => v === c.value);
     case 'age_group_in':
       return cmp('optional_traits', p.optional_traits?.age_group, (v: string) => c.values.includes(v as never));
+    case 'city_in': {
+      // Accept the city itself, a "City, Neighborhood" town, or a known neighborhood of that city.
+      const place = `${p.town ?? ''} ${p.neighborhood ?? ''}`.toLowerCase().trim();
+      if (!place) return out('unknown', 'town');
+      const hit = c.values.some((v) => place.includes(v.toLowerCase()) || (NEIGHBORHOODS[v.toLowerCase()] ?? []).some((n) => place.includes(n)));
+      return out(hit ? 'pass' : 'fail', 'town');
+    }
+    case 'neighborhood_in': {
+      const place = `${p.neighborhood ?? ''} ${p.town ?? ''}`.toLowerCase().trim();
+      if (!place || !p.neighborhood && !/,/.test(p.town ?? '') && !c.values.some((v) => place.includes(v.toLowerCase()))) return out('unknown', 'neighborhood');
+      return out(c.values.some((v) => place.includes(v.toLowerCase())) ? 'pass' : 'fail', 'neighborhood');
+    }
     case 'member_of': {
       if ((p.uncertain_fields as string[] | undefined)?.includes('memberships')) return out('unknown', 'memberships');
       const ms = p.memberships ?? [];
@@ -61,10 +73,17 @@ export function checkRule(rule: ExtEligibilityRule, p: OwnerProfile): RuleOutcom
   }
 }
 
+/** Neighborhoods that count as being in a city (demo: San Francisco). Lower case. */
+const NEIGHBORHOODS: Record<string, string[]> = {
+  'san francisco': ['mission district', 'mission', 'outer sunset', 'inner sunset', 'sunset', 'chinatown', 'bayview', 'tenderloin', 'richmond', 'soma', 'north beach', 'excelsior', 'castro', 'haight', 'nob hill', 'potrero hill', 'dogpatch', 'marina', 'japantown', 'visitacion valley'],
+};
+
 /** Plain question to ask when a rule's fact is unknown (sent back through the Profile Agent). */
 export const FOLLOW_UP_QUESTIONS: Record<string, string> = {
   country: 'Which country is your business in?',
-  region: 'Which region or county is your business in?',
+  region: 'Which state is your business in?',
+  town: 'Which city is your business in?',
+  neighborhood: 'Which neighborhood is your business in?',
   business_type: 'What kind of business do you run?',
   years_operating: 'How many years has your business been running?',
   worker_count: 'How many people work with you?',
@@ -74,5 +93,5 @@ export const FOLLOW_UP_QUESTIONS: Record<string, string> = {
   has_mobile_money: 'Do you use mobile money?',
   has_bank_account: 'Do you have a bank account?',
   optional_traits: 'Some programs are only for women or young people. Would you like to tell us your gender or age group? You can skip this.',
-  memberships: 'Are you a member of a savings group, cooperative, or market association?',
+  memberships: 'Are you part of a lending circle, cooperative, or merchants association?',
 };
