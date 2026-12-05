@@ -157,9 +157,9 @@
       : '<button type="button" class="btn ghost" data-feed-save="' + esc(p.id) + '" aria-pressed="' + saved + '">' + MF.icon('star') + ' ' + esc(saved ? t('saved', 'Saved') : t('save', 'Save')) + '</button>' +
         '<button type="button" class="btn ghost" data-feed-hide="' + esc(p.id) + '">' + MF.icon('x') + ' ' + esc(t('not_for_me', 'Not for me')) + '</button>' +
         '<a class="btn ghost" href="#/review/' + esc(p.id) + '">' + MF.icon('scale') + ' ' + esc(t('review_terms', 'Review terms')) + '</a>' +
-        '<a class="btn" href="#/program/' + esc(p.id) + '">' + esc(t('details', 'Details')) + ' ' + MF.icon('arrow') + '</a>';
+        '';
     return '<li class="feed-row">' +
-      '<div class="feed-media"><a class="feed-photo ' + ty[2] + '" href="#/program/' + esc(p.id) + '" data-photo-for="' + esc(p.id) + '" aria-label="' + esc(p.name) + '">' + MF.icon(p.type === 'grant' ? 'leaf' : p.type === 'competition' ? 'star' : 'money') + '</a><p class="feed-credit"></p></div>' +
+      '<div class="feed-media"><a class="feed-photo feed-art ' + ty[2] + '" href="#/program/' + esc(p.id) + '" aria-label="' + esc(p.name) + '">' + (MF.programArt ? MF.programArt(p) : MF.icon('leaf')) + '</a></div>' +
       '<div class="feed-body">' +
         '<div class="feed-meta"><span class="feed-type ' + ty[2] + '">' + esc(ty[0]) + ' <span>(' + esc(ty[1]) + ')</span></span>' +
           (due ? '<span>' + MF.icon('bell') + ' ' + esc(due) + '</span>' : '') + '<span>' + esc(place) + '</span>' + (MF.sourceBadge ? MF.sourceBadge(p) : (p.sample ? '<span class="badge sample">' + esc(t('sample', 'Sample')) + '</span>' : '')) + '</div>' +
@@ -224,7 +224,6 @@
   function rerender() { var y = window.scrollY; if (MF.render) MF.render(); window.scrollTo(0, y); }
 
   function mount(root) {
-    loadPhotos(root);
     S().matchesSeen || (MF.state.matchesSeen = true, MF.save && MF.save());
     var q = root.querySelector('#feed-q'), timer = null;
     if (q) q.addEventListener('input', function () {

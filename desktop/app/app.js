@@ -152,8 +152,9 @@
     var amt = MF.esc(MF.amountText ? MF.amountText(p) : MF.money(p.amountMax));
     var status = m && m.status ? (m.status === 'qualifies' ? MF.t('qualifies', 'You qualify') : MF.t('likely', 'You likely qualify - please check')) : '';
     var h = '<a class="card program type-' + MF.esc(p.type || 'other') + '" href="#/program/' + MF.esc(p.id) + '">' +
+      (MF.programArt ? '<div class="art art-drawn">' + MF.programArt(p) + '</div>' :
       '<div class="art">' + MF.icon(t[2]) + '<span class="art-label">' + MF.esc(MF.t(p.type || '', ART_LABEL[p.type] || '')) + '</span>' +
-      '<span class="art-mark" aria-hidden="true">' + MF.icon(t[2]) + '</span></div>' +
+      '<span class="art-mark" aria-hidden="true">' + MF.icon(t[2]) + '</span></div>') +
       '<div class="cbody"><div class="row badges">' + MF.typeBadge(p.type) + MF.sourceBadge(p, true) + '</div>' +
       '<div class="ctitle">' + MF.esc(p.name) + '</div>' +
       (p.story ? '<p class="sub story">' + MF.esc(p.story) + '</p>' : '') +
