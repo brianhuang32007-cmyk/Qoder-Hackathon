@@ -23,7 +23,7 @@
       if (conv.length || !local.length) {
         // Server results first, then anything matched on this device the server has not loaded yet.
         var seen = {}; conv.forEach(function (m) { seen[m.program.id] = 1; });
-        return conv.concat(local.filter(function (m) { return m && m.program && !seen[m.program.id]; }));
+        return conv.concat(local.filter(function (m) { return m && m.program && !seen[m.program.id] && m.program.status === 'open' && m.program.trust === 'verified'; }));
       }
     }
     return local;
