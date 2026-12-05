@@ -66,3 +66,9 @@
 .rv-loading span { color: var(--rv-dim); }
 .rv-disclaimer { margin: 18px 0 8px; padding: 12px 14px; border: 1px solid var(--rv-line); color: var(--rv-dim); font-size: 13px; line-height: 1.5; background: #fafbfd; }
 .rv-real { color: #1f4fbf; border-color: #b9c9f0 !important; background: #eef3fd; }
+
+/* AI model picker injected by connect.js on Chatbot and Settings */
+.mf-model-box { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 14px; padding: 10px 12px; border: 1px solid var(--line, #e1e6ee); background: var(--card, #fff); }
+.mf-model-label { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; }
+.mf-model-label select { min-height: 36px; padding: 0 8px; border: 1px solid #cdd4df; font: inherit; font-size: 14px; border-radius: 0; background: #fff; }
+.mf-model-section .mf-model-box { margin: 12px 0 0; }

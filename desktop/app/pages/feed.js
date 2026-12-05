@@ -95,7 +95,7 @@
     var parts = regions.concat(countries);
     return parts.length ? parts.join(', ') : 'San Francisco';
   }
-  function amountText(p) { return p.amountMin && p.amountMax && p.amountMin !== p.amountMax ? MF.money(p.amountMin) + ' - ' + MF.money(p.amountMax) : MF.money(p.amountMax || p.amountMin || 0); }
+  function amountText(p) { return MF.amountText ? MF.amountText(p) : MF.money(p.amountMax || p.amountMin || 0); }
   var TYPE = {
     grant: ['Grant', 'not repaid', 'feed-t-grant'], microloan: ['Small loan', 'must be repaid', 'feed-t-loan'],
     crowdfunded_loan: ['Crowdfunded loan', 'must be repaid', 'feed-t-loan'], competition: ['Competition', 'prize', 'feed-t-comp']
@@ -123,7 +123,8 @@
       if (f.status.length && f.status.indexOf(m.status) < 0) return false;
       if (f.deadline) { var d = daysLeft(p.deadline); if (d == null || d > Number(f.deadline)) return false; }
       if (f.route.length && f.route.indexOf(p.applyRoute) < 0) return false;
-      if (f.noInterest && p.loan && Number(p.loan.rate) > 0) return false;
+      // "No interest": grants and prizes, and loans that state 0%. A loan with no stated rate is not shown as interest-free.
+      if (f.noInterest && p.loan && p.loan.rate !== 0) return false;
       return true;
     });
   }
@@ -161,7 +162,7 @@
       '<div class="feed-media"><a class="feed-photo ' + ty[2] + '" href="#/program/' + esc(p.id) + '" data-photo-for="' + esc(p.id) + '" aria-label="' + esc(p.name) + '">' + MF.icon(p.type === 'grant' ? 'leaf' : p.type === 'competition' ? 'star' : 'money') + '</a><p class="feed-credit"></p></div>' +
       '<div class="feed-body">' +
         '<div class="feed-meta"><span class="feed-type ' + ty[2] + '">' + esc(ty[0]) + ' <span>(' + esc(ty[1]) + ')</span></span>' +
-          (due ? '<span>' + MF.icon('bell') + ' ' + esc(due) + '</span>' : '') + '<span>' + esc(place) + '</span><span class="badge sample">' + esc(t('sample', 'Sample')) + '</span></div>' +
+          (due ? '<span>' + MF.icon('bell') + ' ' + esc(due) + '</span>' : '') + '<span>' + esc(place) + '</span>' + (MF.sourceBadge ? MF.sourceBadge(p) : (p.sample ? '<span class="badge sample">' + esc(t('sample', 'Sample')) + '</span>' : '')) + '</div>' +
         '<h3 class="feed-title"><a href="#/program/' + esc(p.id) + '">' + esc(p.name) + '</a></h3>' +
         '<p class="feed-org">' + esc(p.provider || '') + (p.applyRoute === 'field_partner' && p.fieldPartner ? ' <span>' + esc(t('via', 'via')) + ' ' + esc(p.fieldPartner) + '</span>' : '') + '</p>' +
         '<p class="feed-story">' + esc(p.story || '') + '</p>' +
@@ -214,7 +215,7 @@
         '<select id="feed-sort" aria-label="Sort by">' + SORTS.map(function (s) { return '<option value="' + s[0] + '"' + (ui.sort === s[0] ? ' selected' : '') + '>' + esc(t('sort_' + s[0], s[1])) + '</option>'; }).join('') + '</select>' +
       '</div>' + chipHtml +
       (results.length ? '<ul class="feed-list">' + results.map(card).join('') + '</ul>' : empty) +
-      '<p class="disclaimer">' + esc(t('feed_disclaimer', 'All programs shown are fictional samples. MicroFind compares options; it is not financial advice. Photos are from Wikimedia Commons.')) + '</p>' +
+      '<p class="disclaimer">' + esc(t('feed_disclaimer_real', 'Real programs found and checked by your agent on 2026-12-04. Always confirm details on the official site before applying. MicroFind compares options; it is not financial advice.')) + ' ' + esc(t('feed_photos', 'Photos are from Wikimedia Commons.')) + '</p>' +
       '</div></div>' +
       (lastHidden ? '<div class="toast feed-toast" role="status">' + esc(t('removed', 'Removed. You will see it under Not for me.')) + ' <button type="button" class="btn ghost" data-feed-undo="1">' + esc(t('undo', 'Undo')) + '</button></div>' : '') +
       '</section>';

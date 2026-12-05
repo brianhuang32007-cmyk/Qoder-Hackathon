@@ -2,145 +2,490 @@ window.MF = window.MF || {};
 (function (MF) {
   'use strict';
 
-  // All programs, providers, offices and phone numbers below are FICTIONAL sample data
-  // for one small business owner in San Francisco. Phone numbers use the 555-01xx range
-  // reserved for fiction. Nothing here describes a real organization or program.
+  // Programs r1..r19 are REAL programs for San Francisco small businesses, found and checked
+  // against each program's official page on 2026-12-04. Every rule keeps the official page it
+  // came from (sourceLink) and, where there is one, the exact words (quote). Terms a page does not
+  // state stay null and are shown as "Not stated"; nothing is estimated.
+  // Programs p23 and p24 are FICTIONAL warning examples (sample: true) kept for the review queue
+  // and the scam features. They are held for review and never shown to owners.
+  //
+  // Rules: key/op/value map a rule to a profile field so matching can check it in code.
+  //   key 'manual' = a rule MicroFind cannot check from the profile; the owner must confirm it,
+  //                  so the match shows as "likely".
+  //   key 'info'   = a fact about the program, not a requirement; it never blocks a match.
 
-  function office(name, neighborhood, phone) {
-    return { name: name, address: 'Sample Address, ' + neighborhood + ', San Francisco, CA', phone: phone, hours: 'Mon-Fri 9:00-17:00' };
+  var CHECKED = '2026-12-04';
+  var SF = 'San Francisco', CA = 'California', US = 'US';
+  var REV_5M_MONTH = 416666; // $5M a year is about $416,666 a month; the profile records monthly sales.
+  var LANG = { English: 'en', Spanish: 'es', 'Traditional Chinese': 'zh', Chinese: 'zh', Cantonese: 'zh', Mandarin: 'zh', Filipino: 'tl', Vietnamese: 'vi' };
+
+  function R(key, op, value, text, sourceLink, quote) { return { key: key, op: op, value: value, text: text, sourceLink: sourceLink || null, quote: quote || null }; }
+  function MAN(text, sourceLink, quote) { return R('manual', 'check', null, text, sourceLink, quote); }
+  function INFO(text, sourceLink, quote) { return R('info', 'info', null, text, sourceLink, quote); }
+
+  // Loan terms. rate or months null = not stated: the cost helper does not run for that loan.
+  function LOAN(o) {
+    var l = { rate: null, ratePer: null, flat: false, upfrontFee: null, feePct: 0, months: null, freq: 'month',
+      lateFee: 'Not stated', earlyRepay: 'Not stated', rateText: 'Not stated', termText: 'Not stated', feesText: 'Not stated',
+      quote: null, sourceLink: null, estimateNote: null };
+    for (var k in o) l[k] = o[k];
+    l.stated = typeof l.rate === 'number' && typeof l.months === 'number';
+    return l;
   }
-  var N = 0;
-  function P(o) {
-    N++;
+
+  var RN = 0;
+  function REAL(o) {
+    RN++;
     var base = {
-      id: 'p' + N, currency: 'USD', sourceLink: 'https://example.org/sample/program-' + N,
-      lastVerified: '2026-11-' + String(10 + (N % 18)).padStart(2, '0'),
-      deadline: '2027-0' + (1 + (N % 9)) + '-' + String(5 + (N % 20)).padStart(2, '0'),
-      requiredDocuments: ['Photo ID', 'Business bank statements (3 months)'],
-      applyRoute: 'direct', fieldPartner: null, loan: null, fundedPct: 0,
-      trust: 'verified', status: 'open', sample: true
+      id: 'r' + RN, currency: 'USD', amountMin: null, amountMax: null, deadline: null, deadlineNote: null,
+      requiredDocuments: [], applyRoute: 'direct', fieldPartner: null, fundedBy: null, loan: null, fundedPct: null,
+      trust: 'verified', status: 'open', sample: false, real: true, lastVerified: CHECKED,
+      languageNames: [], regions: [], countries: [], statusQuote: null, amountQuote: null, holdReason: null, applicationFee: null
     };
     for (var k in o) base[k] = o[k];
-    if (!base.office) base.office = office(base.provider + ' Office', 'Mission District', '+1 415 555 ' + String(100 + N).padStart(4, '0'));
+    base.applyLink = base.applyLink || base.sourceLink;
+    base.languages = base.languageNames.map(function (n) { return LANG[n] || n; }).filter(function (c, i, a) { return a.indexOf(c) === i; });
+    base.office = { name: base.fieldPartner || base.provider, address: null, phone: null, hours: null };
     return base;
   }
-  function R(key, op, value, text) { return { key: key, op: op, value: value, text: text }; }
-  var US = R('country', 'eq', 'US', 'Business is in the United States');
-  var SF = R('town', 'eq', 'San Francisco', 'Business is in San Francisco');
-  var PLACE_TEXTS = [US.text, SF.text];
-  var REG_DOCS = ['Photo ID', 'Business registration certificate', 'Business bank statements (3 months)'];
-  var CROWD = 'Sample Neighbor Lending Platform', TRUSTEE = 'Sample Bay Lending Trustee';
-  var trusteeOffice = office(TRUSTEE, 'Richmond', '+1 415 555 0190');
+
+  // ---------- Official pages ----------
+  var U = {
+    vandal: 'https://www.sf.gov/get-grant-vandalism-related-costs-your-small-business-storefront',
+    ada: 'https://www.sf.gov/apply-for-a-grant-to-make-your-business-accessible',
+    fire: 'https://www.sf.gov/get-help-your-business-after-fire',
+    vib: 'https://mainstreetlaunch.org/sf-downtown-vibrancy/',
+    sfl: 'https://mainstreetlaunch.org/san-francisco-launch/',
+    msl: 'https://mainstreetlaunch.org/about-us/loan-inquiry-main/',
+    kiva: 'https://www.kiva.org/borrow', kivaE: 'https://www.kiva.org/borrow/eligibility',
+    meda: 'https://medasf.org/small-business/',
+    ws: 'https://www.workingsolutions.org/loan-program', wsT: 'https://www.workingsolutions.org/terms',
+    pcv: 'https://www.pacificcommunityventures.org/get-a-loan/',
+    seacc: 'https://www.seaccusa.org/microloan-program',
+    maf: 'https://www.missionassetfund.org/business-loans/',
+    pfl: 'https://www.californiapfl.com/', pflE: 'https://www.californiapfl.com/eligibility',
+    ibank: 'https://www.ibank.ca.gov/small-business/loan-guarantees/', clm: 'https://www.caloanmatch.org/',
+    ibankManual: 'https://ibank.ca.gov/wp-content/uploads/2023/12/SBLGP-Policy-Manual-12.11.23.pdf',
+    calcap: 'https://www.treasurer.ca.gov/cpcfa/calcap/sb/general_info',
+    gogreen: 'https://www.treasurer.ca.gov/caeatfa/cheef/sblp', gogreenApply: 'https://www.gogreenfinancing.com/energy-efficiency-business-loans-california/',
+    amber: 'https://ambergrantsforwomen.com/get-an-amber-grant/', amberFaq: 'https://ambergrantsforwomen.com/faq/', amberApply: 'https://ambergrantsforwomen.com/get-an-amber-grant/apply-now/',
+    hoh: 'https://www.hiringourheroes.org/small-business-grant/rules/', hohApply: 'https://www.hiringourheroes.org/small-business-award',
+    freed: 'https://www.freedfellowship.com/',
+    nase: 'https://www.nase.org/become-a-member/member-benefits/business-resources/growth-grants', naseFees: 'https://www.nase.org/become-a-member/membership-options'
+  };
+  var SF_LANGS = ['English', 'Spanish', 'Traditional Chinese', 'Filipino', 'Vietnamese'];
+  var OEWD = 'City and County of San Francisco, Office of Economic and Workforce Development (OEWD) / Office of Small Business';
+  var HOLD_FEE = ' MicroFind does not show programs that ask for a payment before you get money (guardrail 6). Held for the operator to review.';
 
   MF.PROGRAMS = [
     // ----- Grants (money that is not repaid) -----
-    P({ name: 'Sample Storefront Refresh Grant', provider: 'Sample SF Storefront Fund', type: 'grant', amountMin: 5000, amountMax: 20000,
-      story: 'Helps registered shops fix up their storefront: signs, lighting, paint and safety repairs.',
-      rules: [US, SF, R('registered', 'eq', true, 'Business is registered with the city')], requiredDocuments: REG_DOCS }),
-    P({ name: 'Sample Women Founders Grant', provider: 'Sample Bay Women Founders Fund', type: 'grant', amountMin: 2500, amountMax: 15000,
-      story: 'Backs women who own and run a small business that has been open at least a year.',
-      rules: [US, SF, R('womanOwned', 'eq', true, 'Business is owned by a woman'), R('yearsOperating', 'gte', 1, 'Operating at least 1 year')] }),
-    P({ name: 'Sample Legacy Business Grant', provider: 'Sample Legacy Shops Trust', type: 'grant', amountMin: 5000, amountMax: 25000,
-      story: 'Helps long-running neighborhood businesses stay open and upgrade equipment.',
-      rules: [US, SF, R('yearsOperating', 'gte', 10, 'Operating 10 years or more')], office: office('Sample Legacy Shops Trust', 'Chinatown', '+1 415 555 0103') }),
-    P({ name: 'Sample Small Business Resilience Grant', provider: 'Sample Resilience Fund', type: 'grant', amountMin: 2500, amountMax: 10000,
-      story: 'Helps smaller businesses recover from a slow season, a break-in or a repair they did not plan for.',
-      rules: [US, SF, R('monthlySales', 'lte', 30000, 'Monthly sales of $30,000 or less'), R('yearsOperating', 'gte', 1, 'Operating at least 1 year')] }),
-    P({ name: 'Sample Neighborhood Corridor Grant', provider: 'Sample Corridor Partners', type: 'grant', amountMin: 5000, amountMax: 15000,
-      story: 'Supports businesses on busy neighborhood shopping streets that keep the block lively.',
-      rules: [US, SF, R('neighborhood', 'in', ['Mission District', 'Chinatown', 'Bayview', 'Tenderloin'],
-        'Business is on a listed corridor: Mission District, Chinatown, Bayview or Tenderloin')],
-      office: office('Sample Corridor Partners', 'Bayview', '+1 415 555 0105') }),
-    P({ name: 'Sample Food Business Equipment Grant', provider: 'Sample Good Food Fund', type: 'grant', amountMin: 5000, amountMax: 20000,
-      story: 'Helps food trucks and small restaurants buy fridges, ovens and safe storage.',
-      rules: [US, SF, R('businessType', 'eq', 'food', 'Business sells food')] }),
-    P({ name: 'Sample Merchant Association Member Grant', provider: 'Sample Merchants Network Fund', type: 'grant', amountMin: 2500, amountMax: 10000,
-      story: 'Small grants for members of a neighborhood merchants association.',
-      rules: [US, SF, R('memberships', 'has', 'association', 'Member of a merchants association')] }),
-    P({ name: 'Sample Makers and Tailors Equipment Grant', provider: 'Sample Craft Trades Fund', type: 'grant', amountMin: 2500, amountMax: 8000,
-      story: 'Helps tailors and makers buy machines and tools of their own.',
-      rules: [US, SF, R('businessType', 'eq', 'tailoring', 'Business is tailoring or alterations')],
-      office: office('Sample Craft Trades Fund', 'Chinatown', '+1 415 555 0108') }),
+    REAL({ name: 'Vandalism Relief Grant', provider: OEWD, type: 'grant', amountMax: 2000,
+      story: 'The City pays you back up to $2,000 per incident, per location, for fixing vandalism damage to your storefront, such as broken windows, locks or graffiti. You can get this up to three times a year. You need a commercially zoned storefront.',
+      sourceLink: U.vandal, applyLink: 'https://digital.forms.sf.gov/t/aM7BQYeBqFus', regions: ['San Francisco, CA'],
+      amountQuote: 'reimburses the actual cost of eligible repairs, up to $2,000 per incident, per business location',
+      statusQuote: 'Applications are accepted on a rolling basis and reviewed on a first-come, first-served basis until all available funding has been awarded or until June 11, 2027, at 5 p.m., whichever comes first.',
+      deadline: '2027-06-11',
+      rules: [
+        R('town', 'eq', SF, 'City of San Francisco grant for San Francisco storefronts', U.vandal),
+        MAN('The damage must have happened on or after January 1, 2026', U.vandal, 'Your business must have been damaged on or after January 1, 2026, and meet all the following requirements:'),
+        MAN('You need a commercially zoned storefront that serves the public', U.vandal, 'Have a commercially zoned storefront that provides goods and services to the public'),
+        R('monthlySales', 'lte', REV_5M_MONTH, 'Gross revenue under $5M on your latest tax return', U.vandal, 'Have less than $5M in gross revenue on your most recent tax return'),
+        MAN('Must be in good standing with the California Secretary of State and not suspended by the Franchise Tax Board', U.vandal, 'Be in good standing with the California Secretary of State; If you are suspended from the Franchise Tax Board (FTB), you are not eligible.'),
+        MAN('No open City Notice of Violation, unless it is directly related to the vandalism', U.vandal, 'Not have an open Notice of Violation with any City department (unless directly related to the vandalism)'),
+        MAN('Chain (formula retail) stores are not eligible, except independently owned franchises under $5M in gross revenue. Religious institutions are not eligible.', U.vandal, 'Formula retail businesses: Except for independently owned franchises with less than $5M in gross revenue.'),
+        INFO('Up to three grants per calendar year per location, each for a separate incident on a different date', U.vandal, 'Businesses may receive up to three grants per calendar year, per location, provided each grant is for a separate vandalism incident occurring on a different date.')
+      ],
+      requiredDocuments: [
+        'Receipts or invoices showing the cost of eligible repairs',
+        'Proof of payment (bank statement, credit card statement, or cashed check; cash payments are not accepted)',
+        'Photos clearly showing the damage and the storefront where it occurred',
+        'Optional: police report number (damage other than graffiti) or 311 service request number (graffiti only). Per the page, filing a report does not count toward the funding decision.'
+      ],
+      languageNames: SF_LANGS }),
 
-    // ----- Microloans (repaid with interest, declining balance, monthly) -----
-    P({ name: 'Sample Community Microloan', provider: 'Sample Bay Community Lender', type: 'microloan', amountMin: 5000, amountMax: 50000,
-      story: 'A community lender loan repaid monthly; interest is charged only on what you still owe.',
-      rules: [US, SF, R('yearsOperating', 'gte', 1, 'Operating at least 1 year'), R('hasBank', 'eq', true, 'Has a business bank account')],
-      loan: { rate: 8, ratePer: 'year', flat: false, upfrontFee: 150, months: 36, freq: 'month', lateFee: '$25 per late payment', earlyRepay: 'Allowed, no charge' } }),
-    P({ name: 'Sample Starter Microloan', provider: 'Sample Mission Community Credit', type: 'microloan', amountMin: 5000, amountMax: 25000,
-      story: 'For newer businesses that do not yet have a long credit history.',
-      rules: [US, SF, R('yearsOperating', 'lte', 3, 'Operating 3 years or less')],
-      loan: { rate: 12, ratePer: 'year', flat: false, upfrontFee: 100, months: 24, freq: 'month', lateFee: '$30 per late payment', earlyRepay: 'Allowed, no charge' } }),
-    P({ name: 'Sample Women Owned Business Loan', provider: 'Sample Women Capital Fund', type: 'microloan', amountMin: 5000, amountMax: 50000,
-      story: 'Loans for women-owned businesses with free coaching while you repay.',
-      rules: [US, SF, R('womanOwned', 'eq', true, 'Business is owned by a woman')],
-      loan: { rate: 7, ratePer: 'year', flat: false, upfrontFee: 0, months: 48, freq: 'month', lateFee: '$25 per late payment', earlyRepay: 'Allowed, no charge' } }),
-    P({ name: 'Sample Food Truck Equipment Loan', provider: 'Sample Kitchen Capital', type: 'microloan', amountMin: 10000, amountMax: 50000,
-      story: 'Pays for kitchen equipment and truck upgrades, repaid over up to five years.',
-      rules: [US, SF, R('businessType', 'eq', 'food', 'Business sells food'), R('monthlySales', 'gte', 10000, 'Monthly sales at least $10,000')],
-      loan: { rate: 10, ratePer: 'year', flat: false, upfrontFee: 250, months: 60, freq: 'month', lateFee: '5% of the missed payment', earlyRepay: 'Allowed, no charge' } }),
-    P({ name: 'Sample Repair Shop Tool Loan', provider: 'Sample Trades Credit', type: 'microloan', amountMin: 5000, amountMax: 15000,
-      story: 'Helps repair shops buy tools and parts that pay for themselves.',
-      rules: [US, SF, R('businessType', 'eq', 'repair', 'Business does repairs')],
-      office: office('Sample Trades Credit', 'Outer Sunset', '+1 415 555 0113'),
-      loan: { rate: 9, ratePer: 'year', flat: false, upfrontFee: 75, months: 24, freq: 'month', lateFee: '$20 per late payment', earlyRepay: 'Allowed, no charge' } }),
-    P({ name: 'Sample Retail Inventory Loan', provider: 'Sample Corner Shop Lending', type: 'microloan', amountMin: 5000, amountMax: 30000,
-      story: 'Short loans to stock up before a busy season.',
-      rules: [US, SF, R('businessType', 'in', ['retail', 'food', 'salon'], 'Business is a shop, salon or food seller')],
-      loan: { rate: 14, ratePer: 'year', flat: false, upfrontFee: 200, months: 12, freq: 'month', lateFee: '$35 per late payment', earlyRepay: 'Allowed, no charge' } }),
-    P({ name: 'Sample Legacy Shop Loan', provider: 'Sample Legacy Community Lender', type: 'microloan', amountMin: 5000, amountMax: 40000,
-      story: 'Low-rate loans for registered businesses that have served their block for a decade.',
-      rules: [US, SF, R('yearsOperating', 'gte', 10, 'Operating 10 years or more'), R('registered', 'eq', true, 'Business is registered with the city')],
-      requiredDocuments: REG_DOCS, office: office('Sample Legacy Community Lender', 'Chinatown', '+1 415 555 0115'),
-      loan: { rate: 6, ratePer: 'year', flat: false, upfrontFee: 0, months: 60, freq: 'month', lateFee: '$20 per late payment', earlyRepay: 'Allowed, no charge' } }),
+    REAL({ name: 'Accessible Business Grant (ADA barrier removal)', provider: OEWD, type: 'grant', amountMax: 10000,
+      story: 'The City gives up to $10,000 per business location to remove barriers so people with disabilities can use your business. It can pay for work you have not started yet or work you already finished. Your business must be open to the public. Home-based businesses and businesses inside shopping malls cannot apply.',
+      sourceLink: U.ada, applyLink: 'https://digital.forms.sf.gov/t/vDbovRw6Xeus', regions: ['San Francisco, CA'],
+      amountQuote: 'Up to $10,000 per business location.',
+      statusQuote: 'Applications are accepted on a rolling basis and will be accepted until all available funding has been awarded or until June 11th, 2027, at 5 pm, whichever comes first.',
+      deadline: '2027-06-11',
+      rules: [
+        R('town', 'eq', SF, 'City and County of San Francisco grant for San Francisco businesses', U.ada),
+        R('registered', 'eq', true, 'Registered SF business with an active Business Account Number', U.ada, 'Be a registered business with the City and County of San Francisco with an active Business Account Number (BAN)'),
+        R('monthlySales', 'lte', REV_5M_MONTH, 'Under $5 million annual gross revenue for a single location (under $8 million if one business has several locations)', U.ada, 'Have less than $5 million in annual gross revenue for a single location; Have less than $8 million in gross revenue for a single business with multiple locations'),
+        R('workers', 'lte', 100, 'Average of 100 or fewer employees', U.ada, 'Have an average of 100 or fewer employees'),
+        MAN('Must be open to the public (a place of public accommodation under the ADA)', U.ada, 'Be a place of public accommodation (open to the public as defined by the Federal ADA)'),
+        MAN('No open notices of violation with any City department', U.ada, 'Not have any open notices of violation with any City Department'),
+        MAN('Must be in good standing with the California Secretary of State and not suspended by the Franchise Tax Board', U.ada, 'Be in good standing with the California Secretary of State; If you are suspended from the Franchise Tax Board (FTB), you are not eligible'),
+        MAN('Not eligible: home-based businesses, businesses in Shared Spaces, businesses inside shopping malls, religious organizations, private clubs, residential short-term rentals', U.ada, 'Home-based businesses; Businesses operating in Shared Spaces; Businesses located inside shopping malls')
+      ],
+      requiredDocuments: [
+        'Business information: Business Account Number (BAN), ownership information, gross annual revenue, average number of employees',
+        'For projects not yet done: quotes or estimates dated within the last six months',
+        'For finished projects: paid invoices, proof of payment, photos of the completed work, and permit and CASp report information if applicable',
+        'For labor reimbursement: contractor prevailing wage attestation and itemized invoices separating labor from materials'
+      ],
+      languageNames: SF_LANGS }),
 
-    // ----- Crowdfunded loans (0% interest, still repaid) -----
-    P({ name: 'Sample Crowd Loan for Women Owners', provider: CROWD, type: 'crowdfunded_loan', amountMin: 1000, amountMax: 15000,
-      story: 'Many people each lend a small part of your loan at zero interest. You still pay it all back.',
-      rules: [US, SF, R('womanOwned', 'eq', true, 'Business is owned by a woman')], fundedPct: 64,
-      applyRoute: 'field_partner', fieldPartner: TRUSTEE, office: trusteeOffice,
-      loan: { rate: 0, ratePer: 'year', flat: false, upfrontFee: 0, months: 24, freq: 'month', lateFee: 'None stated by the trustee', earlyRepay: 'Allowed, no charge' } }),
-    P({ name: 'Sample Crowd Loan for New Shops', provider: CROWD, type: 'crowdfunded_loan', amountMin: 1000, amountMax: 10000,
-      story: 'Supporters fund newer businesses in small parts at zero interest, repaid monthly.',
-      rules: [US, SF, R('yearsOperating', 'lte', 3, 'Operating 3 years or less')], fundedPct: 38,
-      applyRoute: 'field_partner', fieldPartner: TRUSTEE, office: trusteeOffice,
-      loan: { rate: 0, ratePer: 'year', flat: false, upfrontFee: 0, months: 18, freq: 'month', lateFee: 'None stated by the trustee', earlyRepay: 'Allowed, no charge' } }),
-    P({ name: 'Sample Crowd Loan for Neighborhood Businesses', provider: CROWD, type: 'crowdfunded_loan', amountMin: 1000, amountMax: 15000,
-      story: 'Neighbors and customers fund local businesses at zero interest.',
-      rules: [US, SF, R('yearsOperating', 'gte', 1, 'Operating at least 1 year')], fundedPct: 81,
-      applyRoute: 'field_partner', fieldPartner: TRUSTEE, office: trusteeOffice,
-      loan: { rate: 0, ratePer: 'year', flat: false, upfrontFee: 0, months: 36, freq: 'month', lateFee: 'None stated by the trustee', earlyRepay: 'Allowed, no charge' } }),
+    REAL({ name: 'Disaster Relief Grant (fire or vehicle accident)', provider: OEWD, type: 'grant', amountMax: 10000,
+      story: 'If a fire or a vehicle crash that was not your fault damaged your permanent San Francisco business location in the past 12 months, the City can give up to $10,000 to help you reopen or relocate in San Francisco. Mobile and home-based businesses are not eligible. Email the City to ask for the application.',
+      sourceLink: U.fire, applyLink: 'mailto:oewd.grants@sfgov.org', regions: ['San Francisco, CA'],
+      amountQuote: 'Up to $10,000',
+      statusQuote: 'Applications are accepted on a rolling basis while funds are available.',
+      deadlineNote: 'No program deadline is stated. Grants go to eligible businesses within a year of the incident: "Grants to eligible businesses within a year of the incident."',
+      rules: [
+        R('town', 'eq', SF, 'The damage must be at a permanent, physical business location in San Francisco', U.fire, 'Have suffered the damage at a permanent, physical business location in San Francisco'),
+        R('registered', 'eq', true, 'Active SF Business Account Number at the time of the incident', U.fire, 'with an active Business Account Number (BAN) at the time of the fire or vehicular accident'),
+        MAN('Physical damage from a fire or vehicle accident in the past 12 months', U.fire, 'Have suffered physical damage from a fire or vehicular accident within the past 12 months'),
+        MAN('You must plan to reopen or relocate in San Francisco', U.fire, 'Intend to reopen or relocate in San Francisco'),
+        MAN('The business must not have caused the incident', U.fire, 'The incident must not have been caused by or be the fault of the business'),
+        R('monthlySales', 'lte', REV_5M_MONTH, '$5 million or less in annual gross revenue', U.fire, 'Have $5 million or less in annual gross revenue'),
+        R('workers', 'lte', 100, 'Average of 100 or fewer employees', U.fire, 'Have an average of 100 or fewer employees'),
+        MAN('Must be in good standing with the California Secretary of State and not suspended by the Franchise Tax Board', U.fire, 'Be in good standing with the California Secretary of State; If you are suspended by the Franchise Tax Board (FTB), you are not eligible'),
+        MAN('Not eligible: mobile businesses (such as food trucks), home-based businesses, businesses that manage residential rental properties', U.fire, 'Mobile businesses; Home-based businesses; Businesses that manage residential rental properties')
+      ],
+      requiredDocuments: [
+        'Contact information', 'Business Account Number (BAN)', 'Date of the incident', 'Financial losses and recovery costs',
+        'Insurance status and recovery plans', 'Photos or other documentation',
+        'Fire Investigation Report (fires) or Police Report (vehicle accidents), uploaded or requested by the City'
+      ],
+      languageNames: SF_LANGS }),
 
-    // ----- Lending circle (0% loan through your own group) -----
-    P({ name: 'Sample Lending Circle Loan', provider: 'Sample Lending Circle Network', type: 'microloan', amountMin: 1000, amountMax: 5000,
-      story: 'Members of a lending circle take turns borrowing from money the group saves together. Everyone in the circle shares responsibility for repayment.',
-      rules: [US, SF, R('memberships', 'has', 'savings_group', 'Member of a lending circle or savings group')],
-      office: office('Sample Lending Circle Network', 'Chinatown', '+1 415 555 0119'),
-      loan: { rate: 0, ratePer: 'year', flat: false, upfrontFee: 0, months: 10, freq: 'month', lateFee: 'Set by your circle', earlyRepay: 'Allowed, no charge' } }),
+    REAL({ name: 'California Paid Family Leave Small Business Grant', provider: 'State of California Paid Family Leave Small Business Grant program, applied for at CaliforniaPFL.com', type: 'grant', amountMax: 2000,
+      fundedBy: 'Funded by the state Employment Training Panel (ETP) through PFL SB 4 grantees. ETP\'s Notice of Intent to Award lists San Joaquin County Economic Development Association, Greater San Fernando Valley Chamber of Commerce and Santa Maria Valley Chamber of Commerce. The apply site does not name which organization runs it.',
+      story: 'If one of your workers takes California Paid Family Leave, you can get up to $2,000 for each such worker. It helps pay for cross-training other staff, hiring or training temporary help, or recruiting while they are out. You do not repay it. You must have at least one employee who used PFL on or after June 30, 2026.',
+      sourceLink: U.pfl, applyLink: 'https://www.californiapfl.com/apply-now', regions: ['California'],
+      statusQuote: 'The grant period is June 30, 2026, through May 31, 2028, or until funds are exhausted. Businesses may apply for employees who use California Paid Family Leave during this period.',
+      deadline: '2028-05-31',
+      rules: [
+        R('region', 'eq', CA, 'Small business in California', U.pflE, 'Small businesses in California who have 1-100 employees'),
+        R('workers', 'gte', 1, 'At least 1 employee', U.pflE, 'Small businesses in California who have 1-100 employees'),
+        R('workers', 'lte', 100, '100 or fewer employees', U.pflE, 'Small businesses in California who have 1-100 employees'),
+        MAN('At least one employee used California Paid Family Leave on or after June 30, 2026', U.pflE, 'at least one employee who used California\'s Paid Family Leave program (PFL) on or after June 30, 2026'),
+        R('registered', 'eq', true, 'The business must be registered to do business in California and in active status with the California Secretary of State', U.pflE, 'be in active status with the California Secretary of State\'s Office'),
+        MAN('The business must run payroll under its own California employer account number (CEAN). Businesses that file under a PEO\'s account do not qualify.', U.pflE, 'You must have an active CEAN under which your employees are listed for payroll. ... Businesses that utilize a PEO and file under the PEO\'s CEAN do not qualify.'),
+        INFO('Award size: up to $2,000 per PFL employee for 1 to 50 employees, up to $1,000 per PFL employee for 51 to 100 employees', U.pflE, 'Businesses with 1-50 employees may receive up to $2,000 per employee utilizing Paid Family Leave. ... Businesses with 51-100 employees may receive up to $1,000 per employee utilizing Paid Family Leave.')
+      ],
+      requiredDocuments: [
+        'Employee\'s EDD Customer Account Number (a unique 10-digit number EDD gives the employee)',
+        'Your California Employer Account Number (CEAN), found on your DE-9'
+      ],
+      languageNames: ['English'] }),
 
-    // ----- Competitions and pitch prizes -----
-    P({ name: 'Sample Small Business Pitch Prize', provider: 'Sample Startup Hub', type: 'competition', amountMin: 5000, amountMax: 20000,
-      story: 'Tell your business story in five minutes and compete for a cash prize plus mentoring.',
-      rules: [US, SF, R('yearsOperating', 'gte', 1, 'Operating at least 1 year')] }),
-    P({ name: 'Sample Women in Business Pitch Award', provider: 'Sample Founders Awards', type: 'competition', amountMin: 5000, amountMax: 15000,
-      story: 'Celebrates women owners who grow and hire in their neighborhood.',
-      rules: [US, SF, R('womanOwned', 'eq', true, 'Business is owned by a woman')] }),
-    P({ name: 'Sample Green Storefront Challenge', provider: 'Sample Climate Lab', type: 'competition', amountMin: 5000, amountMax: 10000,
-      story: 'Prizes for simple ideas that cut waste or save energy in a small shop.',
-      rules: [US, SF] }),
+    // ----- Microloans and crowdfunded loans (repaid) -----
+    REAL({ name: 'San Francisco Downtown Vibrancy Loan Fund', provider: 'Main Street Launch with the City and County of San Francisco', type: 'microloan', amountMin: 25000, amountMax: 100000,
+      story: 'A low-interest loan of $25,000 to $100,000 (fixed 4%, up to 5 years to repay) for a new or growing business opening in an empty ground-floor storefront downtown. This is a loan and must be repaid. Closing fees come out of the loan money; nothing is paid upfront.',
+      sourceLink: U.vib, applyLink: U.msl, regions: ['Downtown San Francisco, CA'],
+      eligibilityMapUrl: 'https://sfgov.maps.arcgis.com/apps/webappviewer/index.html?id=a9a270899891450fa879a7ce88ebfa86',
+      statusQuote: 'Loan amounts are between $25,000-$100,000 with a 4% interest rate for qualifying businesses. (From sf.gov\'s current loans page, which links the lender page as \'Program and application\'. Neither page gives a deadline or says whether applications are open.)',
+      rules: [
+        R('town', 'eq', SF, 'San Francisco program for designated downtown areas', U.vib),
+        MAN('You must be moving or expanding into an empty ground-floor storefront in the designated downtown area (see the eligibility map)', U.vib, 'Business must be moving or expanding into a ground floor, public-facing vacancy within designated downtown areas'),
+        R('registered', 'eq', true, 'New or expanding for-profit business with a valid SF business license', U.vib, 'New or expanding for-profit business with a valid San Francisco business license'),
+        MAN('Chains and franchises are not eligible', U.vib, 'May not be a chain or franchise business'),
+        MAN('Must have a signed lease or letter of intent for the space', U.vib, 'Must have signed lease or LOI for the space'),
+        MAN('Must show you can make loan payments from past or projected revenue', U.vib, 'Business must demonstrate current or future debt service based on historical and/or projected revenues'),
+        MAN('At least 51% owned by a US citizen or permanent resident', U.vib, 'At least 51% owned by a US citizen or permanent resident'),
+        INFO('No minimum credit score. The loan is secured by business assets and a personal guaranty.', U.vib, 'Collateral: Business assets & personal guaranty')
+      ],
+      requiredDocuments: ['Valid San Francisco business license', 'Signed lease or LOI for the space'],
+      languageNames: ['English'],
+      loan: LOAN({ rate: 4, ratePer: 'year', months: 60, upfrontFee: null, earlyRepay: 'No prepayment penalties',
+        rateText: 'Fixed at 4%', termText: 'Flexible, up to 5 years to repay',
+        feesText: 'Closing fees (flat loan fee, state guaranty fee, due diligence fees; amounts not stated) are covered with loan proceeds; no prepayment penalties',
+        quote: 'Loan Amount: $25,000 to $100,000; Interest Rate: Fixed at 4%; Terms: Flexible, with up to 5 years to repay', sourceLink: U.vib,
+        estimateNote: 'Estimate uses the longest stated term (60 months) and monthly payments. Closing fee amounts are not stated, so they are not counted.' }) }),
 
-    // ----- Held for review (never shown to owners) -----
-    P({ name: 'Sample Federal Small Business Grant Release', provider: 'Sample Grant Release Office', type: 'grant', amountMin: 15000, amountMax: 15000,
+    REAL({ name: 'San Francisco Launch small business loans (Emerging Business Loan Fund)', provider: 'City of San Francisco Emerging Business Loan Fund, managed by Main Street Launch', type: 'microloan', amountMin: 10000, amountMax: 350000,
+      story: 'A loan of $10,000 to $350,000 for equipment, inventory, payroll, rent, or starting or buying a business, from the nonprofit that runs the City\'s Emerging Business Loan Fund. No application fee, no prepayment penalty and no minimum credit score. The rate and term are not posted; call 415.930.7870. This is a loan and must be repaid.',
+      sourceLink: U.sfl, applyLink: U.msl, applyRoute: 'field_partner', fieldPartner: 'Main Street Launch', regions: ['San Francisco, CA'],
+      statusQuote: 'Small business loans from $10,000 to $350,000 with: No application fees; No prepayment penalties. (The page has a \'Start Your Application\' inquiry form; no deadline or open/closed status is stated.)',
+      rules: [
+        R('town', 'eq', SF, 'Loan fund of the City of San Francisco (Emerging Business Loan Fund), for San Francisco businesses', U.sfl, 'Main Street Launch is proud to manage the City of San Francisco\'s Emerging Business Loan Fund.'),
+        INFO('No minimum credit score requirement', U.sfl, 'No minimum credit score requirement'),
+        INFO('Loans can pay for equipment, inventory, payroll, operating costs, or starting or buying a business. Other eligibility rules are not stated.', U.sfl, 'Use a loan to: Buy furniture, fixtures, and equipment; Purchase inventory and supplies; Hire employees and cover payroll costs; Pay rent, utilities, and other operating expenses; Start or acquire a business')
+      ],
+      requiredDocuments: [],
+      languageNames: ['English'],
+      loan: LOAN({ upfrontFee: 0, earlyRepay: 'No prepayment penalties', rateText: 'Not stated (call 415.930.7870)',
+        feesText: 'No application fees; no prepayment penalties',
+        quote: 'Small business loans from $10,000 to $350,000 with: No application fees, No prepayment penalties, No minimum credit score requirement', sourceLink: U.sfl }) }),
+
+    REAL({ name: 'Kiva U.S. 0% Crowdfunded Small Business Loan', provider: 'Kiva', type: 'crowdfunded_loan', amountMin: 1000, amountMax: 15000,
+      story: 'A crowdfunded loan of $1,000 to $15,000 at 0% interest with no fees, which you pay back over about 1 to 3 years after friends, family and Kiva lenders fund it.',
+      sourceLink: U.kiva, applyLink: U.kiva, countries: [US],
+      statusQuote: 'At Kiva, you can qualify for a no-interest, no-fee, and no-collateral loan between $1,000-$15,000. (page shows \'Apply now\'; no deadline stated)',
+      rules: [
+        R('country', 'eq', US, 'You must live in the U.S. and run your business there (San Francisco qualifies).', U.kiva, 'You must reside and operate your business in the United States.'),
+        MAN('You must be at least 18 years old.', U.kiva, 'You must be at least 18 years of age.'),
+        INFO('No minimum credit score or collateral is required.', U.kiva, 'Furthermore, final loan qualification decisions will never be based on your credit score nor credit history'),
+        MAN('You must invite friends, family or contacts to lend to you during a private fundraising period. You need 5 to 40 lenders, depending on the loan amount.', U.kiva, 'Here you\'ll be asked to rally the support of between 5-40 (# depends on your loan amount)'),
+        MAN('You need a PayPal account to receive and repay the loan.', U.kivaE, 'You must have a PayPal account (that\'s how you will receive as well as repay your Kiva loan!)'),
+        MAN('You cannot be in foreclosure or bankruptcy, or have liens on your property. Ineligible business types include gambling, tobacco, pawn shops, weapons, multi-level marketing, cryptocurrency, and contract work for large platforms such as rideshare and delivery.', U.kivaE, 'businesses related to tobacco, pawn-shops, weapons, multi-level marketing, direct selling')
+      ],
+      requiredDocuments: [
+        'Proof of business: incorporation documents, a government registration, a DBA or fictitious name filing, permits, a tax ID/EIN, or business tax returns',
+        'Without official documents: a bill addressed to the business name at the business address (this limits the loan to $1,000 to $3,000)',
+        'PayPal account'
+      ],
+      loan: LOAN({ rate: 0, ratePer: 'year', months: 36, upfrontFee: 0, rateText: '0% interest', termText: 'Usually 12 to 36 months', feesText: 'No fees',
+        quote: 'At Kiva, you can qualify for a no-interest, no-fee, and no-collateral loan between $1,000-$15,000 ... USUALLY TAKES 12-36 MONTHS', sourceLink: U.kiva,
+        estimateNote: 'Estimate uses the longest usual term (36 months) and monthly payments.' }) }),
+
+    REAL({ name: 'Fondo Adelante Community Loan', provider: 'Mission Economic Development Agency (MEDA) / Mission Community Loan Fund dba Fondo Adelante', type: 'microloan', amountMin: 5000, amountMax: 10000,
+      story: 'A $5,000 to $10,000 loan at 11% fixed interest for Bay Area owners regardless of credit history or immigration status, with free business coaching in English and Spanish.',
+      sourceLink: U.meda, applyLink: U.meda, regions: ['Bay Area, CA'],
+      statusQuote: 'Please send an inquiry email to loans@medasf.org, we will get back to you with the next steps to start your loan application.',
+      rules: [
+        R('town', 'eq', SF, 'Businesses in any of the nine Bay Area counties, including San Francisco.', U.meda, 'Serving all nine Bay Area counties, our lending program goes beyond financing.'),
+        INFO('Credit history and immigration status do not rule you out, and there is no minimum credit score.', U.meda, 'regardless of credit history or immigration status ... Credit Considerations: No minimum credit score required'),
+        INFO('Loans can pay for startups, inventory, equipment, lease improvements, vehicles, buying a business, debt consolidation and working capital.', U.meda, 'Startups, inventory, equipment, lease improvements, vehicles, business acquisition, debt consolidation, and working capital')
+      ],
+      requiredDocuments: [],
+      languageNames: ['English', 'Spanish'],
+      loan: LOAN({ rate: 11, ratePer: 'year', months: 72, upfrontFee: 0, earlyRepay: 'No prepayment penalty', rateText: '11% fixed', termText: '4 to 6 years',
+        feesText: 'Application Fee: None. Other fees are not stated.',
+        quote: 'Loan Amounts: $5,000 – $10,000 ... Interest Rates: 11% fixed ... Terms: 4 to 6 years, no prepayment penalty ... Application Fee: None', sourceLink: U.meda,
+        estimateNote: 'Estimate uses the longest stated term (6 years) and monthly payments.' }) }),
+
+    REAL({ name: 'Working Solutions Microloan', provider: 'Working Solutions', type: 'microloan', amountMin: 5000, amountMax: 100000,
+      story: 'A $5,000 to $100,000 loan at 11% fixed interest, repaid over 3 or 5 years, with no minimum revenue or credit score; open to ITIN holders. Note: $50 non-refundable application fee.',
+      sourceLink: U.ws, applyLink: 'https://www.tfaforms.com/5173438', regions: ['California'],
+      status: 'pending_review', trust: 'unverified',
+      holdReason: 'Charges a $50 non-refundable application fee when you apply.' + HOLD_FEE,
+      applicationFee: { amount: 50, text: '$50 non-refundable application fee (charged upfront when you apply)', sourceLink: U.ws },
+      statusQuote: 'Application link https://www.tfaforms.com/5173438; applicants can be funded in \'as little as 2-6 weeks\' (no deadline stated)',
+      rules: [
+        R('region', 'eq', CA, 'The business must be in California, or plan to locate there if it is a start-up.', U.wsT, 'Business must be located in California (or plan to locate in California, if the business is a start-up).'),
+        INFO('There is no minimum revenue or credit score, and no collateral is required.', U.ws, 'No minimum revenue or credit score, & no collateral required'),
+        MAN('Applicants must be 18 or older and have an SSN or ITIN. They need no past-due accounts, active tax liens or civil judgments, and no bankruptcy in the last 12 months.', U.wsT, 'Have no past due accounts, active tax liens, or civil judgements ... Have no bankruptcy (either active or discharged) within the last 12 months'),
+        MAN('At least one owner with 20% or more must live in California and have at least one year of experience in the same industry. Start-up owners also need a second source of income.', U.wsT, 'at least 1 year of demonstrated same-industry experience'),
+        MAN('Ineligible: nonprofits, cannabis, passive real estate investment, gambling, lending or banking, and sexually suggestive services. Smoke shops, liquor stores and weapons businesses get additional review.', U.wsT, 'Nonprofits, cannabis, passive real estate investment, gambling, lending or banking')
+      ],
+      requiredDocuments: [
+        'ID or driver\'s license',
+        '3 months of recent personal bank statements (all pages of all active accounts)',
+        'Most recent paystub',
+        '3 months of recent business bank statements, or POS sales records (for operating businesses)',
+        'Lease agreement, if you have a commercial lease',
+        'Formation document(s) for your entity type',
+        'Business plan and financial projections (start-ups only)',
+        'Loans over $10,000 also need tax returns and a year-to-date profit and loss statement; over $25,000 also a year-to-date balance sheet; over $50,000 two years of tax returns and a personal financial statement',
+        'ITIN holders may be asked for additional documents'
+      ],
+      loan: LOAN({ rate: 11, ratePer: 'year', months: 60, upfrontFee: 55, feePct: 5, rateText: '11% fixed rate', termText: '3 or 5 years',
+        feesText: '$50 non-refundable application fee (charged upfront when you apply); $5 UCC filing fee and 5% closing fee due at loan signing',
+        quote: '$50 non-refundable application fee ... $5 UCC filing fee due at loan signing ... 5% closing fee due at loan signing', sourceLink: U.ws,
+        estimateNote: 'Estimate uses the longest stated term (5 years), monthly payments, and counts the $50 application fee, $5 UCC fee and 5% closing fee as money you do not keep.' }) }),
+
+    REAL({ name: 'Small Business Community Loan', provider: 'Pacific Community Ventures', type: 'microloan', amountMin: 10000, amountMax: 500000,
+      story: 'A $10,000 to $500,000 loan at 8.75% fixed interest over 1 to 7 years for California businesses that have been open and earning revenue for at least 12 months.',
+      sourceLink: U.pcv, applyLink: 'https://pcv.formstack.com/forms/pacificcommunityventures_pre_app', regions: ['California'],
+      statusQuote: 'Apply Now (pre-application form); credit decisions 2-4 weeks after a complete application; no deadline stated',
+      rules: [
+        R('region', 'eq', CA, 'The business must be based in California.', U.pcv, 'Business based in California'),
+        R('yearsOperating', 'gte', 1, 'The business must have been operating and earning revenue for at least 12 months.', U.pcv, 'Business in operation and generating revenue for at least 12 months'),
+        MAN('There is no minimum credit score, but the business needs enough cash flow to cover the loan payments. Every owner with more than 20% must sign a personal guarantee.', U.pcv, 'Personal guarantee from every owner of more than 20%'),
+        MAN('Ineligible industries: rideshare, real estate, transportation, cannabis and nonprofits.', U.pcv, 'You do not operate in the following excluded industries: Rideshare, real estate, transportation, cannabis, non-profit.')
+      ],
+      requiredDocuments: [
+        'Loan application (via Lenderfit)', 'Business tax returns for the last 3 years', 'Year-to-date profit and loss statement',
+        'Business debt schedule', '3 most recent business bank statements', 'Previous year\'s personal tax return', 'Credit authorization form'
+      ],
+      loan: LOAN({ rate: 8.75, ratePer: 'year', months: 84, upfrontFee: 0, feePct: 3.5, earlyRepay: 'No prepayment penalty', rateText: '8.75% fixed', termText: '1 to 7 years (1 month interest only)',
+        feesText: '3.5% closing fee; no application fees; no prepayment penalty',
+        quote: '$10,000 – $500,000 ... 8.75%, fixed rate ... 1- 7 year term ... 1-month interest only ... 3.5% closing fee', sourceLink: U.pcv,
+        estimateNote: 'Estimate uses the longest stated term (7 years), monthly payments, and counts the 3.5% closing fee. The 1 month of interest-only payments is not modeled.' }) }),
+
+    REAL({ name: 'SBA 7(m) Microloan Program', provider: 'Southeast Asian Community Center (SEACC)', type: 'microloan', amountMin: 5000, amountMax: 50000,
+      story: 'A $5,000 to $50,000 SBA microloan, usually over 4 years, for Bay Area businesses that could not get a bank loan, with help in Cantonese, Mandarin, Vietnamese and English.',
+      sourceLink: U.seacc, applyLink: U.seacc, regions: ['Bay Area, CA'],
+      fundedBy: 'U.S. Small Business Administration (7(m) Microloan intermediary)',
+      status: 'pending_review', trust: 'unverified',
+      holdReason: 'Charges $40 per applicant for a required credit report, and the page does not say whether it is paid before the loan.' + HOLD_FEE,
+      applicationFee: { amount: 40, text: '$40 per person for required credit reports; when it is charged is not stated', sourceLink: U.seacc },
+      statusQuote: 'Apply by calling 415-885-2743 (M-F, 8:30AM to 5:00PM); no deadline stated',
+      rules: [
+        R('town', 'eq', SF, 'The service area covers the Greater San Francisco Bay Area and nearby counties.', U.seacc, 'The Greater San Francisco Bay Area region and immediate surrounding counties including the Sacramento and Stockton areas.'),
+        MAN('For businesses that could not get a conventional bank loan.', U.seacc, 'have been unable to secure conventional bank loans')
+      ],
+      requiredDocuments: ['Credit reports for all applicants'],
+      languageNames: ['Cantonese', 'Mandarin', 'Vietnamese', 'English'],
+      loan: LOAN({ months: 72, upfrontFee: null, rateText: 'Interest rates are competitive and subject to periodic change. Call for current rates.', termText: '4 year term, fully amortized; 2 to 6 years as needed',
+        feesText: 'No loan fees. Credit reports cost $40 per person and notary fees are typically $10 per document per signer; government filing fees may apply if other collateral is required. The page does not say when the credit report fee is charged, so it may be due upfront.',
+        quote: 'We do not charge loan fees ... We also charge $40/person to run credit reports which are required for all loan applicants ... 4 year term, fully amortized. Terms can be from 2-6 years as needed.', sourceLink: U.seacc }) }),
+
+    REAL({ name: 'MAF Business Loan', provider: 'Mission Asset Fund (MAF)', type: 'microloan', amountMax: 2500,
+      story: 'A small loan of up to $2,500 at 10% interest for early-stage or operating Bay Area businesses, to cover any business expense. On-time payments are reported to the credit bureaus.',
+      sourceLink: U.maf, applyLink: 'https://www.missionassetfund.org/business-loans/#prescreening', regions: ['Bay Area, CA'],
+      statusQuote: 'PRE-APPLY NOW (prescreening on the page); no deadline stated',
+      rules: [
+        R('town', 'eq', SF, 'Only for entrepreneurs in the Bay Area.', U.maf, 'Currently only available to entrepreneurs in the Bay Area'),
+        MAN('The business must be early-stage or currently operating.', U.maf, 'Confirm your business is based in the Bay Area and is either early-stage or currently operating.'),
+        MAN('You need proof of income and proof that you can repay. You also take a free financial education course and a one-on-one coaching intake.', U.maf, 'Complete the online application and submit proof of income and ability to repay.')
+      ],
+      requiredDocuments: ['Proof of income', 'Proof of ability to repay'],
+      loan: LOAN({ rate: 10, ratePer: 'year', upfrontFee: null, rateText: '10% interest rate', termText: 'Not stated',
+        quote: 'GET UP TO $2,500 TO COVER ANY BUSINESS EXPENSE ... This loan carries a 10% interest rate.', sourceLink: U.maf }) }),
+
+    REAL({ name: 'Small Business Loan Guarantee Program (via CA Small Business Loan Match)', provider: 'California Infrastructure and Economic Development Bank (IBank), Small Business Finance Center', type: 'microloan', amountMax: 20000000,
+      story: 'This is a loan you repay, not a grant. The state guarantees part of a loan from a participating lender, so a small business that might be turned down elsewhere can borrow. You start with a free online Loan Match questionnaire, with no credit check, that connects you to lenders.',
+      sourceLink: U.ibank, applyLink: U.clm, applyRoute: 'field_partner', fieldPartner: 'Participating lenders, found through CA Small Business Loan Match', regions: ['California'],
+      fundedBy: 'Participating lenders and Financial Development Corporations. IBank\'s Participating Lender List includes Mission Community Loan Fund LLC dba Fondo Adelante, which serves San Francisco County. Nor-Cal Financial Development Corporation (Oakland) is one of IBank\'s FDCs.',
+      statusQuote: 'The Small Business Loan Guarantee program is available to small businesses throughout the state of California and serves hundreds of small businesses each year.',
+      rules: [
+        R('region', 'eq', CA, 'The business must operate in California and be in an eligible industry by 2022 NAICS code', U.clm, 'Operate in the state of California'),
+        R('workers', 'lte', 750, 'Small businesses with 1 to 750 employees. Credit approval is based on the lender\'s criteria.', U.ibank, 'Eligible applicants include small businesses with 1-750 employees. Credit qualifications are based on lender criteria.'),
+        MAN('The borrower must be a business entity (sole proprietor, LLC, cooperative, corporation, partnership, S-corporation or nonprofit), not an individual', U.ibank, 'We will not accept an individual as the borrower.'),
+        INFO('Uses include start-up costs, inventory, working capital, expansion and lines of credit', U.ibank, 'start-up costs, construction, inventory, working capital, business expansion, agriculture, lines of credit and more')
+      ],
+      requiredDocuments: [],
+      languageNames: ['English', 'Spanish', 'Chinese'],
+      loan: LOAN({ upfrontFee: null, rateText: 'Not stated. The lender sets the rate. Loans can be fixed or variable.', termText: 'Guarantees may be for a maximum of seven years',
+        feesText: 'The program charges a guarantee fee of 2.5% of the guaranteed amount (for guarantees up to $2.5M) plus a $250 loan documentation fee. The manual does not say how much of this the borrower pays. The Loan Match step is free.',
+        quote: 'Guarantees up to $2.5M: 2.5% of the guarantee amount ... $250 loan documentation fee ... Guarantees may be for a maximum of seven years. ... $20M max loan amount', sourceLink: U.ibankManual }) }),
+
+    REAL({ name: 'CalCAP for Small Business', provider: 'California State Treasurer, Capital Programs & Climate Financing Authority (CPCFA)', type: 'microloan', amountMax: 5000000,
+      story: 'This is a loan you repay, not a grant. A state loss-reserve program lets participating banks and community lenders make small business loans and lines of credit, including microloans, that they might otherwise decline. You apply to one of those lenders, and the lender enrolls your loan after it pays it out.',
+      sourceLink: U.calcap, applyLink: 'https://www.treasurer.ca.gov/sites/default/files/cpcfa/PFI_lenders.pdf', applyRoute: 'field_partner', fieldPartner: 'Participating CalCAP lenders (list from the State Treasurer)', regions: ['California'],
+      fundedBy: 'Participating lenders. The CalCAP lender contact list dated June 12, 2026 includes Accion Opportunity Fund (serves all counties) and AmPac Business Capital (serves all counties).',
+      statusQuote: 'It is available to participating financial institutions for loans and lines of credit up to $5 million, for a wide range of business needs.',
+      rules: [
+        R('region', 'eq', CA, 'The business activity the loan pays for must be in California', U.calcap, 'Business activity funded by the loan must be created and retained in California'),
+        R('workers', 'lte', 500, 'Businesses with 1 to 500 employees that count as small under SBA rules', U.calcap, 'Employee Count is 1 to 500 and the SBB is classified as a small business by the U.S. Small Business Administration'),
+        MAN('You apply to a participating lender, which enrolls your loan in the program', U.calcap, 'A participating financial institution (PFI) can enroll a loan, or a line of credit, made to a small business borrower (SBB).')
+      ],
+      requiredDocuments: [],
+      languageNames: ['English'],
+      loan: LOAN({ upfrontFee: null, rateText: 'Not stated. The lender sets the rate.',
+        feesText: 'The lender picks a reserve contribution of 2% to 3.5% of the enrolled amount (up to $2.5 million enrolled), and the borrower pays the same percentage.',
+        quote: 'PFI selects contribution percentage between 2 and 3.5% ... PFI and SBB each contribute the selected percentage of the enrolled loan amount', sourceLink: U.calcap }) }),
+
+    REAL({ name: 'GoGreen Business Energy Financing', provider: 'California State Treasurer, CAEATFA / California Hub for Energy Efficiency Financing (CHEEF)', type: 'microloan',
+      story: 'This is a loan you repay, not a grant. It is state-backed financing for energy-saving upgrades such as efficient refrigeration, LED lighting, heat pumps or HVAC. It can cover the whole project with no money down, and there is a simpler path for loans under $10,000. Renters can apply too.',
+      sourceLink: U.gogreen, applyLink: U.gogreenApply, applyRoute: 'field_partner', fieldPartner: 'Participating GoGreen Business finance companies', regions: ['California'],
+      fundedBy: 'Participating finance companies named on the State Treasurer\'s page: Ascentium Capital, DLL, Prime Capital Funding, Renew Energy Partners, Travis Credit Union and Verdant Commercial Capital. Contractors are found on GoGreenFinancing.com.',
+      statusQuote: 'GoGreen Business financing is currently offered directly to eligible businesses statewide through the following finance companies',
+      rules: [
+        R('region', 'eq', CA, 'Offered to eligible businesses statewide in California', U.gogreen, 'GoGreen Business financing is currently offered directly to eligible businesses statewide through the following finance companies'),
+        INFO('Small businesses and nonprofits, both owners and tenants', U.gogreen, 'GoGreen Business is available to businesses and nonprofits, lessors and lessees (tenants)'),
+        MAN('Must meet one size test: 100 or fewer employees, under $16 million in annual revenue, or SBA size rules', U.gogreen, '100 or fewer employees, less than $16 million in annual revenue, or conformity with Small Business Administration size guidelines for their industry'),
+        MAN('The business must get energy from an investor-owned utility such as PG&E or from a Community Choice Aggregator. San Francisco is served by PG&E and CleanPowerSF, though the source does not name the city.', U.gogreen, 'receive energy from an investor-owned utility (IOU) such as PG&E, SCE, SCG and/or SDG&E or a Community Choice Aggregator')
+      ],
+      requiredDocuments: ['Estimate from a participating contractor for the energy upgrade (the site\'s step 2 before comparing lenders)'],
+      languageNames: ['English', 'Spanish'],
+      loan: LOAN({ upfrontFee: null, rateText: 'Not stated. Each finance company sets its own rate and term (see the GoGreen Business lender chart).',
+        feesText: 'Not stated', quote: '100% of energy-saving project costs financed with no money down', sourceLink: U.gogreenApply }) }),
+
+    // ----- Grants with an application fee or paid membership (held for review, guardrail 6) -----
+    REAL({ name: 'Amber Grant for Women', provider: 'WomensNet', type: 'grant', amountMin: 15000, amountMax: 75000,
+      story: 'A women-owned business can apply for one of three $15,000 grants awarded each month. Monthly winners are then considered for one of three $75,000 year-end grants. It costs $15 to apply, and one application covers every Amber Grant you are eligible for.',
+      sourceLink: U.amber, applyLink: U.amberApply, countries: [US],
+      status: 'pending_review', trust: 'unverified',
+      holdReason: 'Charges a $15 application fee.' + HOLD_FEE,
+      applicationFee: { amount: 15, text: 'Apply page: "There is a standard $15 application fee payable via secure checkout." FAQ: "The nominal $15 application fee is the only fee we charge." The FAQ also says WomensNet never asks for money to pay out its grants.', sourceLink: U.amberApply },
+      statusQuote: 'The deadline is the last day of each month at 11:59:59 pm Eastern Time.',
+      deadline: '2026-12-31',
+      rules: [
+        R('womanOwned', 'eq', true, 'The owner is a woman aged 18 or older and the business is at least 50% women-owned', U.amberFaq, 'As long as you\'re a woman who is 18 years or older, your business is 50% women-owned,'),
+        R('country', 'eq', US, 'The business is based in the United States or Canada', U.amberFaq, 'and is based in the United States or Canada — you\'re eligible to apply.')
+      ],
+      requiredDocuments: [
+        'Online form: full name, email (entered twice), a description of the business or business idea, and how you would use the grant money. Business name and website or Facebook page are optional.',
+        'Payment of the $15 application fee (card via Stripe for the U.S. and Canada, or PayPal for the U.S. only)'
+      ],
+      languageNames: ['English'] }),
+
+    REAL({ name: 'Freed Fellowship Grant', provider: 'Freed Fellowship', type: 'grant', amountMin: 500, amountMax: 2500,
+      story: 'Each month, one U.S. micro or small business owner wins a $500 no-strings grant and is considered for a $2,500 year-end grant. Applications are accepted on a rolling basis, and it costs $19 to apply.',
+      sourceLink: U.freed, applyLink: U.freed, countries: [US],
+      status: 'pending_review', trust: 'unverified',
+      holdReason: 'Charges a $19 application fee.' + HOLD_FEE,
+      applicationFee: { amount: 19, text: 'Applicants "can submit along with the $19 application fee".', sourceLink: U.freed },
+      statusQuote: 'We accept applications on a rolling basis. ... applications must be received by midnight Eastern US time on the last day of that month',
+      deadline: '2026-12-31',
+      rules: [
+        R('country', 'eq', US, 'Any micro or small business owner in the U.S.', U.freed, 'Any micro or small business owner in the US is eligible.'),
+        INFO('Women, minority and other underrepresented owners are especially encouraged to apply', U.freed, 'We especially encourage women, minorities and others considered underrepresented or overlooked to apply.')
+      ],
+      requiredDocuments: ['Online application (the source page does not list specific documents)', '$19 application fee'],
+      languageNames: ['English'] }),
+
+    REAL({ name: 'NASE Growth Grants', provider: 'National Association for the Self-Employed (NASE)', type: 'grant', amountMax: 4000,
+      story: 'Paid NASE members can apply for a grant of up to $4,000 to grow their business. There is no single yearly deadline; applications are reviewed every quarter (for example, October to December applications are reviewed in January).',
+      sourceLink: U.nase, applyLink: U.nase,
+      status: 'pending_review', trust: 'unverified',
+      holdReason: 'Only paid NASE members can apply ($120 a year, $11.95 a month, $99 a year for veterans, or $45 a month Gold).' + HOLD_FEE,
+      applicationFee: { amount: null, text: 'Paid NASE membership is required to apply: $120 Annually, $11.95 Monthly, $99 Annually (Veteran), $45 Monthly (Gold).', sourceLink: U.naseFees },
+      statusQuote: 'There is no single annual deadline for NASE Growth Grant applications. ... your application must be completed and submitted during the corresponding three-month period.',
+      rules: [
+        MAN('You must be an NASE member in good standing when you apply. Annual, Veteran and Gold members can apply right away; Monthly members after 90 days; other levels are not eligible. Membership costs $120 a year (Annual), $11.95 a month (Monthly), $99 a year (Veteran) or $45 a month (Gold).', U.nase, 'must be a member in good standing at the time of application'),
+        INFO('Grant funds cannot be used for existing debt or for rent or mortgage payments', U.nase, 'Funds can\'t go toward existing debt or rent/mortgage payments')
+      ],
+      requiredDocuments: ['Statement of how the grant will be used', 'Business plan', 'Recent tax return or profit/loss statement', 'Photo of you or your business'],
+      languageNames: ['English'] }),
+
+    // ----- Competitions and prizes -----
+    REAL({ name: 'Heroes Small Business Grant Program (2027)', provider: 'U.S. Chamber of Commerce Foundation, Hiring Our Heroes', type: 'competition', amountMin: 10000, amountMax: 25000,
+      story: 'A small business owned by a veteran or military spouse, with 3 to 20 workers, can enter to win one of four $10,000 grants or the $25,000 grand prize. Entries close December 15, 2026 at 11:59 pm EDT, and winners are told by March 29, 2027.',
+      sourceLink: U.hoh, applyLink: U.hohApply, countries: [US],
+      statusQuote: 'Award program applications must be submitted by December 15, 2026.',
+      deadline: '2026-12-15',
+      rules: [
+        MAN('The applicant owns 51% or more of a for-profit business owned by an honorably discharged veteran or a military spouse', U.hoh, '51% or more owner of a for-profit business owned by an honorably-discharged veteran or military spouse'),
+        R('country', 'eq', US, 'The owner is a legal resident of, and lives in, the contiguous 48 states, Alaska or Hawaii (California is included)', U.hoh, 'legal resident of and currently reside in the contiguous 48 states, Alaska and/or Hawaii'),
+        MAN('3 to 20 workers, counting owners, full- and part-time employees and 1099 contractors', U.hohApply, '3 to 20 employees, including owners, full or part-time employees, and independent (1099) contractors'),
+        R('monthlySales', 'lte', REV_5M_MONTH, 'Annual revenue is under $5 million', U.hohApply, 'Eligible small businesses must have less than $5 million in annual revenue.'),
+        MAN('The business is in an economically vulnerable zip code (a Distressed Communities Index stress score of 40 or more), or it shows financial need from hardship beyond the owner\'s control', U.hoh, 'economically vulnerable community or show financial need from hardship beyond the owner\'s control')
+      ],
+      requiredDocuments: ['Online entry form at hiringourheroes.org/small-business-award (only online entries are accepted). The source does not list required documents.'],
+      languageNames: ['English'] }),
+
+    // ----- FICTIONAL warning examples (held for review, never shown to owners) -----
+    { id: 'p23', name: 'Sample Federal Small Business Grant Release', provider: 'Sample Grant Release Office', type: 'grant', amountMin: 15000, amountMax: 15000,
+      currency: 'USD', sourceLink: 'https://example.org/sample/program-23', lastVerified: '2026-11-15', deadline: null,
       story: 'Claims a federal grant is already approved and asks for a processing fee to release it.',
-      rules: [US, SF], trust: 'suspicious', status: 'pending_review',
-      requiredDocuments: ['Photo ID', 'Processing fee of $250 paid upfront by gift card or Zelle'] }),
-    P({ name: 'Sample Fast Cash Advance', provider: 'Sample Quick Capital', type: 'microloan', amountMin: 5000, amountMax: 50000,
+      rules: [R('country', 'eq', US, 'Business is in the United States'), R('town', 'eq', SF, 'Business is in San Francisco')],
+      trust: 'suspicious', status: 'pending_review', sample: true, real: false,
+      requiredDocuments: ['Photo ID', 'Processing fee of $250 paid upfront by gift card or Zelle'],
+      applyRoute: 'direct', fieldPartner: null, loan: null, fundedPct: 0,
+      office: { name: 'Sample Grant Release Office', address: 'Sample Address, Mission District, San Francisco, CA', phone: '+1 415 555 0123', hours: 'Mon-Fri 9:00-17:00' } },
+    { id: 'p24', name: 'Sample Fast Cash Advance', provider: 'Sample Quick Capital', type: 'microloan', amountMin: 5000, amountMax: 50000,
+      currency: 'USD', sourceLink: 'https://example.org/sample/program-24', lastVerified: '2026-11-16', deadline: null,
       story: 'A merchant cash advance: sold as an advance, repaid like a loan by daily debits from your bank account. We are still checking it.',
-      rules: [US, SF], trust: 'suspicious', status: 'pending_review',
+      rules: [R('country', 'eq', US, 'Business is in the United States'), R('town', 'eq', SF, 'Business is in San Francisco')],
+      trust: 'suspicious', status: 'pending_review', sample: true, real: false,
+      requiredDocuments: ['Photo ID', 'Business bank statements (3 months)'],
+      applyRoute: 'direct', fieldPartner: null, fundedPct: 0,
+      office: { name: 'Sample Quick Capital Office', address: 'Sample Address, Mission District, San Francisco, CA', phone: '+1 415 555 0124', hours: 'Mon-Fri 9:00-17:00' },
       // Factor rate 1.40 over 8 months is the same total as 5% a month flat for 8 months.
-      loan: { rate: 5, ratePer: 'month', flat: true, factor: 1.40, upfrontFee: 0, months: 8, freq: 'day',
-        lateFee: 'Not stated', earlyRepay: 'Not stated; the full factor amount is still owed' } })
+      loan: { rate: 5, ratePer: 'month', flat: true, factor: 1.40, upfrontFee: 0, months: 8, freq: 'day', stated: true,
+        lateFee: 'Not stated', earlyRepay: 'Not stated; the full factor amount is still owed' } }
   ];
+
+  // ---------- Program helpers (shared by every page) ----------
+  // Amount as text: never shows "$0" for an amount the program does not state.
+  MF.amountText = function (p) {
+    if (!p) return '';
+    var lo = typeof p.amountMin === 'number' && p.amountMin > 0 ? p.amountMin : null;
+    var hi = typeof p.amountMax === 'number' && p.amountMax > 0 ? p.amountMax : null;
+    if (lo != null && hi != null) return lo === hi ? money(hi) : money(lo) + ' - ' + money(hi);
+    if (hi != null) return 'Up to ' + money(hi);
+    if (lo != null) return 'From ' + money(lo);
+    return 'Amount not stated';
+  };
+  // True only when a loan states both a rate and a term, so its cost can be worked out without guessing.
+  MF.loanKnown = function (p) {
+    var l = p && p.loan;
+    return !!(l && typeof l.rate === 'number' && isFinite(l.rate) && typeof l.months === 'number' && l.months > 0);
+  };
+  // Input for MF.loan.analyze from a program's stated terms, or null when the terms are not stated.
+  MF.loanInput = function (p, principal, weeklySales) {
+    if (!MF.loanKnown(p)) return null;
+    var l = p.loan, P0 = +principal || p.amountMax || p.amountMin || 0;
+    return { principal: P0, upfrontFee: (+l.upfrontFee || 0) + (l.feePct ? P0 * l.feePct / 100 : 0), rate: l.rate, ratePer: l.ratePer || 'year',
+      flat: !!l.flat, factor: l.factor, months: l.months, freq: l.freq || 'month', weeklySales: weeklySales };
+  };
 
   MF.SAMPLE_OWNERS = [
     { id: 'o1', name: 'Maria Lopez', phone: '+1 415 555 0101', profile: {
@@ -232,45 +577,100 @@ window.MF = window.MF || {};
         weeklyEquivalent: Math.round(weeklyEq), shareOfWeeklySales: share == null ? null : +share.toFixed(1), level: level, flags: flags };
     }
   };
+  // Real yearly cost of a loan at its largest amount, or null when the program does not state its terms.
   function realCost(p) {
-    if (!p.loan) return 0;
-    return MF.loan.analyze({ principal: p.amountMax, upfrontFee: p.loan.upfrontFee, rate: p.loan.rate, ratePer: p.loan.ratePer,
-      flat: p.loan.flat, factor: p.loan.factor, months: p.loan.months, freq: p.loan.freq }).realYearlyPct;
+    var inp = MF.loanInput(p, p.amountMax);
+    return inp ? MF.loan.analyze(inp).realYearlyPct : null;
   }
 
   // ---------- Matching ----------
+  // Places: an owner may type a neighborhood, "SF" or "CA"; these all mean the same place.
+  var SF_PLACES = ['san francisco', 'sf', 'san francisco, ca', 'san francisco ca', 'city of san francisco', 'mission', 'mission district', 'chinatown',
+    'bayview', 'bayview-hunters point', 'tenderloin', 'outer sunset', 'inner sunset', 'sunset', 'richmond', 'outer richmond', 'inner richmond', 'soma',
+    'south of market', 'north beach', 'castro', 'haight-ashbury', 'haight', 'nob hill', 'russian hill', 'excelsior', 'financial district', 'downtown',
+    'union square', 'marina', 'noe valley', 'potrero hill', 'dogpatch', 'hayes valley', 'japantown', 'western addition', 'fillmore', 'bernal heights',
+    'visitacion valley', 'portola', 'glen park', 'ingleside', 'outer mission', 'lower haight', 'pacific heights', 'presidio', 'twin peaks', 'west portal'];
+  var COUNTRY_ALIASES = { us: 'US', usa: 'US', 'u.s.': 'US', 'u.s.a.': 'US', 'united states': 'US', 'united states of america': 'US' };
+  var REGION_ALIASES = { ca: 'California', calif: 'California', 'calif.': 'California', california: 'California' };
+  function isSF(v) { return typeof v === 'string' && SF_PLACES.indexOf(v.trim().toLowerCase()) >= 0; }
+  function blank(v) { return v === null || v === undefined || v === ''; }
+  function profileValue(profile, key) {
+    var v = profile[key], town = profile.town, hood = profile.neighborhood;
+    var inSF = isSF(town) || (blank(town) && isSF(hood));
+    if (key === 'town') return inSF ? 'San Francisco' : v;
+    if (key === 'country') {
+      if (typeof v === 'string' && COUNTRY_ALIASES[v.trim().toLowerCase()]) return COUNTRY_ALIASES[v.trim().toLowerCase()];
+      return blank(v) && inSF ? 'US' : v;
+    }
+    if (key === 'region') {
+      if (typeof v === 'string' && REGION_ALIASES[v.trim().toLowerCase()]) return REGION_ALIASES[v.trim().toLowerCase()];
+      return blank(v) && inSF ? 'California' : v;
+    }
+    return v;
+  }
+  function same(a, b) { return typeof a === 'string' && typeof b === 'string' ? a.trim().toLowerCase() === b.trim().toLowerCase() : a === b; }
+  var PLACE_KEYS = ['country', 'region', 'town', 'neighborhood'];
+
   MF.match = function (profile) {
     if (!profile) return [];
     var unc = profile.uncertain || [], out = [];
     MF.PROGRAMS.forEach(function (p) {
       if (p.status !== 'open' || p.trust !== 'verified') return;
-      var likely = false, ok = true, used = [];
-      p.rules.forEach(function (r) {
+      var unsure = false, toConfirm = 0, ok = true, used = [], fit = [], place = [];
+      (p.rules || []).forEach(function (r) {
         if (!ok) return;
-        var v = profile[r.key];
+        if (r.key === 'info' || r.op === 'info') return; // a fact about the program, not a requirement
         used.push(r.text);
+        // A rule MicroFind cannot check from the profile: the owner confirms it on the official page.
+        if (r.key === 'manual') { toConfirm++; return; }
         if (r.op === 'has') {
           var ms = profile.memberships || [];
-          if (unc.indexOf('memberships') >= 0) { likely = true; return; }
+          if (unc.indexOf('memberships') >= 0) { unsure = true; return; }
           if (!ms.some(function (m) { return m.groupType === r.value; })) ok = false;
+          else fit.push(r.text);
           return;
         }
-        if (v === null || v === undefined || v === '' || unc.indexOf(r.key) >= 0) { likely = true; return; }
-        var pass = r.op === 'eq' ? v === r.value : r.op === 'gte' ? +v >= r.value : r.op === 'lte' ? +v <= r.value :
-          r.op === 'in' ? r.value.indexOf(v) >= 0 : true;
+        var v = profileValue(profile, r.key);
+        if (blank(v) || unc.indexOf(r.key) >= 0) { unsure = true; return; }
+        var pass = r.op === 'eq' ? same(v, r.value) : r.op === 'gte' ? +v >= r.value : r.op === 'lte' ? +v <= r.value :
+          r.op === 'in' ? r.value.some(function (x) { return same(v, x); }) : true;
         if (!pass) ok = false;
+        else if (PLACE_KEYS.indexOf(r.key) < 0) fit.push(r.text);
+        else place.push(r.text);
       });
       if (!ok) return;
-      var reasons = used.filter(function (t) { return PLACE_TEXTS.indexOf(t) < 0; }).map(function (t) { return t.charAt(0).toLowerCase() + t.slice(1); });
-      var reason = 'You qualify because ' + (reasons.length ? reasons.join(' and ') : 'your business is in San Francisco') + '.';
-      if (likely) reason = 'You qualify because most rules fit; please confirm the details you were unsure about.';
-      out.push({ program: p, status: likely ? 'likely' : 'qualifies', reason: reason, rulesUsed: used });
+      // Short form of a rule for a reason line: its first sentence, lower-case start, no end stop.
+      function brief(t) { t = String(t).split(/\.\s/)[0].replace(/\s*\([^)]*\)/g, ''); return t.charAt(0).toLowerCase() + t.slice(1).replace(/[.\s]+$/, ''); }
+      var reasons = fit.map(brief);
+      var reason, status = 'qualifies';
+      if (unsure) {
+        status = 'likely';
+        reason = 'You may qualify: most rules fit, but please confirm the details you were unsure about' +
+          (toConfirm ? ' and ' + toConfirm + ' more ' + (toConfirm === 1 ? 'rule' : 'rules') + ' on the official page' : '') + '.';
+      } else if (toConfirm) {
+        status = 'likely';
+        reason = 'You may qualify: every rule your agent could check fits you' + (reasons.length ? ' (' + reasons.slice(0, 2).join('; ') + ')' : '') +
+          '. Please confirm ' + toConfirm + ' more ' + (toConfirm === 1 ? 'rule' : 'rules') + ' on the official page.';
+      } else {
+        reason = 'You qualify because ' + (reasons.length ? reasons.join(' and ') :
+          'your business is in an area this program serves' + (place.length ? ' (' + brief(place[0]) + ')' : '')) + '.';
+      }
+      out.push({ program: p, status: status, reason: reason, rulesUsed: used, toConfirm: toConfirm });
     });
     var order = { grant: 0, microloan: 1, crowdfunded_loan: 1, competition: 2 };
+    var cost = {};
+    function c(p) { if (!(p.id in cost)) cost[p.id] = realCost(p); return cost[p.id]; }
     out.sort(function (a, b) {
       var d = order[a.program.type] - order[b.program.type];
       if (d) return d;
-      if (order[a.program.type] === 1) return realCost(a.program) - realCost(b.program);
+      if (order[a.program.type] === 1) {
+        // Lowest real cost first; loans that do not state their terms come after the ones that do.
+        var x = c(a.program), y = c(b.program);
+        if (x == null && y == null) return 0;
+        if (x == null) return 1;
+        if (y == null) return -1;
+        return x - y;
+      }
       return 0;
     });
     return out;
@@ -494,7 +894,8 @@ window.MF = window.MF || {};
     console.assert(Math.abs(a1.realYearlyPct - 12.68) < 0.2, 'APR declining 12% nominal ~12.68 effective', a1);
     var a2 = MF.loan.analyze({ principal: 20000, upfrontFee: 600, factor: 1.38, payment: 230, freq: 'day', weeklySales: 6500 });
     console.assert(a2.realYearlyPct > a2.quotedYearlyPct * 3, 'factor rate real >> quoted', a2);
-    console.assert(MF.PROGRAMS.length === 24, '24 programs');
+    console.assert(MF.PROGRAMS.length === 21, '21 programs (19 real, 2 fictional warning examples)');
+    console.assert(MF.PROGRAMS.every(function (p) { return p.sample || /^https:\/\//.test(p.sourceLink); }), 'real programs link to an official https page');
     console.assert(MF.match(MF.SAMPLE_OWNERS[0].profile).length > 0, 'Maria has matches');
     console.assert(MF.match(MF.SAMPLE_OWNERS[2].profile).some(function (m) { return m.status === 'likely'; }), 'Grace has likely');
     console.assert(MF.fineprint(MF.SAMPLE_OFFER).lines.length === 16, '16 fineprint lines');

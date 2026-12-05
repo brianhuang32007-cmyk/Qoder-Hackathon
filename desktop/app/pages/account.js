@@ -101,7 +101,7 @@
           sec(t('neverDone', 'What we never do'), t('neverDoneSub', 'These promises do not change.'),
             list(['We never sell your data.', 'Nothing is shared with anyone unless you say yes.', 'No lender can pay to rank higher.', 'We never submit or sign anything for you.'])) +
           sec(t('terms', 'Terms in plain words'), t('termsSub', 'What MicroFind is and is not.'),
-            list(['MicroFind compares options side by side. It does not choose for you.', 'This is not financial or legal advice.', 'Sample programs are fictional and marked Sample.', 'You decide and apply yourself.'])) +
+            list(['MicroFind compares options side by side. It does not choose for you.', 'This is not financial or legal advice.', 'Programs are real and were checked on their official pages on 2026-12-04. Fictional warning examples are marked Sample.', 'You decide and apply yourself.'])) +
         '</div>' +
         sec(t('yourData', 'Your data'), t('yourDataSub', 'Keep a copy of everything, or erase it from this device.'),
           '<div class="actions">' +

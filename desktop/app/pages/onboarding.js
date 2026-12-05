@@ -25,7 +25,7 @@
         '<section class="narrow">' +
         '<button class="btn" data-go="/signup">' + MF.icon('arrow') + ' ' + t('getStarted', 'Get started') + '</button> ' +
         '<button class="btn ghost" data-go="/signin">' + MF.icon('user') + ' ' + t('haveAccount', 'I already have an account') + '</button>' +
-        '<p class="disclaimer">' + t('demoNote', 'All programs shown are fictional samples.') + '</p></section>';
+        '<p class="disclaimer">' + t('demoNote_real', 'Real programs, checked on their official pages on 2026-12-04. Confirm details on the official site before applying.') + '</p></section>';
     },
     mount: function (root) {
       root.querySelectorAll('[data-lang]').forEach(function (b) {
@@ -246,7 +246,7 @@
         var recent = (MF.state.runs || []).slice(-5);
         runList = '<section class="panel narrow"><h2>' + t('agentsWorking', 'Your agent team is working') + '</h2>' +
           (recent.length ? recent.map(function (r) {
-            return '<div class="agent"><span class="state ' + (r.status === 'done' ? 's-done' : 's-run') + '">' + esc(r.status) + '</span> ' + esc(r.label) + '<div class="meta">' + t('source', 'Source') + ': ' + esc(r.source || 'your answers and sample programs') + '</div></div>';
+            return '<div class="agent"><span class="state ' + (r.status === 'done' ? 's-done' : 's-run') + '">' + esc(r.status) + '</span> ' + esc(r.label) + '<div class="meta">' + t('source', 'Source') + ': ' + esc(r.source || 'your answers and checked programs') + '</div></div>';
           }).join('') : '<div class="empty">' + t('starting', 'Starting...') + '</div>') + '</section>';
       }
       return '<section class="panel narrow">' + MF.backLink('/setup', t('back', 'Back')) +
@@ -273,7 +273,7 @@
         var origSet = null;
         MF.runAgents([
           { agent: 'profile', label: 'Listener saved your business profile' },
-          { agent: 'scout', label: 'Finder looked through sample programs' },
+          { agent: 'scout', label: 'Finder looked through checked programs' },
           { agent: 'trust', label: 'Checker removed unverified or suspicious offers' },
           { agent: 'matching', label: 'Matcher checked which rules you meet' },
           { agent: 'terms', label: 'Cost helper worked out real loan costs' }

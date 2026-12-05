@@ -180,7 +180,7 @@
           statusRow('Network', navigator.onLine, navigator.onLine ? 'Connected' : 'No internet connection') +
           statusRow('App version', 'info', '0.2.0') +
           statusRow('Languages available', 'info', String((MF.LANGUAGES || []).length)) +
-          statusRow('Programs loaded', 'info', String(MF.PROGRAMS.length) + ' sample programs');
+          statusRow('Programs loaded', 'info', MF.PROGRAMS.filter(function (p) { return !p.sample; }).length + ' real programs, ' + MF.PROGRAMS.filter(function (p) { return p.sample; }).length + ' fictional warning examples');
       }
       function check() {
         box.innerHTML = statusRow('Agent server', null, 'Checking...');

@@ -50,7 +50,7 @@
         HUB.map(function (g) {
           return MF.section(t(g[0], g[0]), '<div class="grid3">' + g[1].map(function (h) { return tile(h[0], h[1], h[2], h[3]); }).join('') + '</div>', null, 'plain');
         }).join('') +
-        '<p class="disclaimer">' + t('notAdvice', 'Sample programs. Not financial advice.') + '</p>';
+        '<p class="disclaimer">' + t('notAdvice_real', 'Real programs, checked 2026-12-04. Not financial advice.') + '</p>';
     }
   });
 
@@ -434,7 +434,7 @@
 
   // ---------- /help ----------
   var WORDS = [['Loan', 'Money you borrow and must pay back, usually with extra cost.'], ['Grant', 'Money given to you that you do not pay back.'], ['Interest', 'The extra money you pay for borrowing.'], ['Fee', 'A charge added on top, sometimes taken before you get the money.'], ['Repay', 'To pay back what you borrowed.'], ['Deadline', 'The last day you can apply or pay.']];
-  var FAQ = [['Does MicroFind lend money?', 'No. Your agent finds and compares programs. It never lends and never submits for you.'], ['Are these programs real?', 'Not yet. MicroFind currently shows fictional sample programs only.'], ['Should I pay a fee to get a grant?', 'No. A real grant never asks you to pay to receive it. That is a scam sign.'], ['Which loan should I take?', 'Your agent compares the cost but does not choose for you.']];
+  var FAQ = [['Does MicroFind lend money?', 'No. Your agent finds and compares programs. It never lends and never submits for you.'], ['Are these programs real?', 'Yes. Your agent found them on official pages and checked them on 2026-12-04. Always confirm details on the official site before applying. Two fictional warning examples, marked Sample, are kept only to show how scam checks work and are never shown as offers.'], ['Should I pay a fee to get a grant?', 'No. A real grant never asks you to pay to receive it. That is a scam sign.'], ['Which loan should I take?', 'Your agent compares the cost but does not choose for you.']];
   MF.page('/help', {
     title: 'Help', nav: true, auth: true,
     render: function () {
@@ -477,7 +477,7 @@
     render: function () {
       var items = [
         [t('ab1h', 'What MicroFind is'), t('ab1', 'MicroFind is a personal AI agent for one small business owner, built at a hackathon.')],
-        [t('ab2h', 'Data'), t('ab2', 'All programs are fictional samples marked "Sample". Links go to example.org.')],
+        [t('ab2h', 'Data'), t('ab2_real', 'Programs are real San Francisco, California and U.S. programs, checked on their official pages on 2026-12-04. Each one links to its official page. Two fictional warning examples are marked "Sample".')],
         [t('ab3h', 'How programs are checked'), t('ab3', 'The Checker agent looks at each program, marks suspicious ones and keeps them out of your results until reviewed. Each program shows when it was last verified.')],
         [t('ab4h', 'Privacy'), t('ab4', 'Your data stays in this app on this device. Nothing is shared unless you say yes.')],
         [t('ab5h', 'Not financial advice'), t('ab5', 'Your agent compares loans but never picks one for you and never submits applications.')]
@@ -495,7 +495,7 @@
       var ms = [];
       try { ms = S().profile ? MF.match(S().profile) : []; } catch (e) {}
       if (!ms.length) return 'I have no matches yet. Let us <a href="#/setup">set up your profile</a>.';
-      return 'I found ' + ms.length + ' sample programs:<br>' + ms.slice(0, 4).map(function (x) { return '<a href="#/program/' + x.program.id + '">' + esc(x.program.name) + '</a> (' + esc(x.program.type.replace('_', ' ')) + ')'; }).join('<br>') + '<br><a href="#/results">See all</a>. Loans must be repaid; I compare them but do not choose for you.';
+      return 'I found ' + ms.length + ' programs:<br>' + ms.slice(0, 4).map(function (x) { return '<a href="#/program/' + x.program.id + '">' + esc(x.program.name) + '</a> (' + esc(x.program.type.replace('_', ' ')) + ')'; }).join('<br>') + '<br><a href="#/results">See all</a>. Loans must be repaid; I compare them but do not choose for you.';
     }
     if (/cost|afford/.test(s)) return 'Let us check what you can afford: <a href="#/afford">Check the cost</a>.';
     if (/scam|real|fake/.test(s)) return 'Paste the message and I will check it: <a href="#/scam">Check for scams</a>.';
@@ -512,7 +512,7 @@
         '<div class="row" style="margin-top:16px;padding-top:16px;border-top:1px solid var(--line)"><div class="with-mic" style="flex:1;min-width:240px"><input id="ch-in" aria-label="' + t('askHere', 'Type or speak') + '" placeholder="' + t('askHere', 'Type or speak') + '">' + MF.micBtn('ch-in') + '</div>' +
         '<button type="button" class="btn" id="ch-send">' + MF.icon('arrow') + ' ' + t('send', 'Send') + '</button></div>' +
         '<p class="hint" style="margin-top:12px">' + t('chatHint', 'Try: "find a loan", "is this real?", "sold 900", "my deadlines".') + '</p></section>' +
-        src('Your agent, using sample programs on this device');
+        src('Your agent, using programs checked on their official pages');
     },
     mount: function (root) {
       var inp = root.querySelector('#ch-in');

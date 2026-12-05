@@ -675,7 +675,7 @@
       '<button type="button" class="btn ghost" data-act="refresh"' + (busy.refresh ? ' disabled' : '') + '>' + icon('results') + ' ' + esc(busy.refresh ? t('db_looking', 'Looking...') : t('db_check_new', 'Check for new programs now')) + '</button>' +
       linkBtn('#/agents', t('db_see_agents', 'See agents at work'), 'ghost', 'agents') +
       (lines.length || s.profileConfirmed ? '' : linkBtn('#/profile', t('db_open_profile', 'Open my profile'), 'ghost', 'user')) + '</div>' +
-      '<p class="db-foot">' + esc(t('db_footer', 'Programs marked Sample are examples, not real offers. This compares options. It is not financial advice.')) + '</p></section>';
+      '<p class="db-foot">' + esc(t('db_footer_real', 'Real programs, checked on their official pages on 2026-12-04. Confirm details on the official site before applying. This compares options. It is not financial advice.')) + '</p></section>';
   }
 
   /* ---------- render ---------- */

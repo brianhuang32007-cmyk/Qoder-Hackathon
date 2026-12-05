@@ -200,6 +200,66 @@
     return r;
   };
 
+  /* ---------- AI model picker (Chatbot page and Settings), same choice as Agent settings ---------- */
+  // One choice for every agent and the chatbot: GET/POST /api/model on the agent server, which
+  // lists the models Qoder offers (qodercli --list-models). Speed notes come from a timed test.
+  var modelInfo = null, modelAt = 0, modelBusy = false;
+  var MODEL_NOTE = { 'Qwen3.8-Flash': 'fastest Qwen', 'Qwen4-Max': 'most careful', 'Qwen3.8-Max': 'balanced', 'Fast': 'fast', 'Auto': 'Qoder picks' };
+  function loadModel(force) {
+    if (!online() || modelBusy || (!force && Date.now() - modelAt < 15000)) return;
+    modelBusy = true;
+    MF.api.get('/api/model', 30000).then(function (m) { modelInfo = m; }, function () { modelInfo = modelInfo || { error: true }; })
+      .then(function () { modelBusy = false; modelAt = Date.now(); paintModelPickers(); });
+  }
+  function modelPickerHtml() {
+    var m = modelInfo;
+    if (!online()) return '<span class="meta">' + esc(t('connect.modelOffline', 'AI model: the agent server is not running.')) + '</span>';
+    if (!m) return '<span class="meta">' + esc(t('loading', 'Loading')) + '...</span>';
+    if (m.error || !m.models) return '<span class="meta">' + esc(t('connect.modelOld', 'Model switching needs the updated agent server. Reopen MicroFind.')) + '</span>';
+    if (m.mock_mode) return '<span class="meta">' + esc(t('connect.modelMock', 'Built-in answers (no AI model). Set a model in .env to use AI.')) + '</span>';
+    var chosen = m.chosen || '';
+    var opts = '<option value=""' + (!chosen ? ' selected' : '') + '>Default' + (m.default_model ? ' (' + esc(m.default_model) + ')' : '') + '</option>' +
+      (m.models || []).map(function (x) { return '<option value="' + esc(x) + '"' + (chosen === x ? ' selected' : '') + '>' + esc(x) + (MODEL_NOTE[x] ? ' — ' + esc(MODEL_NOTE[x]) : '') + '</option>'; }).join('');
+    return '<label class="mf-model-label">' + esc(t('connect.model', 'AI model')) + ' <select data-model-pick aria-label="AI model">' + opts + '</select></label>' +
+      '<span class="meta mf-model-now">' + esc(t('connect.modelNow', 'In use')) + ': ' + esc(m.model || '-') + (m.provider === 'qoder' ? ' via Qoder' : '') + '</span>';
+  }
+  function paintModelPickers() {
+    document.querySelectorAll('[data-model-box]').forEach(function (b) { b.innerHTML = modelPickerHtml(); });
+  }
+  function injectModelPicker(main, where) {
+    if (main.querySelector('[data-model-box]')) { paintModelPickers(); return; }
+    var box = document.createElement('div');
+    box.className = 'mf-model-box';
+    box.setAttribute('data-model-box', where);
+    box.innerHTML = modelPickerHtml();
+    if (where === 'settings') {
+      var wrap = document.createElement('section');
+      wrap.className = 'section panel mf-model-section';
+      wrap.innerHTML = '<h2>' + esc(t('connect.modelTitle', 'AI model')) + '</h2><p class="sub">' + esc(t('connect.modelSub', 'The model your chatbot and every agent use, through Qoder. Faster models answer sooner; Max models follow the rules more closely. Eligibility and loan math run in code on every model.')) + '</p>';
+      wrap.appendChild(box);
+      var h1 = main.querySelector('h1');
+      var anchorEl = h1 ? (h1.closest('header, .page-head, .head') || h1) : null;
+      if (anchorEl && anchorEl.parentNode === main) main.insertBefore(wrap, anchorEl.nextSibling); else main.insertBefore(wrap, main.firstChild);
+    } else {
+      var list = main.querySelector('#ch-list, .chat');
+      var target = list ? (list.closest('section') || list) : null;
+      if (target && target.parentNode) target.parentNode.insertBefore(box, target); else main.insertBefore(box, main.firstChild);
+    }
+    loadModel(false);
+  }
+  document.addEventListener('change', function (e) {
+    var sel = e.target && e.target.closest ? e.target.closest('[data-model-pick]') : null;
+    if (!sel || !online()) return;
+    var name = sel.value || null;
+    sel.disabled = true;
+    MF.api.post('/api/model', { model: name }, 60000).then(function (m) {
+      modelInfo = m; modelAt = Date.now();
+      MF.toast && MF.toast(t('connect.modelSaved', 'Now using') + ' ' + (m.model || 'the default model'));
+    }, function (err) {
+      MF.toast && MF.toast(t('connect.modelFail', 'Could not change the model') + ': ' + ((err && err.message) || ''));
+    }).then(paintModelPickers);
+  });
+
   /* ---------- After every render ---------- */
   var origRender = MF.render;
   MF.render = function () {
@@ -217,7 +277,8 @@
         var h1 = main.querySelector('h1');
         if (h1 && h1.parentNode) h1.parentNode.insertBefore(box, h1.nextSibling); else main.insertBefore(box, main.firstChild);
       }
-      if (p === '/chat') scrollChat();
+      if (p === '/chat') { scrollChat(); injectModelPicker(root(), 'chat'); }
+      if (p === '/settings') injectModelPicker(root(), 'settings');
     } catch (e) { /* never block the app */ }
     return r;
   };

@@ -2,7 +2,7 @@
   var MF = window.MF;
   var t = function (k, e) { return MF.t ? MF.t(k, e) : e; };
   var DISC = '<p class="disclaimer">' + MF.icon('warn') + '<span>' + t('money.disc', 'This compares, it does not recommend. Not financial advice.') + '</span></p>';
-  var SRC = function (who) { return '<p class="meta">' + t('money.source', 'Source') + ': ' + MF.esc(who) + ' - ' + t('money.sample', 'Sample data, checked in this app') + '</p>'; };
+  var SRC = function (who) { return '<p class="meta">' + t('money.source', 'Source') + ': ' + MF.esc(who) + ' - ' + t('money.sample_real', 'Terms from the official program page, math done in this app') + '</p>'; };
   // Label rows inside .choices are <label class="choice">; theme.css gives labels a top margin, so reset it here.
   var NOM = ' style="margin:0"';
 

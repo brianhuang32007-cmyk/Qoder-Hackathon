@@ -98,10 +98,10 @@
           '<div class="actions"><a class="btn" href="#/profile">' + MF.icon('user') + ' ' + T('edit_profile', 'Add details') + '</a></div></div></div>';
       }
       return h +
-        '<div class="note">' + MF.icon('warn') + '<span>' + T('loan_note', 'Loans must be paid back. Grants are not repaid. All programs are fictional samples.') + '</span></div>' +
+        '<div class="note">' + MF.icon('warn') + '<span>' + T('loan_note_real', 'Loans must be paid back. Grants are not repaid. Real programs, checked on their official pages on 2026-12-04.') + '</span></div>' +
         '<div class="chips" role="group" aria-label="' + T('show', 'Show') + '">' + chips + '</div>' +
         (shown.length ? '<div class="grid">' + shown.map(MF.programCard).join('') + '</div>' : '<div class="empty">' + T('none_type', 'None of this type.') + '</div>') +
-        src('Matcher agent, using your profile and program rules (Sample data)') + '</div>';
+        src('Matcher agent, using your profile and each program\'s official rules') + '</div>';
     },
     mount: function (root) {
       root.querySelectorAll('[data-f]').forEach(function (b) {

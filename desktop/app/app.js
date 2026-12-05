@@ -134,16 +134,27 @@
     var t = TYPES[type] || ['', String(type || '').toUpperCase(), 'help'];
     return '<span class="badge type type-' + MF.esc(type || 'other') + '">' + MF.icon(t[2]) + MF.esc(t[1]) + '</span>';
   };
+  // "Sample" only for fictional examples; real programs get a small link to their official page.
+  // insideLink: the badge sits inside another <a> (a whole-card link), so it opens the page by script.
+  MF.sourceBadge = function (p, insideLink) {
+    p = p || {};
+    if (p.sample || !p.sourceLink) return '<span class="badge sample">' + MF.esc(MF.t('sample', 'Sample')) + '</span>';
+    var label = MF.icon('globe') + MF.esc(MF.t('official_source', 'Official source'));
+    if (insideLink) return '<span class="badge official" role="link" tabindex="0" title="' + MF.esc(p.sourceLink) + '" data-href="' + MF.esc(p.sourceLink) + '"' +
+      ' onclick="event.preventDefault();event.stopPropagation();window.open(this.getAttribute(\'data-href\'),\'_blank\')"' +
+      ' onkeydown="if(event.key===\'Enter\'){event.preventDefault();event.stopPropagation();window.open(this.getAttribute(\'data-href\'),\'_blank\')}">' + label + '</span>';
+    return '<a class="badge official" href="' + MF.esc(p.sourceLink) + '" target="_blank" rel="noopener" title="' + MF.esc(p.sourceLink) + '">' + label + '</a>';
+  };
   var ART_LABEL = { grant: 'Grant', microloan: 'Microloan', crowdfunded_loan: 'Crowdfunded loan', competition: 'Competition' };
   MF.programCard = function (m) {
     var p = (m && m.program) || m || {};
     var t = TYPES[p.type] || ['', '', 'help'];
-    var amt = p.amountMin === p.amountMax ? MF.money(p.amountMax) : MF.money(p.amountMin) + ' - ' + MF.money(p.amountMax);
+    var amt = MF.esc(MF.amountText ? MF.amountText(p) : MF.money(p.amountMax));
     var status = m && m.status ? (m.status === 'qualifies' ? MF.t('qualifies', 'You qualify') : MF.t('likely', 'You likely qualify - please check')) : '';
     var h = '<a class="card program type-' + MF.esc(p.type || 'other') + '" href="#/program/' + MF.esc(p.id) + '">' +
       '<div class="art">' + MF.icon(t[2]) + '<span class="art-label">' + MF.esc(MF.t(p.type || '', ART_LABEL[p.type] || '')) + '</span>' +
       '<span class="art-mark" aria-hidden="true">' + MF.icon(t[2]) + '</span></div>' +
-      '<div class="cbody"><div class="row badges">' + MF.typeBadge(p.type) + '<span class="badge sample">' + MF.t('sample', 'Sample') + '</span></div>' +
+      '<div class="cbody"><div class="row badges">' + MF.typeBadge(p.type) + MF.sourceBadge(p, true) + '</div>' +
       '<div class="ctitle">' + MF.esc(p.name) + '</div>' +
       (p.story ? '<p class="sub story">' + MF.esc(p.story) + '</p>' : '') +
       '<div class="amt"><span class="amt-label">' + MF.esc(MF.t('amount', 'Amount')) + '</span>' + amt + '</div>' +
@@ -280,7 +291,7 @@
     var matches = [];
     try { matches = MF.match ? MF.match(s.profile) : []; } catch (e) {}
     if (!s.matchesSeen) return { title: MF.t('ns_matches', 'See your matches'), text: matches.length + ' programs may fit you.', hash: '#/results', icon: 'results' };
-    var hasLoan = matches.some(function (m) { return m.program && m.program.loan; });
+    var hasLoan = matches.some(function (m) { return m.program && (MF.loanKnown ? MF.loanKnown(m.program) : m.program.loan); });
     if (hasLoan && !s.loanChecked) return { title: MF.t('ns_cost', 'Check a loan cost'), text: 'See the real yearly cost before you borrow.', hash: '#/money', icon: 'scale' };
     var missing = (s.papers || []).filter(function (p) { return p.status === 'missing'; });
     if (missing.length) return { title: MF.t('ns_papers', 'Get your papers ready'), text: missing.length + ' papers still missing.', hash: '#/me', icon: 'doc' };

@@ -1,32 +1,21 @@
 [
   {
-    "id": "p1",
-    "name": "Sample Storefront Refresh Grant",
-    "provider": "Sample SF Storefront Fund",
+    "id": "r1",
+    "name": "Vandalism Relief Grant",
+    "provider": "City and County of San Francisco, Office of Economic and Workforce Development (OEWD) / Office of Small Business",
     "type": "grant",
     "countries": [
       "US"
     ],
     "regions": [],
-    "amount_min": 5000,
-    "amount_max": 20000,
+    "amount_min": null,
+    "amount_max": 2000,
     "currency": "USD",
     "eligibility_rules": [
       {
-        "id": "p1-r1",
-        "text": "Business is in the United States",
-        "source_link": "https://example.org/sample/program-1",
-        "check": {
-          "kind": "country_in",
-          "values": [
-            "US"
-          ]
-        }
-      },
-      {
-        "id": "p1-r2",
-        "text": "Business is in San Francisco",
-        "source_link": "https://example.org/sample/program-1",
+        "id": "r1-r1",
+        "text": "City of San Francisco grant for San Francisco storefronts",
+        "source_link": "https://www.sf.gov/get-grant-vandalism-related-costs-your-small-business-storefront",
         "check": {
           "kind": "city_in",
           "values": [
@@ -35,451 +24,110 @@
         }
       },
       {
-        "id": "p1-r3",
-        "text": "Business is registered with the city",
-        "source_link": "https://example.org/sample/program-1",
+        "id": "r1-r2",
+        "text": "The damage must have happened on or after January 1, 2026",
+        "source_link": "https://www.sf.gov/get-grant-vandalism-related-costs-your-small-business-storefront",
         "check": {
-          "kind": "must_be_registered"
-        }
-      }
-    ],
-    "interest_rate": null,
-    "fees": [],
-    "repayment_term": null,
-    "deadline": "2027-02-06",
-    "required_documents": [
-      "Photo ID",
-      "Business registration certificate",
-      "Business bank statements (3 months)"
-    ],
-    "apply_route": "direct",
-    "field_partner_name": null,
-    "application_link": "https://example.org/sample/program-1",
-    "languages": [
-      "en",
-      "es",
-      "zh",
-      "vi",
-      "tl"
-    ],
-    "status": "open",
-    "last_verified": "2026-11-11",
-    "summary": "Helps registered shops fix up their storefront: signs, lighting, paint and safety repairs.",
-    "is_sample": true,
-    "trust_rating": "verified",
-    "late_payment": null,
-    "early_repayment": null
-  },
-  {
-    "id": "p2",
-    "name": "Sample Women Founders Grant",
-    "provider": "Sample Bay Women Founders Fund",
-    "type": "grant",
-    "countries": [
-      "US"
-    ],
-    "regions": [],
-    "amount_min": 2500,
-    "amount_max": 15000,
-    "currency": "USD",
-    "eligibility_rules": [
-      {
-        "id": "p2-r1",
-        "text": "Business is in the United States",
-        "source_link": "https://example.org/sample/program-2",
-        "check": {
-          "kind": "country_in",
-          "values": [
-            "US"
-          ]
+          "kind": "manual"
         }
       },
       {
-        "id": "p2-r2",
-        "text": "Business is in San Francisco",
-        "source_link": "https://example.org/sample/program-2",
+        "id": "r1-r3",
+        "text": "You need a commercially zoned storefront that serves the public",
+        "source_link": "https://www.sf.gov/get-grant-vandalism-related-costs-your-small-business-storefront",
         "check": {
-          "kind": "city_in",
-          "values": [
-            "San Francisco"
-          ]
+          "kind": "manual"
         }
       },
       {
-        "id": "p2-r3",
-        "text": "Business is owned by a woman",
-        "source_link": "https://example.org/sample/program-2",
-        "check": {
-          "kind": "gender_is",
-          "value": "woman"
-        }
-      },
-      {
-        "id": "p2-r4",
-        "text": "Operating at least 1 year",
-        "source_link": "https://example.org/sample/program-2",
-        "check": {
-          "kind": "min_years_operating",
-          "value": 1
-        }
-      }
-    ],
-    "interest_rate": null,
-    "fees": [],
-    "repayment_term": null,
-    "deadline": "2027-03-07",
-    "required_documents": [
-      "Photo ID",
-      "Business bank statements (3 months)"
-    ],
-    "apply_route": "direct",
-    "field_partner_name": null,
-    "application_link": "https://example.org/sample/program-2",
-    "languages": [
-      "en",
-      "es",
-      "zh",
-      "vi",
-      "tl"
-    ],
-    "status": "open",
-    "last_verified": "2026-11-12",
-    "summary": "Backs women who own and run a small business that has been open at least a year.",
-    "is_sample": true,
-    "trust_rating": "verified",
-    "late_payment": null,
-    "early_repayment": null
-  },
-  {
-    "id": "p3",
-    "name": "Sample Legacy Business Grant",
-    "provider": "Sample Legacy Shops Trust",
-    "type": "grant",
-    "countries": [
-      "US"
-    ],
-    "regions": [],
-    "amount_min": 5000,
-    "amount_max": 25000,
-    "currency": "USD",
-    "eligibility_rules": [
-      {
-        "id": "p3-r1",
-        "text": "Business is in the United States",
-        "source_link": "https://example.org/sample/program-3",
-        "check": {
-          "kind": "country_in",
-          "values": [
-            "US"
-          ]
-        }
-      },
-      {
-        "id": "p3-r2",
-        "text": "Business is in San Francisco",
-        "source_link": "https://example.org/sample/program-3",
-        "check": {
-          "kind": "city_in",
-          "values": [
-            "San Francisco"
-          ]
-        }
-      },
-      {
-        "id": "p3-r3",
-        "text": "Operating 10 years or more",
-        "source_link": "https://example.org/sample/program-3",
-        "check": {
-          "kind": "min_years_operating",
-          "value": 10
-        }
-      }
-    ],
-    "interest_rate": null,
-    "fees": [],
-    "repayment_term": null,
-    "deadline": "2027-04-08",
-    "required_documents": [
-      "Photo ID",
-      "Business bank statements (3 months)"
-    ],
-    "apply_route": "direct",
-    "field_partner_name": null,
-    "application_link": "https://example.org/sample/program-3",
-    "languages": [
-      "en",
-      "es",
-      "zh",
-      "vi",
-      "tl"
-    ],
-    "status": "open",
-    "last_verified": "2026-11-13",
-    "summary": "Helps long-running neighborhood businesses stay open and upgrade equipment.",
-    "is_sample": true,
-    "trust_rating": "verified",
-    "late_payment": null,
-    "early_repayment": null
-  },
-  {
-    "id": "p4",
-    "name": "Sample Small Business Resilience Grant",
-    "provider": "Sample Resilience Fund",
-    "type": "grant",
-    "countries": [
-      "US"
-    ],
-    "regions": [],
-    "amount_min": 2500,
-    "amount_max": 10000,
-    "currency": "USD",
-    "eligibility_rules": [
-      {
-        "id": "p4-r1",
-        "text": "Business is in the United States",
-        "source_link": "https://example.org/sample/program-4",
-        "check": {
-          "kind": "country_in",
-          "values": [
-            "US"
-          ]
-        }
-      },
-      {
-        "id": "p4-r2",
-        "text": "Business is in San Francisco",
-        "source_link": "https://example.org/sample/program-4",
-        "check": {
-          "kind": "city_in",
-          "values": [
-            "San Francisco"
-          ]
-        }
-      },
-      {
-        "id": "p4-r3",
-        "text": "Monthly sales of $30,000 or less",
-        "source_link": "https://example.org/sample/program-4",
+        "id": "r1-r4",
+        "text": "Gross revenue under $5M on your latest tax return",
+        "source_link": "https://www.sf.gov/get-grant-vandalism-related-costs-your-small-business-storefront",
         "check": {
           "kind": "max_monthly_sales",
-          "value": 30000,
+          "value": 416666,
           "currency": "USD"
         }
       },
       {
-        "id": "p4-r4",
-        "text": "Operating at least 1 year",
-        "source_link": "https://example.org/sample/program-4",
+        "id": "r1-r5",
+        "text": "Must be in good standing with the California Secretary of State and not suspended by the Franchise Tax Board",
+        "source_link": "https://www.sf.gov/get-grant-vandalism-related-costs-your-small-business-storefront",
         "check": {
-          "kind": "min_years_operating",
-          "value": 1
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r1-r6",
+        "text": "No open City Notice of Violation, unless it is directly related to the vandalism",
+        "source_link": "https://www.sf.gov/get-grant-vandalism-related-costs-your-small-business-storefront",
+        "check": {
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r1-r7",
+        "text": "Chain (formula retail) stores are not eligible, except independently owned franchises under $5M in gross revenue. Religious institutions are not eligible.",
+        "source_link": "https://www.sf.gov/get-grant-vandalism-related-costs-your-small-business-storefront",
+        "check": {
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r1-r8",
+        "text": "Up to three grants per calendar year per location, each for a separate incident on a different date",
+        "source_link": "https://www.sf.gov/get-grant-vandalism-related-costs-your-small-business-storefront",
+        "check": {
+          "kind": "manual"
         }
       }
     ],
     "interest_rate": null,
     "fees": [],
     "repayment_term": null,
-    "deadline": "2027-05-09",
+    "deadline": "2027-06-11",
     "required_documents": [
-      "Photo ID",
-      "Business bank statements (3 months)"
+      "Receipts or invoices showing the cost of eligible repairs",
+      "Proof of payment (bank statement, credit card statement, or cashed check; cash payments are not accepted)",
+      "Photos clearly showing the damage and the storefront where it occurred",
+      "Optional: police report number (damage other than graffiti) or 311 service request number (graffiti only). Per the page, filing a report does not count toward the funding decision."
     ],
     "apply_route": "direct",
     "field_partner_name": null,
-    "application_link": "https://example.org/sample/program-4",
+    "application_link": "https://digital.forms.sf.gov/t/aM7BQYeBqFus",
     "languages": [
       "en",
       "es",
       "zh",
-      "vi",
-      "tl"
+      "tl",
+      "vi"
     ],
     "status": "open",
-    "last_verified": "2026-11-14",
-    "summary": "Helps smaller businesses recover from a slow season, a break-in or a repair they did not plan for.",
-    "is_sample": true,
+    "last_verified": "2026-12-04",
+    "summary": "The City pays you back up to $2,000 per incident, per location, for fixing vandalism damage to your storefront, such as broken windows, locks or graffiti. You can get this up to three times a year. You need a commercially zoned storefront.",
+    "is_sample": false,
+    "is_real": true,
     "trust_rating": "verified",
     "late_payment": null,
     "early_repayment": null
   },
   {
-    "id": "p5",
-    "name": "Sample Neighborhood Corridor Grant",
-    "provider": "Sample Corridor Partners",
+    "id": "r2",
+    "name": "Accessible Business Grant (ADA barrier removal)",
+    "provider": "City and County of San Francisco, Office of Economic and Workforce Development (OEWD) / Office of Small Business",
     "type": "grant",
     "countries": [
       "US"
     ],
     "regions": [],
-    "amount_min": 5000,
-    "amount_max": 15000,
-    "currency": "USD",
-    "eligibility_rules": [
-      {
-        "id": "p5-r1",
-        "text": "Business is in the United States",
-        "source_link": "https://example.org/sample/program-5",
-        "check": {
-          "kind": "country_in",
-          "values": [
-            "US"
-          ]
-        }
-      },
-      {
-        "id": "p5-r2",
-        "text": "Business is in San Francisco",
-        "source_link": "https://example.org/sample/program-5",
-        "check": {
-          "kind": "city_in",
-          "values": [
-            "San Francisco"
-          ]
-        }
-      },
-      {
-        "id": "p5-r3",
-        "text": "Business is on a listed corridor: Mission District, Chinatown, Bayview or Tenderloin",
-        "source_link": "https://example.org/sample/program-5",
-        "check": {
-          "kind": "neighborhood_in",
-          "values": [
-            "Mission District",
-            "Chinatown",
-            "Bayview",
-            "Tenderloin"
-          ]
-        }
-      }
-    ],
-    "interest_rate": null,
-    "fees": [],
-    "repayment_term": null,
-    "deadline": "2027-06-10",
-    "required_documents": [
-      "Photo ID",
-      "Business bank statements (3 months)"
-    ],
-    "apply_route": "direct",
-    "field_partner_name": null,
-    "application_link": "https://example.org/sample/program-5",
-    "languages": [
-      "en",
-      "es",
-      "zh",
-      "vi",
-      "tl"
-    ],
-    "status": "open",
-    "last_verified": "2026-11-15",
-    "summary": "Supports businesses on busy neighborhood shopping streets that keep the block lively.",
-    "is_sample": true,
-    "trust_rating": "verified",
-    "late_payment": null,
-    "early_repayment": null
-  },
-  {
-    "id": "p6",
-    "name": "Sample Food Business Equipment Grant",
-    "provider": "Sample Good Food Fund",
-    "type": "grant",
-    "countries": [
-      "US"
-    ],
-    "regions": [],
-    "amount_min": 5000,
-    "amount_max": 20000,
-    "currency": "USD",
-    "eligibility_rules": [
-      {
-        "id": "p6-r1",
-        "text": "Business is in the United States",
-        "source_link": "https://example.org/sample/program-6",
-        "check": {
-          "kind": "country_in",
-          "values": [
-            "US"
-          ]
-        }
-      },
-      {
-        "id": "p6-r2",
-        "text": "Business is in San Francisco",
-        "source_link": "https://example.org/sample/program-6",
-        "check": {
-          "kind": "city_in",
-          "values": [
-            "San Francisco"
-          ]
-        }
-      },
-      {
-        "id": "p6-r3",
-        "text": "Business sells food",
-        "source_link": "https://example.org/sample/program-6",
-        "check": {
-          "kind": "business_type_in",
-          "values": [
-            "food_truck",
-            "restaurant"
-          ]
-        }
-      }
-    ],
-    "interest_rate": null,
-    "fees": [],
-    "repayment_term": null,
-    "deadline": "2027-07-11",
-    "required_documents": [
-      "Photo ID",
-      "Business bank statements (3 months)"
-    ],
-    "apply_route": "direct",
-    "field_partner_name": null,
-    "application_link": "https://example.org/sample/program-6",
-    "languages": [
-      "en",
-      "es",
-      "zh",
-      "vi",
-      "tl"
-    ],
-    "status": "open",
-    "last_verified": "2026-11-16",
-    "summary": "Helps food trucks and small restaurants buy fridges, ovens and safe storage.",
-    "is_sample": true,
-    "trust_rating": "verified",
-    "late_payment": null,
-    "early_repayment": null
-  },
-  {
-    "id": "p7",
-    "name": "Sample Merchant Association Member Grant",
-    "provider": "Sample Merchants Network Fund",
-    "type": "grant",
-    "countries": [
-      "US"
-    ],
-    "regions": [],
-    "amount_min": 2500,
+    "amount_min": null,
     "amount_max": 10000,
     "currency": "USD",
     "eligibility_rules": [
       {
-        "id": "p7-r1",
-        "text": "Business is in the United States",
-        "source_link": "https://example.org/sample/program-7",
-        "check": {
-          "kind": "country_in",
-          "values": [
-            "US"
-          ]
-        }
-      },
-      {
-        "id": "p7-r2",
-        "text": "Business is in San Francisco",
-        "source_link": "https://example.org/sample/program-7",
+        "id": "r2-r1",
+        "text": "City and County of San Francisco grant for San Francisco businesses",
+        "source_link": "https://www.sf.gov/apply-for-a-grant-to-make-your-business-accessible",
         "check": {
           "kind": "city_in",
           "values": [
@@ -488,69 +136,110 @@
         }
       },
       {
-        "id": "p7-r3",
-        "text": "Member of a merchants association",
-        "source_link": "https://example.org/sample/program-7",
+        "id": "r2-r2",
+        "text": "Registered SF business with an active Business Account Number",
+        "source_link": "https://www.sf.gov/apply-for-a-grant-to-make-your-business-accessible",
         "check": {
-          "kind": "member_of",
-          "group_type": "association"
+          "kind": "must_be_registered"
+        }
+      },
+      {
+        "id": "r2-r3",
+        "text": "Under $5 million annual gross revenue for a single location (under $8 million if one business has several locations)",
+        "source_link": "https://www.sf.gov/apply-for-a-grant-to-make-your-business-accessible",
+        "check": {
+          "kind": "max_monthly_sales",
+          "value": 416666,
+          "currency": "USD"
+        }
+      },
+      {
+        "id": "r2-r4",
+        "text": "Average of 100 or fewer employees",
+        "source_link": "https://www.sf.gov/apply-for-a-grant-to-make-your-business-accessible",
+        "check": {
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r2-r5",
+        "text": "Must be open to the public (a place of public accommodation under the ADA)",
+        "source_link": "https://www.sf.gov/apply-for-a-grant-to-make-your-business-accessible",
+        "check": {
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r2-r6",
+        "text": "No open notices of violation with any City department",
+        "source_link": "https://www.sf.gov/apply-for-a-grant-to-make-your-business-accessible",
+        "check": {
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r2-r7",
+        "text": "Must be in good standing with the California Secretary of State and not suspended by the Franchise Tax Board",
+        "source_link": "https://www.sf.gov/apply-for-a-grant-to-make-your-business-accessible",
+        "check": {
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r2-r8",
+        "text": "Not eligible: home-based businesses, businesses in Shared Spaces, businesses inside shopping malls, religious organizations, private clubs, residential short-term rentals",
+        "source_link": "https://www.sf.gov/apply-for-a-grant-to-make-your-business-accessible",
+        "check": {
+          "kind": "manual"
         }
       }
     ],
     "interest_rate": null,
     "fees": [],
     "repayment_term": null,
-    "deadline": "2027-08-12",
+    "deadline": "2027-06-11",
     "required_documents": [
-      "Photo ID",
-      "Business bank statements (3 months)"
+      "Business information: Business Account Number (BAN), ownership information, gross annual revenue, average number of employees",
+      "For projects not yet done: quotes or estimates dated within the last six months",
+      "For finished projects: paid invoices, proof of payment, photos of the completed work, and permit and CASp report information if applicable",
+      "For labor reimbursement: contractor prevailing wage attestation and itemized invoices separating labor from materials"
     ],
     "apply_route": "direct",
     "field_partner_name": null,
-    "application_link": "https://example.org/sample/program-7",
+    "application_link": "https://digital.forms.sf.gov/t/vDbovRw6Xeus",
     "languages": [
       "en",
       "es",
       "zh",
-      "vi",
-      "tl"
+      "tl",
+      "vi"
     ],
     "status": "open",
-    "last_verified": "2026-11-17",
-    "summary": "Small grants for members of a neighborhood merchants association.",
-    "is_sample": true,
+    "last_verified": "2026-12-04",
+    "summary": "The City gives up to $10,000 per business location to remove barriers so people with disabilities can use your business. It can pay for work you have not started yet or work you already finished. Your business must be open to the public. Home-based businesses and businesses inside shopping malls cannot apply.",
+    "is_sample": false,
+    "is_real": true,
     "trust_rating": "verified",
     "late_payment": null,
     "early_repayment": null
   },
   {
-    "id": "p8",
-    "name": "Sample Makers and Tailors Equipment Grant",
-    "provider": "Sample Craft Trades Fund",
+    "id": "r3",
+    "name": "Disaster Relief Grant (fire or vehicle accident)",
+    "provider": "City and County of San Francisco, Office of Economic and Workforce Development (OEWD) / Office of Small Business",
     "type": "grant",
     "countries": [
       "US"
     ],
     "regions": [],
-    "amount_min": 2500,
-    "amount_max": 8000,
+    "amount_min": null,
+    "amount_max": 10000,
     "currency": "USD",
     "eligibility_rules": [
       {
-        "id": "p8-r1",
-        "text": "Business is in the United States",
-        "source_link": "https://example.org/sample/program-8",
-        "check": {
-          "kind": "country_in",
-          "values": [
-            "US"
-          ]
-        }
-      },
-      {
-        "id": "p8-r2",
-        "text": "Business is in San Francisco",
-        "source_link": "https://example.org/sample/program-8",
+        "id": "r3-r1",
+        "text": "The damage must be at a permanent, physical business location in San Francisco",
+        "source_link": "https://www.sf.gov/get-help-your-business-after-fire",
         "check": {
           "kind": "city_in",
           "values": [
@@ -559,165 +248,217 @@
         }
       },
       {
-        "id": "p8-r3",
-        "text": "Business is tailoring or alterations",
-        "source_link": "https://example.org/sample/program-8",
+        "id": "r3-r2",
+        "text": "Active SF Business Account Number at the time of the incident",
+        "source_link": "https://www.sf.gov/get-help-your-business-after-fire",
         "check": {
-          "kind": "business_type_in",
-          "values": [
-            "tailor"
-          ]
+          "kind": "must_be_registered"
+        }
+      },
+      {
+        "id": "r3-r3",
+        "text": "Physical damage from a fire or vehicle accident in the past 12 months",
+        "source_link": "https://www.sf.gov/get-help-your-business-after-fire",
+        "check": {
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r3-r4",
+        "text": "You must plan to reopen or relocate in San Francisco",
+        "source_link": "https://www.sf.gov/get-help-your-business-after-fire",
+        "check": {
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r3-r5",
+        "text": "The business must not have caused the incident",
+        "source_link": "https://www.sf.gov/get-help-your-business-after-fire",
+        "check": {
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r3-r6",
+        "text": "$5 million or less in annual gross revenue",
+        "source_link": "https://www.sf.gov/get-help-your-business-after-fire",
+        "check": {
+          "kind": "max_monthly_sales",
+          "value": 416666,
+          "currency": "USD"
+        }
+      },
+      {
+        "id": "r3-r7",
+        "text": "Average of 100 or fewer employees",
+        "source_link": "https://www.sf.gov/get-help-your-business-after-fire",
+        "check": {
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r3-r8",
+        "text": "Must be in good standing with the California Secretary of State and not suspended by the Franchise Tax Board",
+        "source_link": "https://www.sf.gov/get-help-your-business-after-fire",
+        "check": {
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r3-r9",
+        "text": "Not eligible: mobile businesses (such as food trucks), home-based businesses, businesses that manage residential rental properties",
+        "source_link": "https://www.sf.gov/get-help-your-business-after-fire",
+        "check": {
+          "kind": "manual"
         }
       }
     ],
     "interest_rate": null,
     "fees": [],
     "repayment_term": null,
-    "deadline": "2027-09-13",
+    "deadline": null,
     "required_documents": [
-      "Photo ID",
-      "Business bank statements (3 months)"
+      "Contact information",
+      "Business Account Number (BAN)",
+      "Date of the incident",
+      "Financial losses and recovery costs",
+      "Insurance status and recovery plans",
+      "Photos or other documentation",
+      "Fire Investigation Report (fires) or Police Report (vehicle accidents), uploaded or requested by the City"
     ],
     "apply_route": "direct",
     "field_partner_name": null,
-    "application_link": "https://example.org/sample/program-8",
+    "application_link": "mailto:oewd.grants@sfgov.org",
     "languages": [
       "en",
       "es",
       "zh",
-      "vi",
-      "tl"
+      "tl",
+      "vi"
     ],
     "status": "open",
-    "last_verified": "2026-11-18",
-    "summary": "Helps tailors and makers buy machines and tools of their own.",
-    "is_sample": true,
+    "last_verified": "2026-12-04",
+    "summary": "If a fire or a vehicle crash that was not your fault damaged your permanent San Francisco business location in the past 12 months, the City can give up to $10,000 to help you reopen or relocate in San Francisco. Mobile and home-based businesses are not eligible. Email the City to ask for the application.",
+    "is_sample": false,
+    "is_real": true,
     "trust_rating": "verified",
     "late_payment": null,
     "early_repayment": null
   },
   {
-    "id": "p9",
-    "name": "Sample Community Microloan",
-    "provider": "Sample Bay Community Lender",
-    "type": "microloan",
+    "id": "r4",
+    "name": "California Paid Family Leave Small Business Grant",
+    "provider": "State of California Paid Family Leave Small Business Grant program, applied for at CaliforniaPFL.com",
+    "type": "grant",
     "countries": [
       "US"
     ],
     "regions": [],
-    "amount_min": 5000,
-    "amount_max": 50000,
+    "amount_min": null,
+    "amount_max": 2000,
     "currency": "USD",
     "eligibility_rules": [
       {
-        "id": "p9-r1",
-        "text": "Business is in the United States",
-        "source_link": "https://example.org/sample/program-9",
+        "id": "r4-r1",
+        "text": "Small business in California",
+        "source_link": "https://www.californiapfl.com/eligibility",
         "check": {
-          "kind": "country_in",
+          "kind": "region_in",
           "values": [
-            "US"
+            "California"
           ]
         }
       },
       {
-        "id": "p9-r2",
-        "text": "Business is in San Francisco",
-        "source_link": "https://example.org/sample/program-9",
+        "id": "r4-r2",
+        "text": "At least 1 employee",
+        "source_link": "https://www.californiapfl.com/eligibility",
         "check": {
-          "kind": "city_in",
-          "values": [
-            "San Francisco"
-          ]
+          "kind": "manual"
         }
       },
       {
-        "id": "p9-r3",
-        "text": "Operating at least 1 year",
-        "source_link": "https://example.org/sample/program-9",
+        "id": "r4-r3",
+        "text": "100 or fewer employees",
+        "source_link": "https://www.californiapfl.com/eligibility",
         "check": {
-          "kind": "min_years_operating",
-          "value": 1
+          "kind": "manual"
         }
       },
       {
-        "id": "p9-r4",
-        "text": "Has a business bank account",
-        "source_link": "https://example.org/sample/program-9",
+        "id": "r4-r4",
+        "text": "At least one employee used California Paid Family Leave on or after June 30, 2026",
+        "source_link": "https://www.californiapfl.com/eligibility",
         "check": {
-          "kind": "requires_bank_account"
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r4-r5",
+        "text": "The business must be registered to do business in California and in active status with the California Secretary of State",
+        "source_link": "https://www.californiapfl.com/eligibility",
+        "check": {
+          "kind": "must_be_registered"
+        }
+      },
+      {
+        "id": "r4-r6",
+        "text": "The business must run payroll under its own California employer account number (CEAN). Businesses that file under a PEO's account do not qualify.",
+        "source_link": "https://www.californiapfl.com/eligibility",
+        "check": {
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r4-r7",
+        "text": "Award size: up to $2,000 per PFL employee for 1 to 50 employees, up to $1,000 per PFL employee for 51 to 100 employees",
+        "source_link": "https://www.californiapfl.com/eligibility",
+        "check": {
+          "kind": "manual"
         }
       }
     ],
-    "interest_rate": {
-      "rate": 8,
-      "period": "year",
-      "method": "declining"
-    },
-    "fees": [
-      {
-        "name": "Processing fee",
-        "amount": 150,
-        "percent": null,
-        "timing": "deducted_upfront"
-      }
-    ],
-    "repayment_term": {
-      "payment_count": 36,
-      "frequency": "monthly",
-      "grace_payments": 0
-    },
-    "deadline": "2027-01-14",
+    "interest_rate": null,
+    "fees": [],
+    "repayment_term": null,
+    "deadline": "2028-05-31",
     "required_documents": [
-      "Photo ID",
-      "Business bank statements (3 months)"
+      "Employee's EDD Customer Account Number (a unique 10-digit number EDD gives the employee)",
+      "Your California Employer Account Number (CEAN), found on your DE-9"
     ],
     "apply_route": "direct",
     "field_partner_name": null,
-    "application_link": "https://example.org/sample/program-9",
+    "application_link": "https://www.californiapfl.com/apply-now",
     "languages": [
-      "en",
-      "es",
-      "zh",
-      "vi",
-      "tl"
+      "en"
     ],
     "status": "open",
-    "last_verified": "2026-11-19",
-    "summary": "A community lender loan repaid monthly; interest is charged only on what you still owe.",
-    "is_sample": true,
+    "last_verified": "2026-12-04",
+    "summary": "If one of your workers takes California Paid Family Leave, you can get up to $2,000 for each such worker. It helps pay for cross-training other staff, hiring or training temporary help, or recruiting while they are out. You do not repay it. You must have at least one employee who used PFL on or after June 30, 2026.",
+    "is_sample": false,
+    "is_real": true,
     "trust_rating": "verified",
-    "late_payment": "$25 per late payment",
-    "early_repayment": "Allowed, no charge"
+    "late_payment": null,
+    "early_repayment": null
   },
   {
-    "id": "p10",
-    "name": "Sample Starter Microloan",
-    "provider": "Sample Mission Community Credit",
+    "id": "r5",
+    "name": "San Francisco Downtown Vibrancy Loan Fund",
+    "provider": "Main Street Launch with the City and County of San Francisco",
     "type": "microloan",
     "countries": [
       "US"
     ],
     "regions": [],
-    "amount_min": 5000,
-    "amount_max": 25000,
+    "amount_min": 25000,
+    "amount_max": 100000,
     "currency": "USD",
     "eligibility_rules": [
       {
-        "id": "p10-r1",
-        "text": "Business is in the United States",
-        "source_link": "https://example.org/sample/program-10",
-        "check": {
-          "kind": "country_in",
-          "values": [
-            "US"
-          ]
-        }
-      },
-      {
-        "id": "p10-r2",
-        "text": "Business is in San Francisco",
-        "source_link": "https://example.org/sample/program-10",
+        "id": "r5-r1",
+        "text": "San Francisco program for designated downtown areas",
+        "source_link": "https://mainstreetlaunch.org/sf-downtown-vibrancy/",
         "check": {
           "kind": "city_in",
           "values": [
@@ -726,163 +467,110 @@
         }
       },
       {
-        "id": "p10-r3",
-        "text": "Operating 3 years or less",
-        "source_link": "https://example.org/sample/program-10",
+        "id": "r5-r2",
+        "text": "You must be moving or expanding into an empty ground-floor storefront in the designated downtown area (see the eligibility map)",
+        "source_link": "https://mainstreetlaunch.org/sf-downtown-vibrancy/",
         "check": {
-          "kind": "max_years_operating",
-          "value": 3
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r5-r3",
+        "text": "New or expanding for-profit business with a valid SF business license",
+        "source_link": "https://mainstreetlaunch.org/sf-downtown-vibrancy/",
+        "check": {
+          "kind": "must_be_registered"
+        }
+      },
+      {
+        "id": "r5-r4",
+        "text": "Chains and franchises are not eligible",
+        "source_link": "https://mainstreetlaunch.org/sf-downtown-vibrancy/",
+        "check": {
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r5-r5",
+        "text": "Must have a signed lease or letter of intent for the space",
+        "source_link": "https://mainstreetlaunch.org/sf-downtown-vibrancy/",
+        "check": {
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r5-r6",
+        "text": "Must show you can make loan payments from past or projected revenue",
+        "source_link": "https://mainstreetlaunch.org/sf-downtown-vibrancy/",
+        "check": {
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r5-r7",
+        "text": "At least 51% owned by a US citizen or permanent resident",
+        "source_link": "https://mainstreetlaunch.org/sf-downtown-vibrancy/",
+        "check": {
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r5-r8",
+        "text": "No minimum credit score. The loan is secured by business assets and a personal guaranty.",
+        "source_link": "https://mainstreetlaunch.org/sf-downtown-vibrancy/",
+        "check": {
+          "kind": "manual"
         }
       }
     ],
     "interest_rate": {
-      "rate": 12,
-      "period": "year",
-      "method": "declining"
-    },
-    "fees": [
-      {
-        "name": "Processing fee",
-        "amount": 100,
-        "percent": null,
-        "timing": "deducted_upfront"
-      }
-    ],
-    "repayment_term": {
-      "payment_count": 24,
-      "frequency": "monthly",
-      "grace_payments": 0
-    },
-    "deadline": "2027-02-15",
-    "required_documents": [
-      "Photo ID",
-      "Business bank statements (3 months)"
-    ],
-    "apply_route": "direct",
-    "field_partner_name": null,
-    "application_link": "https://example.org/sample/program-10",
-    "languages": [
-      "en",
-      "es",
-      "zh",
-      "vi",
-      "tl"
-    ],
-    "status": "open",
-    "last_verified": "2026-11-20",
-    "summary": "For newer businesses that do not yet have a long credit history.",
-    "is_sample": true,
-    "trust_rating": "verified",
-    "late_payment": "$30 per late payment",
-    "early_repayment": "Allowed, no charge"
-  },
-  {
-    "id": "p11",
-    "name": "Sample Women Owned Business Loan",
-    "provider": "Sample Women Capital Fund",
-    "type": "microloan",
-    "countries": [
-      "US"
-    ],
-    "regions": [],
-    "amount_min": 5000,
-    "amount_max": 50000,
-    "currency": "USD",
-    "eligibility_rules": [
-      {
-        "id": "p11-r1",
-        "text": "Business is in the United States",
-        "source_link": "https://example.org/sample/program-11",
-        "check": {
-          "kind": "country_in",
-          "values": [
-            "US"
-          ]
-        }
-      },
-      {
-        "id": "p11-r2",
-        "text": "Business is in San Francisco",
-        "source_link": "https://example.org/sample/program-11",
-        "check": {
-          "kind": "city_in",
-          "values": [
-            "San Francisco"
-          ]
-        }
-      },
-      {
-        "id": "p11-r3",
-        "text": "Business is owned by a woman",
-        "source_link": "https://example.org/sample/program-11",
-        "check": {
-          "kind": "gender_is",
-          "value": "woman"
-        }
-      }
-    ],
-    "interest_rate": {
-      "rate": 7,
+      "rate": 4,
       "period": "year",
       "method": "declining"
     },
     "fees": [],
     "repayment_term": {
-      "payment_count": 48,
+      "payment_count": 60,
       "frequency": "monthly",
       "grace_payments": 0
     },
-    "deadline": "2027-03-16",
+    "deadline": null,
     "required_documents": [
-      "Photo ID",
-      "Business bank statements (3 months)"
+      "Valid San Francisco business license",
+      "Signed lease or LOI for the space"
     ],
     "apply_route": "direct",
     "field_partner_name": null,
-    "application_link": "https://example.org/sample/program-11",
+    "application_link": "https://mainstreetlaunch.org/about-us/loan-inquiry-main/",
     "languages": [
-      "en",
-      "es",
-      "zh",
-      "vi",
-      "tl"
+      "en"
     ],
     "status": "open",
-    "last_verified": "2026-11-21",
-    "summary": "Loans for women-owned businesses with free coaching while you repay.",
-    "is_sample": true,
+    "last_verified": "2026-12-04",
+    "summary": "A low-interest loan of $25,000 to $100,000 (fixed 4%, up to 5 years to repay) for a new or growing business opening in an empty ground-floor storefront downtown. This is a loan and must be repaid. Closing fees come out of the loan money; nothing is paid upfront.",
+    "is_sample": false,
+    "is_real": true,
     "trust_rating": "verified",
-    "late_payment": "$25 per late payment",
-    "early_repayment": "Allowed, no charge"
+    "late_payment": "Not stated",
+    "early_repayment": "No prepayment penalties"
   },
   {
-    "id": "p12",
-    "name": "Sample Food Truck Equipment Loan",
-    "provider": "Sample Kitchen Capital",
+    "id": "r6",
+    "name": "San Francisco Launch small business loans (Emerging Business Loan Fund)",
+    "provider": "City of San Francisco Emerging Business Loan Fund, managed by Main Street Launch",
     "type": "microloan",
     "countries": [
       "US"
     ],
     "regions": [],
     "amount_min": 10000,
-    "amount_max": 50000,
+    "amount_max": 350000,
     "currency": "USD",
     "eligibility_rules": [
       {
-        "id": "p12-r1",
-        "text": "Business is in the United States",
-        "source_link": "https://example.org/sample/program-12",
-        "check": {
-          "kind": "country_in",
-          "values": [
-            "US"
-          ]
-        }
-      },
-      {
-        "id": "p12-r2",
-        "text": "Business is in San Francisco",
-        "source_link": "https://example.org/sample/program-12",
+        "id": "r6-r1",
+        "text": "Loan fund of the City of San Francisco (Emerging Business Loan Fund), for San Francisco businesses",
+        "source_link": "https://mainstreetlaunch.org/san-francisco-launch/",
         "check": {
           "kind": "city_in",
           "values": [
@@ -891,25 +579,490 @@
         }
       },
       {
-        "id": "p12-r3",
-        "text": "Business sells food",
-        "source_link": "https://example.org/sample/program-12",
+        "id": "r6-r2",
+        "text": "No minimum credit score requirement",
+        "source_link": "https://mainstreetlaunch.org/san-francisco-launch/",
         "check": {
-          "kind": "business_type_in",
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r6-r3",
+        "text": "Loans can pay for equipment, inventory, payroll, operating costs, or starting or buying a business. Other eligibility rules are not stated.",
+        "source_link": "https://mainstreetlaunch.org/san-francisco-launch/",
+        "check": {
+          "kind": "manual"
+        }
+      }
+    ],
+    "interest_rate": null,
+    "fees": [],
+    "repayment_term": null,
+    "deadline": null,
+    "required_documents": [],
+    "apply_route": "field_partner",
+    "field_partner_name": "Main Street Launch",
+    "application_link": "https://mainstreetlaunch.org/about-us/loan-inquiry-main/",
+    "languages": [
+      "en"
+    ],
+    "status": "open",
+    "last_verified": "2026-12-04",
+    "summary": "A loan of $10,000 to $350,000 for equipment, inventory, payroll, rent, or starting or buying a business, from the nonprofit that runs the City's Emerging Business Loan Fund. No application fee, no prepayment penalty and no minimum credit score. The rate and term are not posted; call 415.930.7870. This is a loan and must be repaid.",
+    "is_sample": false,
+    "is_real": true,
+    "trust_rating": "verified",
+    "late_payment": "Not stated",
+    "early_repayment": "No prepayment penalties"
+  },
+  {
+    "id": "r7",
+    "name": "Kiva U.S. 0% Crowdfunded Small Business Loan",
+    "provider": "Kiva",
+    "type": "crowdfunded_loan",
+    "countries": [
+      "US"
+    ],
+    "regions": [],
+    "amount_min": 1000,
+    "amount_max": 15000,
+    "currency": "USD",
+    "eligibility_rules": [
+      {
+        "id": "r7-r1",
+        "text": "You must live in the U.S. and run your business there (San Francisco qualifies).",
+        "source_link": "https://www.kiva.org/borrow",
+        "check": {
+          "kind": "country_in",
           "values": [
-            "food_truck",
-            "restaurant"
+            "US"
           ]
         }
       },
       {
-        "id": "p12-r4",
-        "text": "Monthly sales at least $10,000",
-        "source_link": "https://example.org/sample/program-12",
+        "id": "r7-r2",
+        "text": "You must be at least 18 years old.",
+        "source_link": "https://www.kiva.org/borrow",
         "check": {
-          "kind": "min_monthly_sales",
-          "value": 10000,
-          "currency": "USD"
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r7-r3",
+        "text": "No minimum credit score or collateral is required.",
+        "source_link": "https://www.kiva.org/borrow",
+        "check": {
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r7-r4",
+        "text": "You must invite friends, family or contacts to lend to you during a private fundraising period. You need 5 to 40 lenders, depending on the loan amount.",
+        "source_link": "https://www.kiva.org/borrow",
+        "check": {
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r7-r5",
+        "text": "You need a PayPal account to receive and repay the loan.",
+        "source_link": "https://www.kiva.org/borrow/eligibility",
+        "check": {
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r7-r6",
+        "text": "You cannot be in foreclosure or bankruptcy, or have liens on your property. Ineligible business types include gambling, tobacco, pawn shops, weapons, multi-level marketing, cryptocurrency, and contract work for large platforms such as rideshare and delivery.",
+        "source_link": "https://www.kiva.org/borrow/eligibility",
+        "check": {
+          "kind": "manual"
+        }
+      }
+    ],
+    "interest_rate": {
+      "rate": 0,
+      "period": "year",
+      "method": "declining"
+    },
+    "fees": [],
+    "repayment_term": {
+      "payment_count": 36,
+      "frequency": "monthly",
+      "grace_payments": 0
+    },
+    "deadline": null,
+    "required_documents": [
+      "Proof of business: incorporation documents, a government registration, a DBA or fictitious name filing, permits, a tax ID/EIN, or business tax returns",
+      "Without official documents: a bill addressed to the business name at the business address (this limits the loan to $1,000 to $3,000)",
+      "PayPal account"
+    ],
+    "apply_route": "direct",
+    "field_partner_name": null,
+    "application_link": "https://www.kiva.org/borrow",
+    "languages": [],
+    "status": "open",
+    "last_verified": "2026-12-04",
+    "summary": "A crowdfunded loan of $1,000 to $15,000 at 0% interest with no fees, which you pay back over about 1 to 3 years after friends, family and Kiva lenders fund it.",
+    "is_sample": false,
+    "is_real": true,
+    "trust_rating": "verified",
+    "late_payment": "Not stated",
+    "early_repayment": "Not stated"
+  },
+  {
+    "id": "r8",
+    "name": "Fondo Adelante Community Loan",
+    "provider": "Mission Economic Development Agency (MEDA) / Mission Community Loan Fund dba Fondo Adelante",
+    "type": "microloan",
+    "countries": [
+      "US"
+    ],
+    "regions": [],
+    "amount_min": 5000,
+    "amount_max": 10000,
+    "currency": "USD",
+    "eligibility_rules": [
+      {
+        "id": "r8-r1",
+        "text": "Businesses in any of the nine Bay Area counties, including San Francisco.",
+        "source_link": "https://medasf.org/small-business/",
+        "check": {
+          "kind": "city_in",
+          "values": [
+            "San Francisco"
+          ]
+        }
+      },
+      {
+        "id": "r8-r2",
+        "text": "Credit history and immigration status do not rule you out, and there is no minimum credit score.",
+        "source_link": "https://medasf.org/small-business/",
+        "check": {
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r8-r3",
+        "text": "Loans can pay for startups, inventory, equipment, lease improvements, vehicles, buying a business, debt consolidation and working capital.",
+        "source_link": "https://medasf.org/small-business/",
+        "check": {
+          "kind": "manual"
+        }
+      }
+    ],
+    "interest_rate": {
+      "rate": 11,
+      "period": "year",
+      "method": "declining"
+    },
+    "fees": [],
+    "repayment_term": {
+      "payment_count": 72,
+      "frequency": "monthly",
+      "grace_payments": 0
+    },
+    "deadline": null,
+    "required_documents": [],
+    "apply_route": "direct",
+    "field_partner_name": null,
+    "application_link": "https://medasf.org/small-business/",
+    "languages": [
+      "en",
+      "es"
+    ],
+    "status": "open",
+    "last_verified": "2026-12-04",
+    "summary": "A $5,000 to $10,000 loan at 11% fixed interest for Bay Area owners regardless of credit history or immigration status, with free business coaching in English and Spanish.",
+    "is_sample": false,
+    "is_real": true,
+    "trust_rating": "verified",
+    "late_payment": "Not stated",
+    "early_repayment": "No prepayment penalty"
+  },
+  {
+    "id": "r9",
+    "name": "Working Solutions Microloan",
+    "provider": "Working Solutions",
+    "type": "microloan",
+    "countries": [
+      "US"
+    ],
+    "regions": [],
+    "amount_min": 5000,
+    "amount_max": 100000,
+    "currency": "USD",
+    "eligibility_rules": [
+      {
+        "id": "r9-r1",
+        "text": "The business must be in California, or plan to locate there if it is a start-up.",
+        "source_link": "https://www.workingsolutions.org/terms",
+        "check": {
+          "kind": "region_in",
+          "values": [
+            "California"
+          ]
+        }
+      },
+      {
+        "id": "r9-r2",
+        "text": "There is no minimum revenue or credit score, and no collateral is required.",
+        "source_link": "https://www.workingsolutions.org/loan-program",
+        "check": {
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r9-r3",
+        "text": "Applicants must be 18 or older and have an SSN or ITIN. They need no past-due accounts, active tax liens or civil judgments, and no bankruptcy in the last 12 months.",
+        "source_link": "https://www.workingsolutions.org/terms",
+        "check": {
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r9-r4",
+        "text": "At least one owner with 20% or more must live in California and have at least one year of experience in the same industry. Start-up owners also need a second source of income.",
+        "source_link": "https://www.workingsolutions.org/terms",
+        "check": {
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r9-r5",
+        "text": "Ineligible: nonprofits, cannabis, passive real estate investment, gambling, lending or banking, and sexually suggestive services. Smoke shops, liquor stores and weapons businesses get additional review.",
+        "source_link": "https://www.workingsolutions.org/terms",
+        "check": {
+          "kind": "manual"
+        }
+      }
+    ],
+    "interest_rate": {
+      "rate": 11,
+      "period": "year",
+      "method": "declining"
+    },
+    "fees": [
+      {
+        "name": "Processing fee",
+        "amount": 55,
+        "percent": null,
+        "timing": "deducted_upfront"
+      }
+    ],
+    "repayment_term": {
+      "payment_count": 60,
+      "frequency": "monthly",
+      "grace_payments": 0
+    },
+    "deadline": null,
+    "required_documents": [
+      "ID or driver's license",
+      "3 months of recent personal bank statements (all pages of all active accounts)",
+      "Most recent paystub",
+      "3 months of recent business bank statements, or POS sales records (for operating businesses)",
+      "Lease agreement, if you have a commercial lease",
+      "Formation document(s) for your entity type",
+      "Business plan and financial projections (start-ups only)",
+      "Loans over $10,000 also need tax returns and a year-to-date profit and loss statement; over $25,000 also a year-to-date balance sheet; over $50,000 two years of tax returns and a personal financial statement",
+      "ITIN holders may be asked for additional documents"
+    ],
+    "apply_route": "direct",
+    "field_partner_name": null,
+    "application_link": "https://www.tfaforms.com/5173438",
+    "languages": [],
+    "status": "pending_review",
+    "last_verified": "2026-12-04",
+    "summary": "A $5,000 to $100,000 loan at 11% fixed interest, repaid over 3 or 5 years, with no minimum revenue or credit score; open to ITIN holders. Note: $50 non-refundable application fee.",
+    "is_sample": false,
+    "is_real": true,
+    "trust_rating": "unverified",
+    "late_payment": "Not stated",
+    "early_repayment": "Not stated"
+  },
+  {
+    "id": "r10",
+    "name": "Small Business Community Loan",
+    "provider": "Pacific Community Ventures",
+    "type": "microloan",
+    "countries": [
+      "US"
+    ],
+    "regions": [],
+    "amount_min": 10000,
+    "amount_max": 500000,
+    "currency": "USD",
+    "eligibility_rules": [
+      {
+        "id": "r10-r1",
+        "text": "The business must be based in California.",
+        "source_link": "https://www.pacificcommunityventures.org/get-a-loan/",
+        "check": {
+          "kind": "region_in",
+          "values": [
+            "California"
+          ]
+        }
+      },
+      {
+        "id": "r10-r2",
+        "text": "The business must have been operating and earning revenue for at least 12 months.",
+        "source_link": "https://www.pacificcommunityventures.org/get-a-loan/",
+        "check": {
+          "kind": "min_years_operating",
+          "value": 1
+        }
+      },
+      {
+        "id": "r10-r3",
+        "text": "There is no minimum credit score, but the business needs enough cash flow to cover the loan payments. Every owner with more than 20% must sign a personal guarantee.",
+        "source_link": "https://www.pacificcommunityventures.org/get-a-loan/",
+        "check": {
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r10-r4",
+        "text": "Ineligible industries: rideshare, real estate, transportation, cannabis and nonprofits.",
+        "source_link": "https://www.pacificcommunityventures.org/get-a-loan/",
+        "check": {
+          "kind": "manual"
+        }
+      }
+    ],
+    "interest_rate": {
+      "rate": 8.75,
+      "period": "year",
+      "method": "declining"
+    },
+    "fees": [],
+    "repayment_term": {
+      "payment_count": 84,
+      "frequency": "monthly",
+      "grace_payments": 0
+    },
+    "deadline": null,
+    "required_documents": [
+      "Loan application (via Lenderfit)",
+      "Business tax returns for the last 3 years",
+      "Year-to-date profit and loss statement",
+      "Business debt schedule",
+      "3 most recent business bank statements",
+      "Previous year's personal tax return",
+      "Credit authorization form"
+    ],
+    "apply_route": "direct",
+    "field_partner_name": null,
+    "application_link": "https://pcv.formstack.com/forms/pacificcommunityventures_pre_app",
+    "languages": [],
+    "status": "open",
+    "last_verified": "2026-12-04",
+    "summary": "A $10,000 to $500,000 loan at 8.75% fixed interest over 1 to 7 years for California businesses that have been open and earning revenue for at least 12 months.",
+    "is_sample": false,
+    "is_real": true,
+    "trust_rating": "verified",
+    "late_payment": "Not stated",
+    "early_repayment": "No prepayment penalty"
+  },
+  {
+    "id": "r11",
+    "name": "SBA 7(m) Microloan Program",
+    "provider": "Southeast Asian Community Center (SEACC)",
+    "type": "microloan",
+    "countries": [
+      "US"
+    ],
+    "regions": [],
+    "amount_min": 5000,
+    "amount_max": 50000,
+    "currency": "USD",
+    "eligibility_rules": [
+      {
+        "id": "r11-r1",
+        "text": "The service area covers the Greater San Francisco Bay Area and nearby counties.",
+        "source_link": "https://www.seaccusa.org/microloan-program",
+        "check": {
+          "kind": "city_in",
+          "values": [
+            "San Francisco"
+          ]
+        }
+      },
+      {
+        "id": "r11-r2",
+        "text": "For businesses that could not get a conventional bank loan.",
+        "source_link": "https://www.seaccusa.org/microloan-program",
+        "check": {
+          "kind": "manual"
+        }
+      }
+    ],
+    "interest_rate": null,
+    "fees": [],
+    "repayment_term": {
+      "payment_count": 72,
+      "frequency": "monthly",
+      "grace_payments": 0
+    },
+    "deadline": null,
+    "required_documents": [
+      "Credit reports for all applicants"
+    ],
+    "apply_route": "direct",
+    "field_partner_name": null,
+    "application_link": "https://www.seaccusa.org/microloan-program",
+    "languages": [
+      "zh",
+      "vi",
+      "en"
+    ],
+    "status": "pending_review",
+    "last_verified": "2026-12-04",
+    "summary": "A $5,000 to $50,000 SBA microloan, usually over 4 years, for Bay Area businesses that could not get a bank loan, with help in Cantonese, Mandarin, Vietnamese and English.",
+    "is_sample": false,
+    "is_real": true,
+    "trust_rating": "unverified",
+    "late_payment": "Not stated",
+    "early_repayment": "Not stated"
+  },
+  {
+    "id": "r12",
+    "name": "MAF Business Loan",
+    "provider": "Mission Asset Fund (MAF)",
+    "type": "microloan",
+    "countries": [
+      "US"
+    ],
+    "regions": [],
+    "amount_min": null,
+    "amount_max": 2500,
+    "currency": "USD",
+    "eligibility_rules": [
+      {
+        "id": "r12-r1",
+        "text": "Only for entrepreneurs in the Bay Area.",
+        "source_link": "https://www.missionassetfund.org/business-loans/",
+        "check": {
+          "kind": "city_in",
+          "values": [
+            "San Francisco"
+          ]
+        }
+      },
+      {
+        "id": "r12-r2",
+        "text": "The business must be early-stage or currently operating.",
+        "source_link": "https://www.missionassetfund.org/business-loans/",
+        "check": {
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r12-r3",
+        "text": "You need proof of income and proof that you can repay. You also take a free financial education course and a one-on-one coaching intake.",
+        "source_link": "https://www.missionassetfund.org/business-loans/",
+        "check": {
+          "kind": "manual"
         }
       }
     ],
@@ -918,713 +1071,304 @@
       "period": "year",
       "method": "declining"
     },
-    "fees": [
-      {
-        "name": "Processing fee",
-        "amount": 250,
-        "percent": null,
-        "timing": "deducted_upfront"
-      }
-    ],
-    "repayment_term": {
-      "payment_count": 60,
-      "frequency": "monthly",
-      "grace_payments": 0
-    },
-    "deadline": "2027-04-17",
-    "required_documents": [
-      "Photo ID",
-      "Business bank statements (3 months)"
-    ],
-    "apply_route": "direct",
-    "field_partner_name": null,
-    "application_link": "https://example.org/sample/program-12",
-    "languages": [
-      "en",
-      "es",
-      "zh",
-      "vi",
-      "tl"
-    ],
-    "status": "open",
-    "last_verified": "2026-11-22",
-    "summary": "Pays for kitchen equipment and truck upgrades, repaid over up to five years.",
-    "is_sample": true,
-    "trust_rating": "verified",
-    "late_payment": "5% of the missed payment",
-    "early_repayment": "Allowed, no charge"
-  },
-  {
-    "id": "p13",
-    "name": "Sample Repair Shop Tool Loan",
-    "provider": "Sample Trades Credit",
-    "type": "microloan",
-    "countries": [
-      "US"
-    ],
-    "regions": [],
-    "amount_min": 5000,
-    "amount_max": 15000,
-    "currency": "USD",
-    "eligibility_rules": [
-      {
-        "id": "p13-r1",
-        "text": "Business is in the United States",
-        "source_link": "https://example.org/sample/program-13",
-        "check": {
-          "kind": "country_in",
-          "values": [
-            "US"
-          ]
-        }
-      },
-      {
-        "id": "p13-r2",
-        "text": "Business is in San Francisco",
-        "source_link": "https://example.org/sample/program-13",
-        "check": {
-          "kind": "city_in",
-          "values": [
-            "San Francisco"
-          ]
-        }
-      },
-      {
-        "id": "p13-r3",
-        "text": "Business does repairs",
-        "source_link": "https://example.org/sample/program-13",
-        "check": {
-          "kind": "business_type_in",
-          "values": [
-            "repair_shop"
-          ]
-        }
-      }
-    ],
-    "interest_rate": {
-      "rate": 9,
-      "period": "year",
-      "method": "declining"
-    },
-    "fees": [
-      {
-        "name": "Processing fee",
-        "amount": 75,
-        "percent": null,
-        "timing": "deducted_upfront"
-      }
-    ],
-    "repayment_term": {
-      "payment_count": 24,
-      "frequency": "monthly",
-      "grace_payments": 0
-    },
-    "deadline": "2027-05-18",
-    "required_documents": [
-      "Photo ID",
-      "Business bank statements (3 months)"
-    ],
-    "apply_route": "direct",
-    "field_partner_name": null,
-    "application_link": "https://example.org/sample/program-13",
-    "languages": [
-      "en",
-      "es",
-      "zh",
-      "vi",
-      "tl"
-    ],
-    "status": "open",
-    "last_verified": "2026-11-23",
-    "summary": "Helps repair shops buy tools and parts that pay for themselves.",
-    "is_sample": true,
-    "trust_rating": "verified",
-    "late_payment": "$20 per late payment",
-    "early_repayment": "Allowed, no charge"
-  },
-  {
-    "id": "p14",
-    "name": "Sample Retail Inventory Loan",
-    "provider": "Sample Corner Shop Lending",
-    "type": "microloan",
-    "countries": [
-      "US"
-    ],
-    "regions": [],
-    "amount_min": 5000,
-    "amount_max": 30000,
-    "currency": "USD",
-    "eligibility_rules": [
-      {
-        "id": "p14-r1",
-        "text": "Business is in the United States",
-        "source_link": "https://example.org/sample/program-14",
-        "check": {
-          "kind": "country_in",
-          "values": [
-            "US"
-          ]
-        }
-      },
-      {
-        "id": "p14-r2",
-        "text": "Business is in San Francisco",
-        "source_link": "https://example.org/sample/program-14",
-        "check": {
-          "kind": "city_in",
-          "values": [
-            "San Francisco"
-          ]
-        }
-      },
-      {
-        "id": "p14-r3",
-        "text": "Business is a shop, salon or food seller",
-        "source_link": "https://example.org/sample/program-14",
-        "check": {
-          "kind": "business_type_in",
-          "values": [
-            "retail_shop",
-            "food_truck",
-            "restaurant",
-            "salon"
-          ]
-        }
-      }
-    ],
-    "interest_rate": {
-      "rate": 14,
-      "period": "year",
-      "method": "declining"
-    },
-    "fees": [
-      {
-        "name": "Processing fee",
-        "amount": 200,
-        "percent": null,
-        "timing": "deducted_upfront"
-      }
-    ],
-    "repayment_term": {
-      "payment_count": 12,
-      "frequency": "monthly",
-      "grace_payments": 0
-    },
-    "deadline": "2027-06-19",
-    "required_documents": [
-      "Photo ID",
-      "Business bank statements (3 months)"
-    ],
-    "apply_route": "direct",
-    "field_partner_name": null,
-    "application_link": "https://example.org/sample/program-14",
-    "languages": [
-      "en",
-      "es",
-      "zh",
-      "vi",
-      "tl"
-    ],
-    "status": "open",
-    "last_verified": "2026-11-24",
-    "summary": "Short loans to stock up before a busy season.",
-    "is_sample": true,
-    "trust_rating": "verified",
-    "late_payment": "$35 per late payment",
-    "early_repayment": "Allowed, no charge"
-  },
-  {
-    "id": "p15",
-    "name": "Sample Legacy Shop Loan",
-    "provider": "Sample Legacy Community Lender",
-    "type": "microloan",
-    "countries": [
-      "US"
-    ],
-    "regions": [],
-    "amount_min": 5000,
-    "amount_max": 40000,
-    "currency": "USD",
-    "eligibility_rules": [
-      {
-        "id": "p15-r1",
-        "text": "Business is in the United States",
-        "source_link": "https://example.org/sample/program-15",
-        "check": {
-          "kind": "country_in",
-          "values": [
-            "US"
-          ]
-        }
-      },
-      {
-        "id": "p15-r2",
-        "text": "Business is in San Francisco",
-        "source_link": "https://example.org/sample/program-15",
-        "check": {
-          "kind": "city_in",
-          "values": [
-            "San Francisco"
-          ]
-        }
-      },
-      {
-        "id": "p15-r3",
-        "text": "Operating 10 years or more",
-        "source_link": "https://example.org/sample/program-15",
-        "check": {
-          "kind": "min_years_operating",
-          "value": 10
-        }
-      },
-      {
-        "id": "p15-r4",
-        "text": "Business is registered with the city",
-        "source_link": "https://example.org/sample/program-15",
-        "check": {
-          "kind": "must_be_registered"
-        }
-      }
-    ],
-    "interest_rate": {
-      "rate": 6,
-      "period": "year",
-      "method": "declining"
-    },
     "fees": [],
-    "repayment_term": {
-      "payment_count": 60,
-      "frequency": "monthly",
-      "grace_payments": 0
-    },
-    "deadline": "2027-07-20",
+    "repayment_term": null,
+    "deadline": null,
     "required_documents": [
-      "Photo ID",
-      "Business registration certificate",
-      "Business bank statements (3 months)"
+      "Proof of income",
+      "Proof of ability to repay"
     ],
     "apply_route": "direct",
     "field_partner_name": null,
-    "application_link": "https://example.org/sample/program-15",
-    "languages": [
-      "en",
-      "es",
-      "zh",
-      "vi",
-      "tl"
-    ],
+    "application_link": "https://www.missionassetfund.org/business-loans/#prescreening",
+    "languages": [],
     "status": "open",
-    "last_verified": "2026-11-25",
-    "summary": "Low-rate loans for registered businesses that have served their block for a decade.",
-    "is_sample": true,
+    "last_verified": "2026-12-04",
+    "summary": "A small loan of up to $2,500 at 10% interest for early-stage or operating Bay Area businesses, to cover any business expense. On-time payments are reported to the credit bureaus.",
+    "is_sample": false,
+    "is_real": true,
     "trust_rating": "verified",
-    "late_payment": "$20 per late payment",
-    "early_repayment": "Allowed, no charge"
+    "late_payment": "Not stated",
+    "early_repayment": "Not stated"
   },
   {
-    "id": "p16",
-    "name": "Sample Crowd Loan for Women Owners",
-    "provider": "Sample Neighbor Lending Platform",
-    "type": "crowdfunded_loan",
+    "id": "r13",
+    "name": "Small Business Loan Guarantee Program (via CA Small Business Loan Match)",
+    "provider": "California Infrastructure and Economic Development Bank (IBank), Small Business Finance Center",
+    "type": "microloan",
     "countries": [
       "US"
     ],
     "regions": [],
-    "amount_min": 1000,
-    "amount_max": 15000,
+    "amount_min": null,
+    "amount_max": 20000000,
     "currency": "USD",
     "eligibility_rules": [
       {
-        "id": "p16-r1",
-        "text": "Business is in the United States",
-        "source_link": "https://example.org/sample/program-16",
+        "id": "r13-r1",
+        "text": "The business must operate in California and be in an eligible industry by 2022 NAICS code",
+        "source_link": "https://www.caloanmatch.org/",
         "check": {
-          "kind": "country_in",
+          "kind": "region_in",
           "values": [
-            "US"
+            "California"
           ]
         }
       },
       {
-        "id": "p16-r2",
-        "text": "Business is in San Francisco",
-        "source_link": "https://example.org/sample/program-16",
+        "id": "r13-r2",
+        "text": "Small businesses with 1 to 750 employees. Credit approval is based on the lender's criteria.",
+        "source_link": "https://www.ibank.ca.gov/small-business/loan-guarantees/",
         "check": {
-          "kind": "city_in",
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r13-r3",
+        "text": "The borrower must be a business entity (sole proprietor, LLC, cooperative, corporation, partnership, S-corporation or nonprofit), not an individual",
+        "source_link": "https://www.ibank.ca.gov/small-business/loan-guarantees/",
+        "check": {
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r13-r4",
+        "text": "Uses include start-up costs, inventory, working capital, expansion and lines of credit",
+        "source_link": "https://www.ibank.ca.gov/small-business/loan-guarantees/",
+        "check": {
+          "kind": "manual"
+        }
+      }
+    ],
+    "interest_rate": null,
+    "fees": [],
+    "repayment_term": null,
+    "deadline": null,
+    "required_documents": [],
+    "apply_route": "field_partner",
+    "field_partner_name": "Participating lenders, found through CA Small Business Loan Match",
+    "application_link": "https://www.caloanmatch.org/",
+    "languages": [
+      "en",
+      "es",
+      "zh"
+    ],
+    "status": "open",
+    "last_verified": "2026-12-04",
+    "summary": "This is a loan you repay, not a grant. The state guarantees part of a loan from a participating lender, so a small business that might be turned down elsewhere can borrow. You start with a free online Loan Match questionnaire, with no credit check, that connects you to lenders.",
+    "is_sample": false,
+    "is_real": true,
+    "trust_rating": "verified",
+    "late_payment": "Not stated",
+    "early_repayment": "Not stated"
+  },
+  {
+    "id": "r14",
+    "name": "CalCAP for Small Business",
+    "provider": "California State Treasurer, Capital Programs & Climate Financing Authority (CPCFA)",
+    "type": "microloan",
+    "countries": [
+      "US"
+    ],
+    "regions": [],
+    "amount_min": null,
+    "amount_max": 5000000,
+    "currency": "USD",
+    "eligibility_rules": [
+      {
+        "id": "r14-r1",
+        "text": "The business activity the loan pays for must be in California",
+        "source_link": "https://www.treasurer.ca.gov/cpcfa/calcap/sb/general_info",
+        "check": {
+          "kind": "region_in",
           "values": [
-            "San Francisco"
+            "California"
           ]
         }
       },
       {
-        "id": "p16-r3",
-        "text": "Business is owned by a woman",
-        "source_link": "https://example.org/sample/program-16",
+        "id": "r14-r2",
+        "text": "Businesses with 1 to 500 employees that count as small under SBA rules",
+        "source_link": "https://www.treasurer.ca.gov/cpcfa/calcap/sb/general_info",
+        "check": {
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r14-r3",
+        "text": "You apply to a participating lender, which enrolls your loan in the program",
+        "source_link": "https://www.treasurer.ca.gov/cpcfa/calcap/sb/general_info",
+        "check": {
+          "kind": "manual"
+        }
+      }
+    ],
+    "interest_rate": null,
+    "fees": [],
+    "repayment_term": null,
+    "deadline": null,
+    "required_documents": [],
+    "apply_route": "field_partner",
+    "field_partner_name": "Participating CalCAP lenders (list from the State Treasurer)",
+    "application_link": "https://www.treasurer.ca.gov/sites/default/files/cpcfa/PFI_lenders.pdf",
+    "languages": [
+      "en"
+    ],
+    "status": "open",
+    "last_verified": "2026-12-04",
+    "summary": "This is a loan you repay, not a grant. A state loss-reserve program lets participating banks and community lenders make small business loans and lines of credit, including microloans, that they might otherwise decline. You apply to one of those lenders, and the lender enrolls your loan after it pays it out.",
+    "is_sample": false,
+    "is_real": true,
+    "trust_rating": "verified",
+    "late_payment": "Not stated",
+    "early_repayment": "Not stated"
+  },
+  {
+    "id": "r15",
+    "name": "GoGreen Business Energy Financing",
+    "provider": "California State Treasurer, CAEATFA / California Hub for Energy Efficiency Financing (CHEEF)",
+    "type": "microloan",
+    "countries": [
+      "US"
+    ],
+    "regions": [],
+    "amount_min": null,
+    "amount_max": null,
+    "currency": "USD",
+    "eligibility_rules": [
+      {
+        "id": "r15-r1",
+        "text": "Offered to eligible businesses statewide in California",
+        "source_link": "https://www.treasurer.ca.gov/caeatfa/cheef/sblp",
+        "check": {
+          "kind": "region_in",
+          "values": [
+            "California"
+          ]
+        }
+      },
+      {
+        "id": "r15-r2",
+        "text": "Small businesses and nonprofits, both owners and tenants",
+        "source_link": "https://www.treasurer.ca.gov/caeatfa/cheef/sblp",
+        "check": {
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r15-r3",
+        "text": "Must meet one size test: 100 or fewer employees, under $16 million in annual revenue, or SBA size rules",
+        "source_link": "https://www.treasurer.ca.gov/caeatfa/cheef/sblp",
+        "check": {
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r15-r4",
+        "text": "The business must get energy from an investor-owned utility such as PG&E or from a Community Choice Aggregator. San Francisco is served by PG&E and CleanPowerSF, though the source does not name the city.",
+        "source_link": "https://www.treasurer.ca.gov/caeatfa/cheef/sblp",
+        "check": {
+          "kind": "manual"
+        }
+      }
+    ],
+    "interest_rate": null,
+    "fees": [],
+    "repayment_term": null,
+    "deadline": null,
+    "required_documents": [
+      "Estimate from a participating contractor for the energy upgrade (the site's step 2 before comparing lenders)"
+    ],
+    "apply_route": "field_partner",
+    "field_partner_name": "Participating GoGreen Business finance companies",
+    "application_link": "https://www.gogreenfinancing.com/energy-efficiency-business-loans-california/",
+    "languages": [
+      "en",
+      "es"
+    ],
+    "status": "open",
+    "last_verified": "2026-12-04",
+    "summary": "This is a loan you repay, not a grant. It is state-backed financing for energy-saving upgrades such as efficient refrigeration, LED lighting, heat pumps or HVAC. It can cover the whole project with no money down, and there is a simpler path for loans under $10,000. Renters can apply too.",
+    "is_sample": false,
+    "is_real": true,
+    "trust_rating": "verified",
+    "late_payment": "Not stated",
+    "early_repayment": "Not stated"
+  },
+  {
+    "id": "r16",
+    "name": "Amber Grant for Women",
+    "provider": "WomensNet",
+    "type": "grant",
+    "countries": [
+      "US"
+    ],
+    "regions": [],
+    "amount_min": 15000,
+    "amount_max": 75000,
+    "currency": "USD",
+    "eligibility_rules": [
+      {
+        "id": "r16-r1",
+        "text": "The owner is a woman aged 18 or older and the business is at least 50% women-owned",
+        "source_link": "https://ambergrantsforwomen.com/faq/",
         "check": {
           "kind": "gender_is",
           "value": "woman"
         }
-      }
-    ],
-    "interest_rate": {
-      "rate": 0,
-      "period": "year",
-      "method": "declining"
-    },
-    "fees": [],
-    "repayment_term": {
-      "payment_count": 24,
-      "frequency": "monthly",
-      "grace_payments": 0
-    },
-    "deadline": "2027-08-21",
-    "required_documents": [
-      "Photo ID",
-      "Business bank statements (3 months)"
-    ],
-    "apply_route": "field_partner",
-    "field_partner_name": "Sample Bay Lending Trustee",
-    "application_link": "https://example.org/sample/program-16",
-    "languages": [
-      "en",
-      "es",
-      "zh",
-      "vi",
-      "tl"
-    ],
-    "status": "open",
-    "last_verified": "2026-11-26",
-    "summary": "Many people each lend a small part of your loan at zero interest. You still pay it all back.",
-    "is_sample": true,
-    "trust_rating": "verified",
-    "late_payment": "None stated by the trustee",
-    "early_repayment": "Allowed, no charge"
-  },
-  {
-    "id": "p17",
-    "name": "Sample Crowd Loan for New Shops",
-    "provider": "Sample Neighbor Lending Platform",
-    "type": "crowdfunded_loan",
-    "countries": [
-      "US"
-    ],
-    "regions": [],
-    "amount_min": 1000,
-    "amount_max": 10000,
-    "currency": "USD",
-    "eligibility_rules": [
+      },
       {
-        "id": "p17-r1",
-        "text": "Business is in the United States",
-        "source_link": "https://example.org/sample/program-17",
+        "id": "r16-r2",
+        "text": "The business is based in the United States or Canada",
+        "source_link": "https://ambergrantsforwomen.com/faq/",
         "check": {
           "kind": "country_in",
           "values": [
             "US"
           ]
-        }
-      },
-      {
-        "id": "p17-r2",
-        "text": "Business is in San Francisco",
-        "source_link": "https://example.org/sample/program-17",
-        "check": {
-          "kind": "city_in",
-          "values": [
-            "San Francisco"
-          ]
-        }
-      },
-      {
-        "id": "p17-r3",
-        "text": "Operating 3 years or less",
-        "source_link": "https://example.org/sample/program-17",
-        "check": {
-          "kind": "max_years_operating",
-          "value": 3
-        }
-      }
-    ],
-    "interest_rate": {
-      "rate": 0,
-      "period": "year",
-      "method": "declining"
-    },
-    "fees": [],
-    "repayment_term": {
-      "payment_count": 18,
-      "frequency": "monthly",
-      "grace_payments": 0
-    },
-    "deadline": "2027-09-22",
-    "required_documents": [
-      "Photo ID",
-      "Business bank statements (3 months)"
-    ],
-    "apply_route": "field_partner",
-    "field_partner_name": "Sample Bay Lending Trustee",
-    "application_link": "https://example.org/sample/program-17",
-    "languages": [
-      "en",
-      "es",
-      "zh",
-      "vi",
-      "tl"
-    ],
-    "status": "open",
-    "last_verified": "2026-11-27",
-    "summary": "Supporters fund newer businesses in small parts at zero interest, repaid monthly.",
-    "is_sample": true,
-    "trust_rating": "verified",
-    "late_payment": "None stated by the trustee",
-    "early_repayment": "Allowed, no charge"
-  },
-  {
-    "id": "p18",
-    "name": "Sample Crowd Loan for Neighborhood Businesses",
-    "provider": "Sample Neighbor Lending Platform",
-    "type": "crowdfunded_loan",
-    "countries": [
-      "US"
-    ],
-    "regions": [],
-    "amount_min": 1000,
-    "amount_max": 15000,
-    "currency": "USD",
-    "eligibility_rules": [
-      {
-        "id": "p18-r1",
-        "text": "Business is in the United States",
-        "source_link": "https://example.org/sample/program-18",
-        "check": {
-          "kind": "country_in",
-          "values": [
-            "US"
-          ]
-        }
-      },
-      {
-        "id": "p18-r2",
-        "text": "Business is in San Francisco",
-        "source_link": "https://example.org/sample/program-18",
-        "check": {
-          "kind": "city_in",
-          "values": [
-            "San Francisco"
-          ]
-        }
-      },
-      {
-        "id": "p18-r3",
-        "text": "Operating at least 1 year",
-        "source_link": "https://example.org/sample/program-18",
-        "check": {
-          "kind": "min_years_operating",
-          "value": 1
-        }
-      }
-    ],
-    "interest_rate": {
-      "rate": 0,
-      "period": "year",
-      "method": "declining"
-    },
-    "fees": [],
-    "repayment_term": {
-      "payment_count": 36,
-      "frequency": "monthly",
-      "grace_payments": 0
-    },
-    "deadline": "2027-01-23",
-    "required_documents": [
-      "Photo ID",
-      "Business bank statements (3 months)"
-    ],
-    "apply_route": "field_partner",
-    "field_partner_name": "Sample Bay Lending Trustee",
-    "application_link": "https://example.org/sample/program-18",
-    "languages": [
-      "en",
-      "es",
-      "zh",
-      "vi",
-      "tl"
-    ],
-    "status": "open",
-    "last_verified": "2026-11-10",
-    "summary": "Neighbors and customers fund local businesses at zero interest.",
-    "is_sample": true,
-    "trust_rating": "verified",
-    "late_payment": "None stated by the trustee",
-    "early_repayment": "Allowed, no charge"
-  },
-  {
-    "id": "p19",
-    "name": "Sample Lending Circle Loan",
-    "provider": "Sample Lending Circle Network",
-    "type": "microloan",
-    "countries": [
-      "US"
-    ],
-    "regions": [],
-    "amount_min": 1000,
-    "amount_max": 5000,
-    "currency": "USD",
-    "eligibility_rules": [
-      {
-        "id": "p19-r1",
-        "text": "Business is in the United States",
-        "source_link": "https://example.org/sample/program-19",
-        "check": {
-          "kind": "country_in",
-          "values": [
-            "US"
-          ]
-        }
-      },
-      {
-        "id": "p19-r2",
-        "text": "Business is in San Francisco",
-        "source_link": "https://example.org/sample/program-19",
-        "check": {
-          "kind": "city_in",
-          "values": [
-            "San Francisco"
-          ]
-        }
-      },
-      {
-        "id": "p19-r3",
-        "text": "Member of a lending circle or savings group",
-        "source_link": "https://example.org/sample/program-19",
-        "check": {
-          "kind": "member_of",
-          "group_type": "savings_group"
-        }
-      }
-    ],
-    "interest_rate": {
-      "rate": 0,
-      "period": "year",
-      "method": "declining"
-    },
-    "fees": [],
-    "repayment_term": {
-      "payment_count": 10,
-      "frequency": "monthly",
-      "grace_payments": 0
-    },
-    "deadline": "2027-02-24",
-    "required_documents": [
-      "Photo ID",
-      "Business bank statements (3 months)"
-    ],
-    "apply_route": "direct",
-    "field_partner_name": null,
-    "application_link": "https://example.org/sample/program-19",
-    "languages": [
-      "en",
-      "es",
-      "zh",
-      "vi",
-      "tl"
-    ],
-    "status": "open",
-    "last_verified": "2026-11-11",
-    "summary": "Members of a lending circle take turns borrowing from money the group saves together. Everyone in the circle shares responsibility for repayment.",
-    "is_sample": true,
-    "trust_rating": "verified",
-    "late_payment": "Set by your circle",
-    "early_repayment": "Allowed, no charge"
-  },
-  {
-    "id": "p20",
-    "name": "Sample Small Business Pitch Prize",
-    "provider": "Sample Startup Hub",
-    "type": "competition",
-    "countries": [
-      "US"
-    ],
-    "regions": [],
-    "amount_min": 5000,
-    "amount_max": 20000,
-    "currency": "USD",
-    "eligibility_rules": [
-      {
-        "id": "p20-r1",
-        "text": "Business is in the United States",
-        "source_link": "https://example.org/sample/program-20",
-        "check": {
-          "kind": "country_in",
-          "values": [
-            "US"
-          ]
-        }
-      },
-      {
-        "id": "p20-r2",
-        "text": "Business is in San Francisco",
-        "source_link": "https://example.org/sample/program-20",
-        "check": {
-          "kind": "city_in",
-          "values": [
-            "San Francisco"
-          ]
-        }
-      },
-      {
-        "id": "p20-r3",
-        "text": "Operating at least 1 year",
-        "source_link": "https://example.org/sample/program-20",
-        "check": {
-          "kind": "min_years_operating",
-          "value": 1
         }
       }
     ],
     "interest_rate": null,
     "fees": [],
     "repayment_term": null,
-    "deadline": "2027-03-05",
+    "deadline": "2026-12-31",
     "required_documents": [
-      "Photo ID",
-      "Business bank statements (3 months)"
+      "Online form: full name, email (entered twice), a description of the business or business idea, and how you would use the grant money. Business name and website or Facebook page are optional.",
+      "Payment of the $15 application fee (card via Stripe for the U.S. and Canada, or PayPal for the U.S. only)"
     ],
     "apply_route": "direct",
     "field_partner_name": null,
-    "application_link": "https://example.org/sample/program-20",
+    "application_link": "https://ambergrantsforwomen.com/get-an-amber-grant/apply-now/",
     "languages": [
-      "en",
-      "es",
-      "zh",
-      "vi",
-      "tl"
+      "en"
     ],
-    "status": "open",
-    "last_verified": "2026-11-12",
-    "summary": "Tell your business story in five minutes and compete for a cash prize plus mentoring.",
-    "is_sample": true,
-    "trust_rating": "verified",
+    "status": "pending_review",
+    "last_verified": "2026-12-04",
+    "summary": "A women-owned business can apply for one of three $15,000 grants awarded each month. Monthly winners are then considered for one of three $75,000 year-end grants. It costs $15 to apply, and one application covers every Amber Grant you are eligible for.",
+    "is_sample": false,
+    "is_real": true,
+    "trust_rating": "unverified",
     "late_payment": null,
     "early_repayment": null
   },
   {
-    "id": "p21",
-    "name": "Sample Women in Business Pitch Award",
-    "provider": "Sample Founders Awards",
-    "type": "competition",
+    "id": "r17",
+    "name": "Freed Fellowship Grant",
+    "provider": "Freed Fellowship",
+    "type": "grant",
     "countries": [
       "US"
     ],
     "regions": [],
-    "amount_min": 5000,
-    "amount_max": 15000,
+    "amount_min": 500,
+    "amount_max": 2500,
     "currency": "USD",
     "eligibility_rules": [
       {
-        "id": "p21-r1",
-        "text": "Business is in the United States",
-        "source_link": "https://example.org/sample/program-21",
+        "id": "r17-r1",
+        "text": "Any micro or small business owner in the U.S.",
+        "source_link": "https://www.freedfellowship.com/",
         "check": {
           "kind": "country_in",
           "values": [
@@ -1633,69 +1377,117 @@
         }
       },
       {
-        "id": "p21-r2",
-        "text": "Business is in San Francisco",
-        "source_link": "https://example.org/sample/program-21",
+        "id": "r17-r2",
+        "text": "Women, minority and other underrepresented owners are especially encouraged to apply",
+        "source_link": "https://www.freedfellowship.com/",
         "check": {
-          "kind": "city_in",
-          "values": [
-            "San Francisco"
-          ]
-        }
-      },
-      {
-        "id": "p21-r3",
-        "text": "Business is owned by a woman",
-        "source_link": "https://example.org/sample/program-21",
-        "check": {
-          "kind": "gender_is",
-          "value": "woman"
+          "kind": "manual"
         }
       }
     ],
     "interest_rate": null,
     "fees": [],
     "repayment_term": null,
-    "deadline": "2027-04-06",
+    "deadline": "2026-12-31",
     "required_documents": [
-      "Photo ID",
-      "Business bank statements (3 months)"
+      "Online application (the source page does not list specific documents)",
+      "$19 application fee"
     ],
     "apply_route": "direct",
     "field_partner_name": null,
-    "application_link": "https://example.org/sample/program-21",
+    "application_link": "https://www.freedfellowship.com/",
     "languages": [
-      "en",
-      "es",
-      "zh",
-      "vi",
-      "tl"
+      "en"
     ],
-    "status": "open",
-    "last_verified": "2026-11-13",
-    "summary": "Celebrates women owners who grow and hire in their neighborhood.",
-    "is_sample": true,
-    "trust_rating": "verified",
+    "status": "pending_review",
+    "last_verified": "2026-12-04",
+    "summary": "Each month, one U.S. micro or small business owner wins a $500 no-strings grant and is considered for a $2,500 year-end grant. Applications are accepted on a rolling basis, and it costs $19 to apply.",
+    "is_sample": false,
+    "is_real": true,
+    "trust_rating": "unverified",
     "late_payment": null,
     "early_repayment": null
   },
   {
-    "id": "p22",
-    "name": "Sample Green Storefront Challenge",
-    "provider": "Sample Climate Lab",
+    "id": "r18",
+    "name": "NASE Growth Grants",
+    "provider": "National Association for the Self-Employed (NASE)",
+    "type": "grant",
+    "countries": [
+      "US"
+    ],
+    "regions": [],
+    "amount_min": null,
+    "amount_max": 4000,
+    "currency": "USD",
+    "eligibility_rules": [
+      {
+        "id": "r18-r1",
+        "text": "You must be an NASE member in good standing when you apply. Annual, Veteran and Gold members can apply right away; Monthly members after 90 days; other levels are not eligible. Membership costs $120 a year (Annual), $11.95 a month (Monthly), $99 a year (Veteran) or $45 a month (Gold).",
+        "source_link": "https://www.nase.org/become-a-member/member-benefits/business-resources/growth-grants",
+        "check": {
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r18-r2",
+        "text": "Grant funds cannot be used for existing debt or for rent or mortgage payments",
+        "source_link": "https://www.nase.org/become-a-member/member-benefits/business-resources/growth-grants",
+        "check": {
+          "kind": "manual"
+        }
+      }
+    ],
+    "interest_rate": null,
+    "fees": [],
+    "repayment_term": null,
+    "deadline": null,
+    "required_documents": [
+      "Statement of how the grant will be used",
+      "Business plan",
+      "Recent tax return or profit/loss statement",
+      "Photo of you or your business"
+    ],
+    "apply_route": "direct",
+    "field_partner_name": null,
+    "application_link": "https://www.nase.org/become-a-member/member-benefits/business-resources/growth-grants",
+    "languages": [
+      "en"
+    ],
+    "status": "pending_review",
+    "last_verified": "2026-12-04",
+    "summary": "Paid NASE members can apply for a grant of up to $4,000 to grow their business. There is no single yearly deadline; applications are reviewed every quarter (for example, October to December applications are reviewed in January).",
+    "is_sample": false,
+    "is_real": true,
+    "trust_rating": "unverified",
+    "late_payment": null,
+    "early_repayment": null
+  },
+  {
+    "id": "r19",
+    "name": "Heroes Small Business Grant Program (2027)",
+    "provider": "U.S. Chamber of Commerce Foundation, Hiring Our Heroes",
     "type": "competition",
     "countries": [
       "US"
     ],
     "regions": [],
-    "amount_min": 5000,
-    "amount_max": 10000,
+    "amount_min": 10000,
+    "amount_max": 25000,
     "currency": "USD",
     "eligibility_rules": [
       {
-        "id": "p22-r1",
-        "text": "Business is in the United States",
-        "source_link": "https://example.org/sample/program-22",
+        "id": "r19-r1",
+        "text": "The applicant owns 51% or more of a for-profit business owned by an honorably discharged veteran or a military spouse",
+        "source_link": "https://www.hiringourheroes.org/small-business-grant/rules/",
+        "check": {
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r19-r2",
+        "text": "The owner is a legal resident of, and lives in, the contiguous 48 states, Alaska or Hawaii (California is included)",
+        "source_link": "https://www.hiringourheroes.org/small-business-grant/rules/",
         "check": {
           "kind": "country_in",
           "values": [
@@ -1704,39 +1496,50 @@
         }
       },
       {
-        "id": "p22-r2",
-        "text": "Business is in San Francisco",
-        "source_link": "https://example.org/sample/program-22",
+        "id": "r19-r3",
+        "text": "3 to 20 workers, counting owners, full- and part-time employees and 1099 contractors",
+        "source_link": "https://www.hiringourheroes.org/small-business-award",
         "check": {
-          "kind": "city_in",
-          "values": [
-            "San Francisco"
-          ]
+          "kind": "manual"
+        }
+      },
+      {
+        "id": "r19-r4",
+        "text": "Annual revenue is under $5 million",
+        "source_link": "https://www.hiringourheroes.org/small-business-award",
+        "check": {
+          "kind": "max_monthly_sales",
+          "value": 416666,
+          "currency": "USD"
+        }
+      },
+      {
+        "id": "r19-r5",
+        "text": "The business is in an economically vulnerable zip code (a Distressed Communities Index stress score of 40 or more), or it shows financial need from hardship beyond the owner's control",
+        "source_link": "https://www.hiringourheroes.org/small-business-grant/rules/",
+        "check": {
+          "kind": "manual"
         }
       }
     ],
     "interest_rate": null,
     "fees": [],
     "repayment_term": null,
-    "deadline": "2027-05-07",
+    "deadline": "2026-12-15",
     "required_documents": [
-      "Photo ID",
-      "Business bank statements (3 months)"
+      "Online entry form at hiringourheroes.org/small-business-award (only online entries are accepted). The source does not list required documents."
     ],
     "apply_route": "direct",
     "field_partner_name": null,
-    "application_link": "https://example.org/sample/program-22",
+    "application_link": "https://www.hiringourheroes.org/small-business-award",
     "languages": [
-      "en",
-      "es",
-      "zh",
-      "vi",
-      "tl"
+      "en"
     ],
     "status": "open",
-    "last_verified": "2026-11-14",
-    "summary": "Prizes for simple ideas that cut waste or save energy in a small shop.",
-    "is_sample": true,
+    "last_verified": "2026-12-04",
+    "summary": "A small business owned by a veteran or military spouse, with 3 to 20 workers, can enter to win one of four $10,000 grants or the $25,000 grand prize. Entries close December 15, 2026 at 11:59 pm EDT, and winners are told by March 29, 2027.",
+    "is_sample": false,
+    "is_real": true,
     "trust_rating": "verified",
     "late_payment": null,
     "early_repayment": null
@@ -1780,7 +1583,7 @@
     "interest_rate": null,
     "fees": [],
     "repayment_term": null,
-    "deadline": "2027-06-08",
+    "deadline": null,
     "required_documents": [
       "Photo ID",
       "Processing fee of $250 paid upfront by gift card or Zelle"
@@ -1799,6 +1602,7 @@
     "last_verified": "2026-11-15",
     "summary": "Claims a federal grant is already approved and asks for a processing fee to release it.",
     "is_sample": true,
+    "is_real": false,
     "trust_rating": "suspicious",
     "late_payment": null,
     "early_repayment": null
@@ -1850,7 +1654,7 @@
       "frequency": "monthly",
       "grace_payments": 0
     },
-    "deadline": "2027-07-09",
+    "deadline": null,
     "required_documents": [
       "Photo ID",
       "Business bank statements (3 months)"
@@ -1869,6 +1673,7 @@
     "last_verified": "2026-11-16",
     "summary": "A merchant cash advance: sold as an advance, repaid like a loan by daily debits from your bank account. We are still checking it.",
     "is_sample": true,
+    "is_real": false,
     "trust_rating": "suspicious",
     "late_payment": "Not stated",
     "early_repayment": "Not stated; the full factor amount is still owed"

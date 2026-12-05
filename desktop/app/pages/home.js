@@ -85,7 +85,7 @@
         section(t('what_do', 'What do you want to do?'), '<div class="grid3">' + tiles + '</div>', '', 'plain') +
         section(t('agent_did', 'What your agent has done'), stats,
           '<a class="btn ghost small" href="#/agents">' + MF.icon('agents') + ' ' + esc(t('see_agents', 'See agents at work')) + '</a>', 'plain') +
-        '<p class="disclaimer">' + MF.icon('help') + ' ' + esc(t('demoNote', 'All programs shown are fictional samples.')) + '</p>' +
+        '<p class="disclaimer">' + MF.icon('help') + ' ' + esc(t('demoNote_real', 'Real programs, checked on their official pages on 2026-12-04. Confirm details on the official site before applying.')) + '</p>' +
       '</div>';
     }
   });
@@ -156,7 +156,7 @@
       if (b) b.addEventListener('click', function () {
         b.disabled = true;
         MF.runAgents([
-          { agent: 'scout', label: 'Look for new sample programs' },
+          { agent: 'scout', label: 'Look for new programs' },
           { agent: 'trust', label: 'Check programs are real' },
           { agent: 'matching', label: 'Match programs to your business' },
           { agent: 'terms', label: 'Work out real loan costs' }

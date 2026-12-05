@@ -278,6 +278,8 @@ span.chip{cursor:default}
 .badge.loan,.badge.type-microloan,.badge.type-crowdfunded_loan{background:var(--blue);color:#fff}
 .badge.comp,.badge.type-competition{background:var(--purple);color:#fff}
 .badge.sample{background:var(--white);color:var(--muted);border:1px dashed var(--line-strong)}
+.badge.official{background:var(--white);color:var(--blue-dark);border:1px solid var(--blue-line);text-decoration:none;cursor:pointer;font-weight:600}
+.badge.official:hover{background:var(--blue-soft);color:var(--blue-dark)}
 .badge.ok{background:var(--green-soft);color:var(--green);border-color:var(--green-line)}
 .badge.info{background:var(--blue-soft);color:var(--blue-dark);border-color:var(--blue-line)}
 .badge.caution{background:var(--yellow-soft);color:var(--yellow);border-color:var(--yellow-line)}
