@@ -13,6 +13,7 @@
     var x = STATE[st] || ['s-idle', st || 'Unknown'];
     return '<span class="state ' + x[0] + '">' + esc(x[1]) + '</span>';
   }
+  function human(k) { k = String(k == null ? '' : k).replace(/_/g, ' '); return k.charAt(0).toUpperCase() + k.slice(1); }
   function sampleTag() { return '<span class="badge sample">' + esc(t('sample', 'Sample')) + '</span>'; }
   function qs() { return new URLSearchParams(location.hash.split('?')[1] || ''); }
   function arr(x) { return Array.isArray(x) ? x : (x && typeof x === 'object' ? Object.keys(x).map(function (k) { return x[k]; }) : []); }
@@ -35,6 +36,7 @@
 
   // ---------- /admin ----------
   var TABS = [['queue', 'Review queue', 'warn'], ['db', 'Program database', 'doc'], ['runs', 'Agent runs', 'agents'], ['metrics', 'Metrics', 'chart']];
+  var ADM = { tab: 'queue', f: '', ty: '', pos: 0, typedAt: 0 };
   function queueList() { return MF.PROGRAMS.filter(function (p) { return p.status === 'pending_review' || p.trust === 'suspicious'; }); }
   function queueHtml() {
     var dec = S().programDecisions || {};
@@ -72,12 +74,12 @@
       '<div class="cols-2" style="margin-bottom:var(--s5)">' +
         '<div class="field" style="margin:0"><label for="adm-f">Name or provider</label><input id="adm-f" placeholder="Type to filter" value="' + esc(f) + '"></div>' +
         '<div class="field" style="margin:0"><label for="adm-t">Type</label><select id="adm-t"><option value="">All types</option>' +
-          Object.keys(types).map(function (k) { return '<option value="' + esc(k) + '"' + (k === ty ? ' selected' : '') + '>' + esc(k) + '</option>'; }).join('') + '</select></div>' +
+          Object.keys(types).map(function (k) { return '<option value="' + esc(k) + '"' + (k === ty ? ' selected' : '') + '>' + esc(human(k)) + '</option>'; }).join('') + '</select></div>' +
       '</div>' +
       (rows.length ? '<div class="table-wrap"><table class="table"><thead><tr><th>Name</th><th>Type</th><th>Status</th><th>Trust</th><th>Last verified</th></tr></thead><tbody>' +
         rows.map(function (p) {
           var d = (S().programDecisions || {})[p.id];
-          return '<tr><td><a href="#/program/' + esc(p.id) + '">' + esc(p.name) + '</a></td><td>' + MF.typeBadge(p.type) + '</td><td>' + esc(d || p.status) + '</td><td>' + esc(p.trust) + '</td><td>' + esc(p.lastVerified) + '</td></tr>';
+          return '<tr><td><a href="#/program/' + esc(p.id) + '">' + esc(p.name) + '</a></td><td>' + MF.typeBadge(p.type) + '</td><td>' + esc(human(d || p.status)) + '</td><td>' + esc(p.trust) + '</td><td>' + esc(p.lastVerified) + '</td></tr>';
         }).join('') + '</tbody></table></div>' : '<div class="empty"><p>No programs match. Try a shorter word or All types.</p></div>') +
       '</section>';
   }
@@ -87,7 +89,7 @@
     return '<section class="section"><div class="section-head"><h2>Agent runs</h2><span class="meta">' + runs.length + ' runs, newest first</span></div>' +
       '<div class="table-wrap"><table class="table"><thead><tr><th>Time</th><th>Agent</th><th>Task</th><th>Status</th><th>Detail</th></tr></thead><tbody>' +
       runs.map(function (r) {
-        return '<tr><td>' + esc(r.startedAt ? new Date(r.startedAt).toLocaleString() : '-') + '</td><td>' + esc(r.agent) + '</td><td>' + esc(r.label) + '</td><td>' + stateTag(r.status) + '</td><td>' + esc(r.detail) + '</td></tr>';
+        return '<tr><td>' + esc(r.startedAt ? new Date(r.startedAt).toLocaleString() : '-') + '</td><td>' + esc(human(r.agent)) + '</td><td>' + esc(r.label) + '</td><td>' + stateTag(r.status) + '</td><td>' + esc(r.detail) + '</td></tr>';
       }).join('') + '</tbody></table></div></section>';
   }
   function count(list, key) { var o = {}; list.forEach(function (x) { var k = x[key] || 'unknown'; o[k] = (o[k] || 0) + 1; }); return o; }
@@ -96,10 +98,10 @@
     try { matches = s.profile ? MF.match(s.profile) : []; } catch (e) { matches = []; }
     var papers = arr(s.papers), have = papers.filter(function (p) { return p === true || (p && (p.have || p.status === 'have' || p.done)); }).length;
     var scams = arr(s.history).filter(function (h) { return /scam|is this real/i.test(JSON.stringify(h)); }).length;
-    function tile(label, val) { return '<div class="card"><span class="eyebrow">' + esc(label) + '</span><b class="num" style="font-size:var(--t-2xl);color:var(--green-dark)">' + esc(val) + '</b></div>'; }
+    function tile(label, val) { return '<div class="card"><span class="eyebrow">' + esc(label) + '</span><b class="num" style="font-size:var(--t-2xl);color:var(--green-dark);margin-top:auto">' + esc(val) + '</b></div>'; }
     function group(title, o) {
       var ks = Object.keys(o);
-      return MF.section(title, ks.length ? '<table class="table"><tbody>' + ks.map(function (k) { return '<tr><td>' + esc(k) + '</td><td class="num" style="text-align:end"><b>' + o[k] + '</b></td></tr>'; }).join('') + '</tbody></table>' : '<p class="sub">None yet.</p>');
+      return MF.section(title, ks.length ? '<table class="table"><tbody>' + ks.map(function (k) { return '<tr><td>' + esc(human(k)) + '</td><td class="num" style="text-align:end"><b>' + o[k] + '</b></td></tr>'; }).join('') + '</tbody></table>' : '<p class="sub">None yet.</p>');
     }
     return MF.section('Owner activity on this device', '<div class="grid3">' + tile('Matches for current profile', matches.length) + tile('Saved programs', arr(s.saved).length) +
       tile('Papers ready', have) + tile('Papers missing', papers.length - have) + tile('Sales entries', arr(s.sales).length) + tile('Scam checks', scams) + '</div>') +
@@ -111,24 +113,28 @@
       return head('Builder console', null, 'Internal tool for the operator. Decisions are stored on this device.',
           '<a class="btn ghost" href="#/status">' + MF.icon('check') + ' System status</a>') +
         '<div class="chips" id="adm-tabs" role="tablist" aria-label="Console sections">' + TABS.map(function (x, i) {
-          return '<button type="button" role="tab" class="chip' + (i ? '' : ' on') + '" data-tab="' + x[0] + '">' + MF.icon(x[2]) + ' ' + x[1] + '</button>';
+          return '<button type="button" role="tab" class="chip' + (x[0] === ADM.tab ? ' on' : '') + '" data-tab="' + x[0] + '">' + MF.icon(x[2]) + ' ' + x[1] + '</button>';
         }).join('') + '</div>' +
         '<div id="adm-body"></div>';
     },
     mount: function (root) {
-      var tab = 'queue', f = '', ty = '', body = root.querySelector('#adm-body');
+      // Tab and filter live in ADM (module scope) so a full app re-render, such as a live
+      // agent-run event from wire.js, keeps the operator on the same tab and keeps their typing.
+      var body = root.querySelector('#adm-body');
       function draw() {
+        var tab = ADM.tab, f = ADM.f, ty = ADM.ty;
         body.innerHTML = tab === 'queue' ? queueHtml() : tab === 'db' ? dbHtml(f, ty) : tab === 'runs' ? runsHtml() : metricsHtml();
         root.querySelectorAll('[data-tab]').forEach(function (b) { var on = b.getAttribute('data-tab') === tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
         var fi = body.querySelector('#adm-f');
         if (fi) {
-          fi.oninput = function () { f = fi.value; var pos = fi.selectionStart; draw(); var n = body.querySelector('#adm-f'); n.focus(); n.setSelectionRange(pos, pos); };
-          body.querySelector('#adm-t').onchange = function (e) { ty = e.target.value; draw(); };
+          fi.oninput = function () { ADM.f = fi.value; ADM.pos = fi.selectionStart; ADM.typedAt = Date.now(); draw(); };
+          body.querySelector('#adm-t').onchange = function (e) { ADM.ty = e.target.value; draw(); };
+          if (Date.now() - ADM.typedAt < 4000) { var pos = Math.min(ADM.pos, fi.value.length); fi.focus(); fi.setSelectionRange(pos, pos); }
         }
       }
       root.addEventListener('click', function (e) {
         var b = e.target.closest('[data-tab]');
-        if (b) { tab = b.getAttribute('data-tab'); draw(); return; }
+        if (b) { ADM.tab = b.getAttribute('data-tab'); ADM.typedAt = 0; draw(); return; }
         var d = e.target.closest('[data-dec]');
         if (!d) return;
         var id = d.getAttribute('data-id'), val = d.getAttribute('data-dec');
@@ -149,6 +155,7 @@
   // ---------- /status ----------
   function statusRow(name, ok, text) {
     var tag = ok === null ? '<span class="state s-run pulse">Checking</span>'
+      : ok === 'info' ? '<span class="badge">Info</span>'
       : ok ? '<span class="badge ok">' + MF.icon('check') + 'Working</span>'
       : '<span class="badge caution">' + MF.icon('warn') + 'Offline</span>';
     return '<tr><td><b>' + esc(name) + '</b></td><td>' + tag + '</td><td>' + esc(text) + '</td></tr>';
@@ -168,9 +175,9 @@
         try { localStorage.setItem('mf_status_test', '1'); ok = localStorage.getItem('mf_status_test') === '1'; localStorage.removeItem('mf_status_test'); } catch (e) { ok = false; }
         return statusRow('Local storage', ok, ok ? 'Saving on this device works' : 'Cannot save on this device') +
           statusRow('Network', navigator.onLine, navigator.onLine ? 'Connected' : 'No internet connection') +
-          statusRow('App version', true, '0.2.0') +
-          statusRow('Languages available', true, String((MF.LANGUAGES || []).length)) +
-          statusRow('Programs loaded', true, String(MF.PROGRAMS.length));
+          statusRow('App version', 'info', '0.2.0') +
+          statusRow('Languages available', 'info', String((MF.LANGUAGES || []).length)) +
+          statusRow('Programs loaded', 'info', String(MF.PROGRAMS.length) + ' sample programs');
       }
       function check() {
         box.innerHTML = statusRow('Agent server', null, 'Checking...');
@@ -179,13 +186,14 @@
           .then(function (r) { if (!r.ok) throw new Error('bad'); return r.json(); })
           .then(function (j) {
             clearTimeout(timer);
-            var sum = Object.keys(j || {}).slice(0, 5).map(function (k) { return k + ': ' + (typeof j[k] === 'object' ? JSON.stringify(j[k]) : j[k]); }).join(', ');
-            var model = j && (j.model || j.mode);
-            box.innerHTML = statusRow('Agent server', true, sum || 'Online') + statusRow('AI model mode', true, model ? String(model) : 'Built-in (no model key)') + local();
+            j = j || {};
+            var sum = 'Online' + (j.service ? ' (' + j.service + ')' : '');
+            var model = j.model ? String(j.model) : (j.mock_mode || j.mode === 'mock') ? 'Built-in answers (no model key)' : j.mode ? String(j.mode) : 'Built-in (no model key)';
+            box.innerHTML = statusRow('Agent server', true, sum) + statusRow('AI model mode', 'info', model) + local();
           })
           .catch(function () {
             clearTimeout(timer);
-            box.innerHTML = statusRow('Agent server', false, 'Using built-in agents on this device') + statusRow('AI model mode', true, 'Built-in (no model key)') + local();
+            box.innerHTML = statusRow('Agent server', false, 'Using built-in agents on this device') + statusRow('AI model mode', 'info', 'Built-in (no model key)') + local();
           });
       }
       root.querySelector('#st-again').onclick = check;
@@ -207,7 +215,7 @@
     });
     var pages = PAGES.filter(function (p) { return (p[0] + ' ' + p[1]).toLowerCase().indexOf(q) >= 0; });
     if (!progs.length && !pages.length) return '<div class="empty"><h3>Nothing found for "' + esc(q) + '"</h3><p>Try a shorter word, such as loan, grant or food.</p></div>';
-    return (progs.length ? MF.section('Programs (' + progs.length + ')', '<div class="grid">' + progs.map(function (p) { return MF.programCard(p); }).join('') + '</div>', '', 'plain') : '') +
+    return (progs.length ? MF.section('Programs (' + progs.length + ')', '<div class="grid">' + progs.map(function (p) { return MF.programCard({ program: p }); }).join('') + '</div>', '', 'plain') : '') +
       (pages.length ? MF.section('Pages (' + pages.length + ')', '<div class="grid3">' + pages.map(function (p) {
         return '<a class="tile" href="#' + p[1] + '">' + MF.icon(p[2]) + '<b>' + esc(t(p[0], p[0])) + '</b><span class="sub">Open page</span></a>';
       }).join('') + '</div>', '', 'plain') : '');
@@ -241,7 +249,7 @@
         '<div class="field"><label>1. What kind of feedback?</label><div class="choices" role="group" aria-label="Kind of feedback">' +
         FTYPES.map(function (x) { return '<button type="button" class="choice" data-ft="' + esc(x) + '">' + esc(t(x, x)) + '</button>'; }).join('') + '</div></div>' +
         '<div class="field"><label for="fb-msg">2. Your message</label><div class="with-mic"><textarea id="fb-msg" rows="5" placeholder="Say it in your own words"></textarea>' + MF.micBtn('fb-msg') + '</div></div>' +
-        '<label class="row" style="font-weight:500;color:var(--ink)"><input type="checkbox" id="fb-page"> Include the page I was on</label>' +
+        '<label style="display:flex;align-items:center;gap:var(--s3);font-weight:500;color:var(--ink)"><input type="checkbox" id="fb-page" style="width:22px;height:22px;flex:none;margin:0"> Include the page I was on</label>' +
         '<p class="hint" id="fb-err" role="status"></p>' +
         '<div class="form-actions"><button type="button" class="btn" id="fb-send">' + MF.icon('check') + ' Save feedback</button></div></section>';
     },

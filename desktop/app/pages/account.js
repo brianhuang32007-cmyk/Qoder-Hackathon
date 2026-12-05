@@ -142,7 +142,7 @@
       if (d >= new Date(now.toDateString()) && d <= soon) out.push({ id: 'dl:' + p.id + ':' + p.deadline, title: p.name + ' - ' + t('closesSoon', 'closes soon'), text: t('deadline', 'Deadline') + ' ' + p.deadline, date: p.deadline, link: '#/program/' + p.id });
     });
     (st.runs || []).slice(0, 20).forEach(function (r) {
-      out.push({ id: 'run:' + r.id, title: (r.label || t('agentRun', 'Agent task')), text: t('status', 'Status') + ': ' + (r.status || ''), date: r.startedAt || '', link: '#/history' });
+      out.push({ id: 'run:' + r.id, title: (r.label || t('agentRun', 'Agent task')), text: t('status', 'Status') + ': ' + String(r.status || '').replace(/_/g, ' '), date: r.startedAt || '', link: '#/history' });
     });
     (st.notifications || []).forEach(function (n) {
       out.push({ id: 'n:' + n.id, title: n.title, text: n.text, date: n.date || '', link: n.link || '', readFlag: n.read });

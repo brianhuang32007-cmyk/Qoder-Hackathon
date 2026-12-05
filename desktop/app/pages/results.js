@@ -54,12 +54,12 @@
         pageHead(T('find_title', 'Find money and check offers'), T('find_desc', 'Look for money you can get, then check any offer before you say yes.'),
           MF.speakBtn('Find money and check offers. Money I can get. Saved. Can I afford it. Read the fine print. Compare loans. Is this real.')) +
         section(T('find_money', 'Find money'),
-          '<div class="grid3">' +
+          '<div class="cols-2">' +
           tile('#/matches', 'money', T('money_get', 'Money I can get'), ms.length + ' ' + T('money_get_n', 'programs fit you')) +
           tile('#/saved', 'star', T('saved', 'Saved'), savedN + ' ' + T('saved_n', 'saved programs')) +
           '</div>', '', 'plain') +
         section(T('check_offer', 'Check before you borrow'),
-          '<div class="grid3">' +
+          '<div class="cols-2">' +
           tile('#/afford', 'scale', T('afford', 'Can I afford it?'), T('afford_sub', 'See the real cost of a loan')) +
           tile('#/fineprint', 'doc', T('fineprint', 'Read the fine print'), T('fineprint_sub', 'What a loan offer really says')) +
           tile('#/compare', 'chart', T('compare', 'Compare loans'), T('compare_sub', 'Two or three loans side by side')) +

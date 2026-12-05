@@ -295,7 +295,7 @@
     ['results', '/results', 'nav_find', 'Find', ['/results', '/matches', '/program', '/apply', '/saved', '/afford', '/compare', '/fineprint', '/scam', '/real', '/money']],
     ['agents', '/agents', 'nav_agents', 'Agent system', ['/agents']],
     ['chat', '/chat', 'nav_chat', 'Chatbot', ['/chat']],
-    ['me', '/profile', 'nav_profile', 'Profile', ['/profile', '/me', '/history', '/sharing']],
+    ['me', '/profile', 'nav_profile', 'Profile', ['/profile', '/me', '/history', '/sharing', '/memory', '/memory-graph']],
     ['settings', '/settings', 'nav_settings', 'Settings', ['/settings', '/help', '/learn', '/about']]
   ];
 

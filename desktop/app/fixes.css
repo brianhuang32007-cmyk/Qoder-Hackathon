@@ -39,3 +39,4 @@ h1 > .speak,h2 > .speak,h1 > .btn,h2 > .btn{margin-left:0 !important;font-size:1
 .panel > .mic{margin-left:12px;vertical-align:top}
 .panel > input:not([type=checkbox]):not([type=radio]) + .mic{margin-left:0}
 .choices > input{flex:1 1 220px;margin:0}
+.profile-tabs{margin:0 0 24px;padding-bottom:16px;border-bottom:1px solid var(--line,#dfe6e2)}

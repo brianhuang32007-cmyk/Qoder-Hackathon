@@ -154,7 +154,8 @@ export async function confirmSaveAndMatch(profile: OwnerProfile, confirmed: bool
   ownersStore.saveOwner(profile);
   const r = await confirmAndMatch(profile, true, opts);
   ownersStore.recordMatches(profile.owner_id, r.matches.map((m) => m.program_id));
-  emit('matches_updated', { owner_id: profile.owner_id, run_id: r.run_id, count: r.matches.length, new_program_ids: [], reason: 'owner confirmed' });
+  // No matches_updated event here: the app that asked already has the result, and
+  // announcing it would make listening apps ask again in a loop. Autoruns announce changes.
   return r;
 }
 

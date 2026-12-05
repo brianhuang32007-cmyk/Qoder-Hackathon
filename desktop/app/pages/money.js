@@ -96,18 +96,18 @@
           MF.speakBtn(t('money.affordHelp', 'Type the loan details and press Check the cost.'))) +
         filled +
         MF.section(t('money.details', 'Loan details'), form) +
-        MF.section(t('money.yourResult', 'Your result'), '<div id="out"><p class="empty">' + t('money.empty', 'Your result will show here.') + '</p></div>') +
+        MF.section(t('money.yourResult', 'Your result'), '<div id="out"><div class="empty">' + t('money.empty', 'Your result will show here.') + '</div></div>') +
         DISC;
     },
     mount: function (root) {
       var g = function (id) { return root.querySelector('#' + id).value; };
       root.querySelector('#go').onclick = function () {
         var out = root.querySelector('#out');
-        out.innerHTML = '<p class="empty">' + t('money.loading', 'Checking...') + '</p>';
+        out.innerHTML = '<div class="empty">' + t('money.loading', 'Checking...') + '</div>';
         var r;
         try {
           r = MF.loan.analyze({ principal: +g('principal'), upfrontFee: +g('upfrontFee'), rate: +g('rate'), ratePer: g('ratePer'), flat: g('flat') === 'true', months: +g('months'), freq: g('freq'), weeklySales: +g('weeklySales') });
-        } catch (e) { out.innerHTML = '<p class="empty">' + t('money.err', 'Could not check these numbers. Please look at them again.') + '</p>'; return; }
+        } catch (e) { out.innerHTML = '<div class="empty">' + t('money.err', 'Could not check these numbers. Please look at them again.') + '</div>'; return; }
         var txt = speakText(r);
         out.innerHTML = '<div class="result r-' + r.level + '" style="margin-top:0"><h2>' + levelWord(r.level) + '</h2>' +
           ((r.flags || []).length ? '<ul>' + r.flags.map(function (f) { return '<li>' + MF.icon('warn') + ' ' + MF.esc(f) + '</li>'; }).join('') + '</ul>' : '') + '</div>' +
@@ -140,7 +140,7 @@
         '<div class="form-actions"><button class="btn" id="go">' + MF.icon('scale') + ' ' + t('money.compareBtn', 'Show side by side') + '</button></div>';
       return head +
         MF.section(t('money.step1', 'Pick the loans'), pick) +
-        MF.section(t('money.step2', 'Side by side'), '<div id="out"><p class="empty">' + t('money.cmpEmpty', 'Your table will show here.') + '</p></div>') +
+        MF.section(t('money.step2', 'Side by side'), '<div id="out"><div class="empty">' + t('money.cmpEmpty', 'Your table will show here.') + '</div></div>') +
         DISC;
     },
     mount: function (root) {
@@ -174,7 +174,7 @@
         MF.pageHead(t('money.fpT', 'What this really says'), t('money.fpDesc', 'Paste a loan offer. See every term in plain words, and what to ask.'),
           MF.speakBtn(t('money.fpHelp', 'Paste or say the loan offer, then press Check.'))) +
         MF.section(t('money.theOffer', 'The offer'), input) +
-        MF.section(t('money.whatSays', 'The 16 things to know'), '<div id="out"><p class="empty">' + t('money.fpEmpty', 'The 16 things to know will show here.') + '</p></div>') +
+        MF.section(t('money.whatSays', 'The 16 things to know'), '<div id="out"><div class="empty">' + t('money.fpEmpty', 'The 16 things to know will show here.') + '</div></div>') +
         DISC;
     },
     mount: function (root) {
@@ -213,7 +213,7 @@
         MF.pageHead(t('money.scamT', 'Is this real?'), t('money.scamDesc', 'Paste a message about a grant or loan. Your agent checks it for scam signs.'),
           MF.speakBtn(t('money.scamHelp', 'Paste a message about a grant or loan, then press Check.'))) +
         MF.section(t('money.theMsg', 'The message'), input) +
-        MF.section(t('money.yourResult', 'Your result'), '<div id="out"><p class="empty">' + t('money.scamEmpty', 'Your result will show here.') + '</p></div>') +
+        MF.section(t('money.yourResult', 'Your result'), '<div id="out"><div class="empty">' + t('money.scamEmpty', 'Your result will show here.') + '</div></div>') +
         MF.section(t('money.signs', 'Warning signs to look for'), '<ul>' + signs.map(function (s) { return '<li>' + MF.esc(t(s, s)) + '</li>'; }).join('') + '</ul>' +
           '<p class="meta">' + t('money.neverPin', 'A real grant never asks you to pay to receive it. Never share your PIN.') + '</p>', null, 'tint');
     },

@@ -1,0 +1,150 @@
+/* MicroFind memory: notes vault, editor, graph. Scoped to .mem-* classes. Square corners. */
+
+.mem-tabs{margin:0 0 var(--s5,24px)}
+.mem-wrap{container-type:inline-size;width:100%}
+.mem-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0!important;padding:0}
+
+/* ---------- vault: list + reader ---------- */
+.mem-vault{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;align-items:start}
+.mem-vault > .panel{margin:0;min-width:0}
+.mem-side{display:flex;flex-direction:column;gap:14px;padding:16px}
+.mem-search{display:flex;gap:12px;align-items:center}
+.mem-search input{flex:1 1 auto;min-width:0;margin:0}
+.mem-search .mic,.mem-title-row .mic{margin:0!important}
+.mem-side > .btn{margin:0!important}
+.mem-tagfilter{display:flex;flex-wrap:wrap;gap:8px 8px}
+.mem-tagfilter .chip{min-height:36px;padding:0 12px;font-size:var(--t-sm,14px);margin:0}
+.mem-count{font-size:var(--t-xs,13px);opacity:.75;font-weight:600}
+.mem-list{display:flex;flex-direction:column;gap:8px;max-height:640px;overflow:auto;margin:0 -4px;padding:0 4px}
+.mem-group-label{font-size:var(--t-xs,13px);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--faint,#7d8a84);margin:8px 0 0}
+.mem-group-label:first-child{margin-top:0}
+.mem-item{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border:1px solid var(--line,#dfe6e2);background:var(--white,#fff);
+  color:var(--ink,#1f2b26);text-decoration:none;border-radius:0;min-height:52px}
+.mem-item:hover{border-color:var(--green,#1e7a4f);color:var(--ink,#1f2b26)}
+.mem-item.active{border-color:var(--green,#1e7a4f);background:var(--green-soft,#e8f3ec);box-shadow:inset 4px 0 0 var(--green,#1e7a4f)}
+[dir=rtl] .mem-item.active{box-shadow:inset -4px 0 0 var(--green,#1e7a4f)}
+.mem-item-title{display:flex;align-items:center;gap:8px;color:var(--green-dark,#0f3d2a);font-size:var(--t-md,16px)}
+.mem-item-title .icon{width:18px;height:18px;flex:none;color:var(--green,#1e7a4f)}
+.mem-item-title b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mem-snip{font-size:var(--t-sm,14px);color:var(--muted,#5a6762);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mem-item .meta{font-size:var(--t-xs,13px)}
+.mem-empty-list{padding:16px;font-size:var(--t-sm,14px)}
+
+.mem-main{padding:24px 28px}
+.mem-view-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px 24px;padding-bottom:12px;border-bottom:1px solid var(--line,#dfe6e2);margin:0 0 14px}
+.mem-view-head h2{margin:0;display:block;font-size:var(--t-2xl,28px);line-height:1.2;overflow-wrap:anywhere}
+.mem-view-head .actions{margin:0}
+.mem-badges{gap:12px;margin:0 0 12px}
+.mem-chiprow{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.mem-chiprow .chip,.mem-md .chip.mem-tag{min-height:30px;padding:0 10px;font-size:var(--t-sm,14px);margin:0;text-decoration:none;color:var(--green-dark,#0f3d2a)}
+.mem-md .chip.mem-tag{vertical-align:baseline;min-height:26px;padding:0 8px;background:var(--amber-soft,#fdf4e3);border-color:var(--amber-line,#efd29c);color:var(--amber-ink,#3d2700)}
+.mem-chiprow .chip.mem-tag{background:var(--amber-soft,#fdf4e3);border-color:var(--amber-line,#efd29c);color:var(--amber-ink,#3d2700)}
+.mem-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:40px 24px;border:1px dashed var(--line-strong,#c3cfc8);background:var(--bg,#f7f9f8)}
+.mem-empty > .icon{width:40px;height:40px;color:var(--green,#1e7a4f)}
+.mem-empty h2{margin:0}
+.mem-empty .sub{margin:0}
+.mem-empty .actions{margin:4px 0 0}
+
+/* ---------- markdown preview ---------- */
+.mem-md{font-size:var(--t-lg,18px);line-height:1.65;color:var(--ink,#1f2b26);max-width:72ch;overflow-wrap:anywhere}
+.mem-md > :first-child{margin-top:0}
+.mem-md > :last-child{margin-bottom:0}
+.mem-md h1,.mem-md h2,.mem-md h3{display:block;color:var(--green-dark,#0f3d2a);line-height:1.3;margin:24px 0 10px}
+.mem-md h1{font-size:var(--t-2xl,28px)}
+.mem-md h2{font-size:var(--t-xl,22px)}
+.mem-md h3{font-size:var(--t-lg,18px)}
+.mem-md p{margin:0 0 14px}
+.mem-md ul,.mem-md ol{margin:0 0 14px;padding-inline-start:26px}
+.mem-md li{margin:4px 0}
+.mem-md ul.mem-tasks{list-style:none;padding-inline-start:4px}
+.mem-md li.mem-task{display:flex;align-items:flex-start;gap:12px}
+.mem-md li.mem-task input{width:22px;height:22px;margin:4px 0 0;flex:none;cursor:pointer}
+.mem-md li.mem-task.done > span{color:var(--muted,#5a6762);text-decoration:line-through}
+.mem-md strong{font-weight:700;color:var(--green-dark,#0f3d2a)}
+.mem-md code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--bg-deep,#eef3f0);border:1px solid var(--line,#dfe6e2);padding:1px 6px}
+.mem-md pre{background:var(--bg-deep,#eef3f0);border:1px solid var(--line,#dfe6e2);padding:12px 14px;overflow:auto;margin:0 0 14px}
+.mem-md pre code{background:none;border:0;padding:0}
+.mem-md hr{border:0;border-top:1px solid var(--line,#dfe6e2);margin:20px 0}
+.mem-md a.mem-wl{color:var(--blue-dark,#135f91);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.mem-wl.missing{color:var(--muted,#5a6762)!important;text-decoration-style:dashed!important}
+
+/* ---------- backlinks ---------- */
+.mem-backlinks{margin-top:28px;padding-top:16px;border-top:1px solid var(--line,#dfe6e2)}
+.mem-edit-side .mem-backlinks{margin-top:0;padding-top:24px;border-top:1px solid var(--line,#dfe6e2)}
+.mem-backlinks h3{display:flex;align-items:center;gap:8px;margin:0 0 12px}
+.mem-links{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.mem-links li{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--line,#dfe6e2);background:var(--bg,#f7f9f8)}
+.mem-links a{text-decoration:none}
+.mem-links a:hover b{text-decoration:underline}
+.mem-links .meta{font-size:var(--t-sm,14px)}
+
+/* ---------- editor ---------- */
+.mem-editor{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}
+.mem-editor .panel{margin:0}
+.mem-edit-main{display:flex;flex-direction:column;gap:14px;min-width:0}
+.mem-edit-main > *{margin:0!important}
+.mem-edit-main > label{margin:0!important}
+.mem-title-row{display:flex;gap:12px;align-items:center}
+.mem-title-row input{flex:1 1 auto;min-width:0;margin:0!important;font-size:var(--t-xl,22px);font-weight:700;color:var(--green-dark,#0f3d2a);min-height:52px}
+.mem-mode{margin:0}
+.mem-mode .speak,.mem-mode .mic{margin:0!important}
+.mem-textarea{width:100%;min-height:360px;height:52vh;max-height:900px;padding:16px 18px;font-family:var(--font,system-ui,sans-serif);
+  font-size:var(--t-lg,18px);line-height:1.65;resize:vertical;margin:0!important}
+.mem-preview{min-height:360px;padding:16px 18px;border:1px solid var(--line,#dfe6e2);background:var(--white,#fff);max-width:none}
+.mem-hint,.mem-status{margin:0}
+.mem-edit-main > .meta + .meta{border-top:0!important;padding-top:0!important}
+.mem-status{font-weight:600;color:var(--green,#1e7a4f)}
+.mem-edit-side{display:flex;flex-direction:column;gap:16px;min-width:0}
+.mem-edit-side .panel{padding:18px}
+.mem-edit-side .panel > h3:first-child{margin-bottom:12px}
+.mem-edit-side label{margin-top:0}
+.mem-edit-side input{margin:0 0 12px}
+.mem-edit-side .actions{margin:0}
+.mem-toggles{display:flex;flex-direction:column;gap:12px}
+.mem-toggle{width:100%;cursor:pointer;line-height:1.35}
+.mem-toggle small{display:block;font-weight:500;color:var(--muted,#5a6762);font-size:var(--t-sm,14px)}
+.mem-box{width:26px;height:26px;flex:none;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--line-strong,#c3cfc8);background:var(--white,#fff)}
+.mem-box .icon{width:18px;height:18px;color:#fff}
+.mem-toggle.on .mem-box{background:var(--green,#1e7a4f);border-color:var(--green,#1e7a4f)}
+
+/* ---------- graph ---------- */
+.mem-graph-panel{padding:18px 20px}
+.mem-graph-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin:0 0 14px}
+.mem-graph-tools .actions{margin:0}
+.mem-graph-tools .chip{margin:0}
+.mem-minus{display:inline-block;width:14px;height:2px;background:currentColor}
+.mem-graph-box{width:100%;height:560px;border:1px solid var(--line,#dfe6e2);background:
+  radial-gradient(circle at center,rgba(30,122,79,.05) 0,transparent 70%),
+  linear-gradient(var(--bg,#f7f9f8),var(--bg,#f7f9f8));overflow:hidden;margin:0 0 12px}
+svg.mem-graph{display:block;width:100%;height:560px;max-width:none;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+svg.mem-graph.panning{cursor:grabbing}
+.mem-edge{stroke:#9fb3a8;stroke-width:1.5}
+.mem-edge.e-tag{stroke:#e2c48c;stroke-dasharray:4 3}
+.mem-edge.e-fact,.mem-edge.e-profile{stroke:#8fb6d3}
+.mem-node{cursor:pointer}
+.mem-node.t-fact,.mem-node.t-profile{cursor:pointer}
+.mem-node .mem-shape{stroke:#fff;stroke-width:2}
+.mem-node:hover .mem-shape,.mem-node:focus .mem-shape,.mem-node.hl .mem-shape{stroke:var(--ink,#1f2b26);stroke-width:2.5}
+.mem-node:focus{outline:none}
+.mem-label{font-size:12px;font-weight:600;fill:var(--ink,#1f2b26);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.mem-node.t-profile .mem-label{font-size:13px;font-weight:700;fill:var(--green-dark,#0f3d2a)}
+.mem-node.t-tag .mem-label{font-size:11px;fill:var(--amber-ink,#3d2700)}
+.mem-hovering .mem-node:not(.hl){opacity:.2}
+.mem-hovering .mem-edge:not(.hl){opacity:.08}
+.mem-hovering .mem-edge.hl{stroke:var(--green-dark,#0f3d2a);stroke-width:2.5}
+
+.mem-legend ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px 24px}
+.mem-legend li{display:flex;align-items:center;gap:12px;font-size:var(--t-md,16px)}
+.mem-sw{width:22px;height:22px;flex:none;display:block}
+
+/* ---------- narrow windows: stack the columns ---------- */
+@container (max-width: 760px){
+  .mem-vault,.mem-editor{grid-template-columns:1fr}
+  .mem-list{max-height:none}
+}
+@media (max-width: 900px){
+  .mem-vault,.mem-editor{grid-template-columns:1fr}
+  .mem-list{max-height:none}
+  .mem-main{padding:18px}
+  .mem-textarea{height:auto}
+}

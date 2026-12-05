@@ -62,7 +62,7 @@
       var loansChecked = (s.runs || []).filter(function (r) { return r.agent === 'terms'; }).length + (s.loanChecked ? 1 : 0);
       var scamsChecked = (s.runs || []).filter(function (r) { return r.agent === 'trust'; }).length;
       function stat(num, label, href, icon) {
-        return '<a class="card" href="' + href + '">' +
+        return '<a class="card" style="margin:0" href="' + href + '">' +
           '<span class="amt-label">' + MF.icon(icon) + ' ' + esc(label) + '</span>' +
           '<span class="amt" style="font-size:var(--t-2xl)">' + num + '</span></a>';
       }
@@ -76,7 +76,7 @@
         '<a class="btn ghost" href="#/chat">' + MF.icon('chat') + ' ' + esc(t('talkAgent', 'Talk to your agent')) + '</a>';
 
       return '<div class="home">' +
-        pageHead(t('hello', 'Hello') + (name ? ', ' + name : ''), t('home_desc', 'Your agent keeps track of your money search. Start with the step below.'), headActions) +
+        pageHead(t('hello', 'Hello') + (name ? ', ' + name : ''), t('home_desc', 'Here is your next step and what your agent has done.'), headActions) +
         '<div class="next">' + MF.icon(n.icon || 'arrow') +
           '<div><div class="eyebrow">' + esc(t('yourNext', 'Your next step')) + '</div><h2>' + esc(n.title) + '</h2>' +
           (n.text ? '<p>' + esc(n.text) + '</p>' : '') + '</div>' +
@@ -97,15 +97,15 @@
 
   function svgMap() {
     var agents = (MF.AGENTS || []).filter(function (a) { return a.key !== 'orchestrator'; });
-    var cx = 200, cy = 150, R = 115, out = '';
+    var cx = 200, cy = 150, R = 112, out = '';
     agents.forEach(function (a, i) {
       var ang = (i / agents.length) * Math.PI * 2 - Math.PI / 2;
       var x = cx + R * Math.cos(ang), y = cy + R * Math.sin(ang);
       var on = !!latestRun(a.key);
       var col = on ? (a.color || '#2e7d32') : '#bbb';
       out += '<line x1="' + cx + '" y1="' + cy + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="' + col + '" stroke-width="' + (on ? 3 : 1) + '"/>';
-      out += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="24" fill="' + (on ? col : '#f2f2f2') + '" stroke="' + col + '"/>';
-      out += '<text x="' + x.toFixed(1) + '" y="' + (y + 4).toFixed(1) + '" font-size="10" text-anchor="middle" fill="' + (on ? '#fff' : '#555') + '">' + esc(a.name) + '</text>';
+      out += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="33" fill="' + (on ? col : '#f2f2f2') + '" stroke="' + col + '"/>';
+      out += '<text x="' + x.toFixed(1) + '" y="' + (y + 4).toFixed(1) + '" font-size="9.5" text-anchor="middle" fill="' + (on ? '#fff' : '#555') + '">' + esc(a.name) + '</text>';
     });
     out += '<circle cx="' + cx + '" cy="' + cy + '" r="34" fill="#1b5e20"/><text x="' + cx + '" y="' + (cy + 4) + '" font-size="11" text-anchor="middle" fill="#fff">' + esc(t('yourAgent', 'Your agent')) + '</text>';
     return '<svg viewBox="0 0 400 300" width="100%" role="img" aria-label="Workflow map">' + out + '</svg>';
@@ -143,7 +143,7 @@
         '<button type="button" class="btn" id="mf-run">' + MF.icon('agents') + ' ' + esc(t('freshSearch', 'Run a fresh search')) + '</button>';
 
       return '<div class="agents-page">' +
-        pageHead(t('agentsAtWork', 'Agents at work'), t('agents_desc', 'The helpers behind your agent. See what each one did and where the facts came from.'), headActions) +
+        pageHead(t('agentsAtWork', 'Agents at work'), t('agents_desc', 'See what each helper did and where the facts came from.'), headActions) +
         section(t('your_helpers', 'Your helpers'), '<div class="grid">' + cards + '</div>', '', 'plain') +
         '<div class="cols-2">' +
           section(t('workflowMap', 'Workflow map'), '<p class="meta">' + esc(t('map_note', 'Colored circles have done work for you.')) + '</p>' + svgMap()) +
