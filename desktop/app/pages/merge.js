@@ -32,3 +32,37 @@ MF.applyDir = function () {
   document.documentElement.lang = (MF.state && MF.state.lang) || 'en';
 };
 MF.applyDir();
+
+/* Demo data: the app's built-in demo is a San Francisco owner (Maria Lopez,
+   La Palma Taqueria) with the real, verified San Francisco programs in data.js.
+   Any older saved demo state (earlier sample owners or program ids) is moved
+   to it once, so the app never opens with an empty feed. */
+(function () {
+  var DEMO_VERSION = 'sf-real-2026-12-04';
+  try {
+    var st = MF.state || {};
+    if (st.demoVersion === DEMO_VERSION) return;
+    var owner = (MF.SAMPLE_OWNERS || [])[0];
+    if (!owner) return;
+    var ids = {}; (MF.PROGRAMS || []).forEach(function (p) { ids[p.id] = 1; });
+    var keep = function (list) { return (list || []).filter(function (id) { return ids[id]; }); };
+    var p = st.profile || {};
+    var oldDemo = !st.profile || !/united states|^us$/i.test(p.country || '') || !/san francisco/i.test((p.town || '') + ' ' + (p.region || ''));
+    if (oldDemo) {
+      st.user = { name: owner.name, phone: owner.phone || '' };
+      st.profile = JSON.parse(JSON.stringify(owner.profile));
+      st.profile.currency = st.profile.currency || 'USD';
+      st.profileConfirmed = true;
+      st.skippedSetup = false;
+      st.memory = undefined;
+      st.serverOwnerId = undefined;
+    }
+    st.saved = keep(st.saved);
+    st.hiddenPrograms = keep(st.hiddenPrograms);
+    st.drafts = {};
+    st.matchesSeen = false;
+    st.demoVersion = DEMO_VERSION;
+    MF.state = st;
+    if (MF.save) MF.save();
+  } catch (e) { /* never block startup */ }
+})();
