@@ -326,7 +326,7 @@
       '<form class="top-search" data-search="1" role="search"><input type="search" name="q" placeholder="' + MF.esc(MF.t('search_ph', 'Search programs and pages')) + '" aria-label="' + MF.esc(MF.t('search', 'Search')) + '"></form>' +
       '<span class="spacer"></span>' +
       '<div class="top-actions">' +
-      '<a class="chip bell" href="#/notifications" aria-label="' + MF.esc(MF.t('notifications', 'Notifications')) + '" title="' + MF.esc(MF.t('notifications', 'Notifications')) + '">' + MF.icon('bell') + (unread ? '<span class="count">' + unread + '</span>' : '') + '</a>' +
+      '<div class="bell-wrap"><button type="button" class="chip bell" data-bell="1" aria-haspopup="true" aria-expanded="false" aria-label="' + MF.esc(MF.t('notifications', 'Notifications')) + '" title="' + MF.esc(MF.t('notifications', 'Notifications')) + '">' + MF.icon('bell') + (unread ? '<span class="count">' + unread + '</span>' : '') + '</button></div>' +
       '<button type="button" class="chip lang-toggle" data-lang="1" aria-label="' + MF.esc(MF.t('language', 'Language')) + '">' + MF.icon('globe') + '<span class="label">' + String(MF.state.lang || 'en').toUpperCase() + '</span></button>' +
       '<button type="button" class="chip speak" data-speak="page">' + MF.icon('speaker') + '<span class="label">' + MF.esc(MF.t('read_aloud', 'Read aloud')) + '</span></button>' +
       '</div></header>' +

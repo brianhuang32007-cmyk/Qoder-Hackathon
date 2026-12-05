@@ -40,3 +40,24 @@ h1 > .speak,h2 > .speak,h1 > .btn,h2 > .btn{margin-left:0 !important;font-size:1
 .panel > input:not([type=checkbox]):not([type=radio]) + .mic{margin-left:0}
 .choices > input{flex:1 1 220px;margin:0}
 .profile-tabs{margin:0 0 24px;padding-bottom:16px;border-bottom:1px solid var(--line,#dfe6e2)}
+
+/* Notification dropdown under the bell */
+.bell-wrap{position:relative;display:inline-flex;-webkit-app-region:no-drag}
+.notif-panel{position:absolute;right:0;top:calc(100% + 10px);width:400px;max-width:calc(100vw - 40px);max-height:70vh;overflow:auto;
+  background:var(--white,#fff);border:1px solid var(--line-strong,#c8d3cd);box-shadow:0 14px 40px rgba(15,61,42,.18);z-index:60;text-align:left;-webkit-app-region:no-drag}
+.notif-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line,#dfe6e2);color:var(--green-dark,#0f3d2a)}
+.notif-unread{font-size:.8em;font-weight:700;color:var(--red,#b83227)}
+.notif-list{list-style:none;margin:0;padding:0}
+.notif-item{display:flex;align-items:flex-start;gap:12px;width:100%;padding:12px 16px;background:none;border:0;border-bottom:1px solid var(--line,#dfe6e2);text-align:left;cursor:pointer;font:inherit;color:var(--ink,#1f2b26);min-height:56px}
+.notif-item:hover,.notif-item:focus-visible{background:var(--bg,#f7f9f8)}
+.notif-item.unread{background:var(--green-soft,#e8f3ec)}
+.notif-item.unread:hover{background:#dcefe3}
+.notif-dot{width:8px;height:8px;margin-top:7px;flex:none;background:transparent}
+.notif-item.unread .notif-dot{background:var(--green,#1e7a4f)}
+.notif-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.notif-title{font-weight:700;font-size:.92em;line-height:1.3}
+.notif-sub{font-size:.84em;color:var(--muted,#5a6762);line-height:1.35}
+.notif-when{flex:none;font-size:.78em;color:var(--muted,#5a6762);white-space:nowrap;margin-top:2px}
+.notif-empty{padding:24px 16px;margin:0;color:var(--muted,#5a6762);font-size:.92em}
+.notif-foot{padding:12px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.notif-foot .btn{min-height:40px;padding:8px 16px;margin:0}

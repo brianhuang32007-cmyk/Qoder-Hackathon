@@ -160,6 +160,8 @@
     if (read.length > 500) read = read.slice(-500);
     MF.set({ notifRead: read });
   }
+  MF.notifications = buildNotifs;
+  MF.markNotifRead = markRead;
   MF.page('/notifications', {
     title: 'Notifications', nav: true, auth: true,
     render: function () {

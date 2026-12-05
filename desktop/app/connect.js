@@ -165,6 +165,8 @@
     if (route() !== '/agents') return;
     var main = root();
     if (!main || main === document.body) return;
+    // The rebuilt Agent system page (pages/agents.js) has its own settings and history.
+    if (main.querySelector('[data-agents-v2]')) return;
     var box = main.querySelector('#mf-connect-agents');
     // If the page already shows its own Autoruns panel, only add the runs list.
     var pageHasAutorun = !!Array.prototype.some.call(main.querySelectorAll('#autorun'), function (el) { return !box || !box.contains(el); });
