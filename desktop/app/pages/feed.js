@@ -20,19 +20,27 @@
   // Generic search words chosen from the program text, so photos fit the program.
   function keywordsFor(p) {
     var s = ((p.name || '') + ' ' + (p.story || '') + ' ' + (p.provider || '')).toLowerCase();
+    if (/vandal|graffiti|broken window/.test(s)) return 'graffiti storefront San Francisco';
+    if (/accessib|ada\b|barrier|disab/.test(s)) return 'wheelchair accessible entrance ramp building';
+    if (/disaster|fire|accident/.test(s)) return 'storefront fire damage repair';
+    if (/energy|green|solar|efficien|electric/.test(s)) return 'rooftop solar panels San Francisco';
+    if (/family leave|paid family|parental/.test(s)) return 'family owned shop owner';
+    if (/hero|veteran|first responder|military/.test(s)) return 'veteran small business owner';
+    if (/downtown|vibran/.test(s)) return 'Downtown San Francisco Market Street shops';
     if (/food truck|truck|taqueria|mobile food/.test(s)) return 'San Francisco food truck';
-    if (/kitchen|fridge|refrigerat|restaurant|cafe|bakery|food/.test(s)) return 'San Francisco restaurant kitchen';
-    if (/tailor|sew|alteration|cloth|garment/.test(s)) return 'tailor sewing';
-    if (/bike|bicycle|cycle/.test(s)) return 'bicycle repair shop';
-    if (/repair|mechanic|phone|tools/.test(s)) return 'bicycle repair shop';
+    if (/kitchen|restaurant|cafe|bakery|food/.test(s)) return 'San Francisco restaurant kitchen';
+    if (/tailor|sew|alteration|garment/.test(s)) return 'tailor sewing machine shop';
+    if (/bike|bicycle/.test(s)) return 'bicycle repair shop';
+    if (/women|woman|amber|female/.test(s)) return 'woman shop owner storefront';
+    if (/latino|adelante|mission|hispanic/.test(s)) return 'Mission District San Francisco storefront';
     if (/chinatown|legacy|heritage/.test(s)) return 'San Francisco Chinatown shop';
-    if (/storefront|facade|corridor|mission|neighborhood|retail|shop/.test(s)) return 'Mission District San Francisco storefront';
-    if (/farmers market|market|produce/.test(s)) return 'farmers market San Francisco';
-    if (/youth|young|challenge|competition|prize|pitch/.test(s)) return 'San Francisco small business street';
-    if (/women|woman|founder/.test(s)) return 'Mission District San Francisco storefront';
-    if (/lending circle|savings|circle|cooperative/.test(s)) return 'San Francisco Chinatown shop';
+    if (/crowd|kiva/.test(s) || p.type === 'crowdfunded_loan') return 'San Francisco small business owner shop';
+    if (/fellowship|growth|nase/.test(s)) return 'small business owner shop counter';
+    if (p.type === 'competition') return 'entrepreneurs pitch competition';
+    if (p.type === 'microloan' || /loan|guarantee|capital|calcap/.test(s)) return 'San Francisco neighborhood storefronts';
     return 'San Francisco small business street';
   }
+
   function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h); }
   function stripTags(html) { var d = document.createElement('div'); d.innerHTML = html || ''; return (d.textContent || '').trim().slice(0, 60); }
 
@@ -159,7 +167,7 @@
         '<a class="btn ghost" href="#/review/' + esc(p.id) + '">' + MF.icon('scale') + ' ' + esc(t('review_terms', 'Review terms')) + '</a>' +
         '';
     return '<li class="feed-row">' +
-      '<div class="feed-media"><a class="feed-photo feed-art ' + ty[2] + '" href="#/program/' + esc(p.id) + '" aria-label="' + esc(p.name) + '">' + (MF.programArt ? MF.programArt(p) : MF.icon('leaf')) + '</a></div>' +
+      '<div class="feed-media"><a class="feed-photo feed-art ' + ty[2] + '" href="#/program/' + esc(p.id) + '" data-photo-for="' + esc(p.id) + '" aria-label="' + esc(p.name) + '">' + (MF.programArt ? MF.programArt(p) : MF.icon('leaf')) + '</a><p class="feed-credit"></p></div>' +
       '<div class="feed-body">' +
         '<div class="feed-meta"><span class="feed-type ' + ty[2] + '">' + esc(ty[0]) + ' <span>(' + esc(ty[1]) + ')</span></span>' +
           (due ? '<span>' + MF.icon('bell') + ' ' + esc(due) + '</span>' : '') + '<span>' + esc(place) + '</span>' + (MF.sourceBadge ? MF.sourceBadge(p) : (p.sample ? '<span class="badge sample">' + esc(t('sample', 'Sample')) + '</span>' : '')) + '</div>' +
@@ -215,7 +223,7 @@
         '<select id="feed-sort" aria-label="Sort by">' + SORTS.map(function (s) { return '<option value="' + s[0] + '"' + (ui.sort === s[0] ? ' selected' : '') + '>' + esc(t('sort_' + s[0], s[1])) + '</option>'; }).join('') + '</select>' +
       '</div>' + chipHtml +
       (results.length ? '<ul class="feed-list">' + results.map(card).join('') + '</ul>' : empty) +
-      '<p class="disclaimer">' + esc(t('feed_disclaimer_real', 'Real programs found and checked by your agent on 2026-12-04. Always confirm details on the official site before applying. MicroFind compares options; it is not financial advice.')) + ' ' + esc(t('feed_photos', 'Photos are from Wikimedia Commons.')) + '</p>' +
+      '<p class="disclaimer">' + esc(t('feed_disclaimer_real', 'Real programs found and checked by your agent on 2026-12-04. Photos: Wikimedia Commons. Always confirm details on the official site before applying. MicroFind compares options; it is not financial advice.')) + ' ' + esc(t('feed_photos', 'Photos are from Wikimedia Commons.')) + '</p>' +
       '</div></div>' +
       (lastHidden ? '<div class="toast feed-toast" role="status">' + esc(t('removed', 'Removed. You will see it under Not for me.')) + ' <button type="button" class="btn ghost" data-feed-undo="1">' + esc(t('undo', 'Undo')) + '</button></div>' : '') +
       '</section>';
@@ -224,6 +232,7 @@
   function rerender() { var y = window.scrollY; if (MF.render) MF.render(); window.scrollTo(0, y); }
 
   function mount(root) {
+    loadPhotos(root);
     S().matchesSeen || (MF.state.matchesSeen = true, MF.save && MF.save());
     var q = root.querySelector('#feed-q'), timer = null;
     if (q) q.addEventListener('input', function () {
