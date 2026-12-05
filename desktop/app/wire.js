@@ -20,7 +20,11 @@
     var local = localMatch ? localMatch(profile) : [];
     if (W.serverMatches && W.matchKey === profileKey(profile)) {
       var conv = W.serverMatches.map(MF.api.toLocalMatch).filter(Boolean).filter(function (m) { return !MF.breaksLimit || !MF.breaksLimit(m); });
-      if (conv.length || !local.length) return conv;
+      if (conv.length || !local.length) {
+        // Server results first, then anything matched on this device the server has not loaded yet.
+        var seen = {}; conv.forEach(function (m) { seen[m.program.id] = 1; });
+        return conv.concat(local.filter(function (m) { return m && m.program && !seen[m.program.id]; }));
+      }
     }
     return local;
   };
