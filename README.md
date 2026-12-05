@@ -1,6 +1,8 @@
 # Global Funding Finder (working title)
 
-A multi-agent AI system, with a dashboard for watching the agents work, that helps small business owners in developing and emerging economies find and apply for funding they actually qualify for: grants, microfinance loans, and crowdfunded loans such as those on Kiva.
+A personal AI agent for each small business owner in developing and emerging economies. It works for that one person: it learns their business, finds funding they actually qualify for (grants, microfinance loans, and crowdfunded loans such as those on Kiva), checks offers and fine print, prepares applications, and keeps watch for them. A team of specialist agents works behind it, and the owner can watch them work.
+
+The agent belongs to the person, not to an organization. Many owners are part of a family business, cooperative, savings group, or market association, but the agent serves them individually. NGOs, lenders, and cooperatives are places the agent deals with on the owner's behalf. They are not users of the product, and they never see the owner's data without the owner's yes.
 
 **Status:** design stage. No code yet.
 
@@ -18,7 +20,7 @@ The money is not the missing piece. The connection is.
 
 ## What it does
 
-A team of AI agents that does the searching, checking, and paperwork alongside the owner:
+The owner talks to one personal agent, in their own language. It remembers them, checks in when something matters, and never decides for them. Behind it, specialist agents do the searching, checking, and paperwork:
 
 1. Interviews the owner in their own language, by text or voice, to build a business profile.
 2. Keeps a current, verified database of funding programs.
@@ -38,7 +40,9 @@ One orchestrator and eight worker agents (Profile, Scout, Trust, Matching, Terms
 
 Eligibility checks and all loan math run in ordinary code. The AI models handle conversation, translation, and reading documents.
 
-The web app has three views: **Owner** (phone-first, voice-friendly, one next step at a time), **Advisor** (NGO staff helping many owners), and **Operator** (agent status, run timeline, review queue).
+The web app has one user, the owner: phone-first, voice-friendly, one next step at a time, with an "Agents at work" screen that shows what their agent is doing. A separate internal **operator console** (agent status, run timeline, review queue) is for the builder, not for owners or organizations.
+
+No provider can pay for a higher rank, and nothing about the owner is shared without their yes.
 
 ## First version
 

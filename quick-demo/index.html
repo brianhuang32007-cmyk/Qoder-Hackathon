@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global Funding Finder - Quick Demo</title>
+<style>
+  :root{--green:#1f8a5b;--green-dark:#146343;--warm:#e8913a;--ink:#1d2a24;--muted:#5c6b64;--line:#e3e8e5;--bg:#f7f9f8;--loan:#2f5fb3;--grant:#1f8a5b;--comp:#8a4fb3;--red:#c0392b;--yellow:#b7860b}
+  *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+  header{background:#fff;border-bottom:1px solid var(--line);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}
+  .brand{font-weight:800;color:var(--green-dark);font-size:20px}.demo{background:var(--warm);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px}
+  .lang button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;min-height:40px;cursor:pointer;font-size:14px}.lang button.on{background:var(--green);color:#fff;border-color:var(--green)}
+  .hero{background:linear-gradient(135deg,var(--green-dark),var(--green));color:#fff;padding:36px 20px}
+  .hero h1{margin:0 0 8px;font-size:28px;max-width:640px}.hero p{margin:0;opacity:.92;max-width:640px;font-size:16px}
+  main{max-width:1080px;margin:0 auto;padding:20px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:20px}
+  .panel h2{margin:0 0 4px;font-size:20px}.sub{color:var(--muted);margin:0 0 16px;font-size:14px}
+  .owners{display:flex;gap:10px;flex-wrap:wrap}.owner{border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px 16px;cursor:pointer;text-align:left;min-height:48px;font-size:15px}
+  .owner.on{border-color:var(--green);background:#eef7f2}.owner small{display:block;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+  .art{height:90px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;letter-spacing:.06em;color:#fff}
+  .body{padding:14px 16px;flex:1;display:flex;flex-direction:column;gap:8px}
+  .badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;color:#fff;width:max-content}
+  .title{font-weight:700;font-size:16px}.reason{font-size:14px;color:var(--ink);background:#f3f7f5;border-radius:10px;padding:8px 10px}
+  .meta{font-size:12px;color:var(--muted)}.amt{font-size:18px;font-weight:800}
+  .bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.bar>i{display:block;height:100%;background:var(--green)}
+  .btn{border:0;background:var(--green);color:#fff;font-weight:700;border-radius:99px;padding:12px 18px;min-height:48px;cursor:pointer;font-size:15px}
+  .btn.ghost{background:#fff;color:var(--green-dark);border:2px solid var(--green)}
+  .status{font-size:13px;font-weight:700}.q{color:var(--green-dark)}.l{color:var(--yellow)}
+  .check{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.check{grid-template-columns:1fr}}
+  label{font-size:14px;font-weight:600;display:block;margin-bottom:4px}input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px;min-height:48px}
+  .result{margin-top:16px;border-radius:14px;padding:16px;border:2px solid}.result h3{margin:0 0 8px}
+  .r-green{border-color:var(--green);background:#eef7f2}.r-yellow{border-color:var(--yellow);background:#fdf7e6}.r-red{border-color:var(--red);background:#fbecea}
+  table{width:100%;border-collapse:collapse;font-size:15px}td{padding:6px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-weight:700}
+  textarea{width:100%;min-height:90px;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:15px}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:24px}
+  .speak{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;cursor:pointer;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <div><span class="brand">Global Funding Finder</span> <span class="demo" data-t="demo">DEMO</span></div>
+  <div class="lang"><button id="en" class="on">English</button> <button id="sw">Kiswahili</button></div>
+</header>
+
+<section class="hero">
+  <h1 data-t="heroTitle">Find funding you actually qualify for.</h1>
+  <p data-t="heroSub">Grants, small loans, and crowdfunded loans, checked against your business, explained in plain words, with the real cost shown before you sign.</p>
+</section>
+
+<main>
+  <div class="panel">
+    <h2 data-t="pickOwner">1. Try a sample owner</h2>
+    <p class="sub" data-t="pickOwnerSub">Each is a made-up example profile.</p>
+    <div class="owners" id="owners"></div>
+  </div>
+
+  <div class="panel">
+    <h2 data-t="matches">2. Money you can get</h2>
+    <p class="sub" data-t="matchesSub">Sample programs only, not real offers. Grants first, then lowest-cost loans. Every reason points to the program's rule.</p>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <div class="panel" id="checkPanel">
+    <h2 data-t="afford">3. Can I afford it?</h2>
+    <p class="sub" data-t="affordSub">All math is done in code. This compares, it does not recommend. Not financial advice.</p>
+    <div class="check">
+      <div><label data-t="borrow">Amount borrowed (KES)</label><input id="p" type="number" value="40000"></div>
+      <div><label data-t="fee">Fee taken at the start (KES)</label><input id="f" type="number" value="2000"></div>
+      <div><label data-t="rate">Interest rate quoted</label><input id="r" type="number" value="2" step="0.1"></div>
+      <div><label data-t="per">Quoted per</label><select id="per"><option value="12">month (flat)</option><option value="1">year (flat)</option><option value="52">week (flat)</option></select></div>
+      <div><label data-t="months">Length (months)</label><input id="n" type="number" value="6"></div>
+      <div><label data-t="sales">Your weekly sales (KES)</label><input id="s" type="number" value="12000"></div>
+    </div>
+    <div style="margin-top:14px"><button class="btn" id="calc" data-t="check">Check the cost</button></div>
+    <div id="out"></div>
+  </div>
+
+  <div class="panel">
+    <h2 data-t="scam">4. Is this real?</h2>
+    <p class="sub" data-t="scamSub">Paste a message you received.</p>
+    <textarea id="msg">Congratulations! You have won a KES 200,000 business grant. Send KES 1,500 processing fee by M-Pesa to release your funds today.</textarea>
+    <div style="margin-top:10px"><button class="btn" id="scan" data-t="checkMsg">Check this message</button></div>
+    <div id="scanOut"></div>
+  </div>
+</main>
+<footer data-t="foot">Demo with sample data. Compares options; not financial advice. The tool never submits applications or accepts loans for you.</footer>
+
+<script>
+const SW = {demo:"MAJARIBIO",heroTitle:"Pata ufadhili unaostahili.",heroSub:"Ruzuku, mikopo midogo, na mikopo ya watu wengi, imekaguliwa dhidi ya biashara yako, imeelezwa kwa maneno rahisi.",pickOwner:"1. Jaribu mfanyabiashara wa mfano",pickOwnerSub:"Kila mmoja ni mfano wa kubuni.",matches:"2. Pesa unazoweza kupata",matchesSub:"Programu za mfano tu, si ofa halisi.",afford:"3. Je, ninaweza kumudu?",affordSub:"Hesabu zote zinafanywa na programu. Hii ni kulinganisha, si ushauri wa kifedha.",borrow:"Kiasi cha mkopo (KES)",fee:"Ada ya mwanzo (KES)",rate:"Riba iliyotajwa",per:"Kwa kila",months:"Muda (miezi)",sales:"Mauzo yako ya wiki (KES)",check:"Kagua gharama",scam:"4. Je, hii ni kweli?",scamSub:"Bandika ujumbe uliopokea.",checkMsg:"Kagua ujumbe huu",foot:"Majaribio na data ya mfano. Si ushauri wa kifedha."};
+const EN = {}; document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.textContent);
+let lang='en';
+function setLang(l){lang=l;document.getElementById('en').classList.toggle('on',l==='en');document.getElementById('sw').classList.toggle('on',l==='sw');document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=(l==='sw'?SW:EN)[e.dataset.t]||EN[e.dataset.t]});render();}
+document.getElementById('en').onclick=()=>setLang('en');document.getElementById('sw').onclick=()=>setLang('sw');
+
+const OWNERS=[
+ {id:'a',name:'Amina',desc:'Vegetable seller, western Kenya, 6 years, not registered',years:6,registered:false,need:40000,woman:true,sector:'food'},
+ {id:'b',name:'Joseph',desc:'Kiosk owner, Nairobi, 1 year, registered',years:1,registered:true,need:150000,woman:false,sector:'retail'},
+ {id:'c',name:'Grace',desc:'Fish seller, Kisumu, 3 years, unsure if registered',years:3,registered:null,need:25000,woman:true,sector:'food'}];
+const TYPES={grant:['GRANT','var(--grant)','Money you do not pay back'],microloan:['MICROLOAN','var(--loan)','Money you must pay back'],crowd:['CROWDFUNDED LOAN','var(--loan)','Money you must pay back'],comp:['COMPETITION','var(--comp)','Prize you compete for']};
+const PROGRAMS=[
+ {name:'Sample Women Traders Grant',type:'grant',max:50000,apr:0,rule:'Women-owned food businesses, 2+ years, any registration status',ok:o=>o.woman&&o.sector==='food'&&o.years>=2,verified:'2026-11-28',funded:72},
+ {name:'Sample Market Starter Grant',type:'grant',max:20000,apr:0,rule:'Businesses under 2 years old, registered',ok:o=>o.years<2&&o.registered===true,verified:'2026-11-20',funded:40},
+ {name:'Sample Crowd Loan via Sample Field Partner',type:'crowd',max:80000,apr:0,rule:'Informal businesses OK, 1+ year operating, amount under KES 80,000',ok:o=>o.years>=1&&o.need<=80000,verified:'2026-11-30',funded:55},
+ {name:'Sample Cooperative Microloan',type:'microloan',max:200000,apr:28,rule:'Registered businesses, 1+ year',ok:o=>o.registered!==false&&o.years>=1,verified:'2026-11-25',funded:0},
+ {name:'Sample Youth Business Challenge',type:'comp',max:100000,apr:0,rule:'Retail businesses with a growth plan',ok:o=>o.sector==='retail',verified:'2026-11-15',funded:0}];
+let cur=OWNERS[0];
+function render(){
+ document.getElementById('owners').innerHTML=OWNERS.map(o=>`<button class="owner ${o===cur?'on':''}" onclick="pick('${o.id}')"><b>${o.name}</b><small>${o.desc}</small></button>`).join('');
+ const order={grant:0,crowd:1,microloan:2,comp:3};
+ const res=PROGRAMS.map(p=>{let st=p.ok(cur)?'q':'no';if(st==='no'&&cur.registered===null&&p.ok({...cur,registered:true}))st='l';return{...p,st}}).filter(p=>p.st!=='no').sort((a,b)=>order[a.type]-order[b.type]||a.apr-b.apr);
+ document.getElementById('grid').innerHTML=res.length?res.map(p=>{const t=TYPES[p.type];return `<div class="card"><div class="art" style="background:${t[1]}">${t[0]}</div><div class="body">
+ <span class="badge" style="background:${t[1]}">${t[0]}</span><div class="title">${p.name}</div>
+ <div class="meta">${t[2]} &middot; SAMPLE</div><div class="amt">Up to KES ${p.max.toLocaleString()}</div>
+ <div class="status ${p.st}">${p.st==='q'?'&#10003; You qualify':'? Likely qualify (one fact uncertain)'}</div>
+ <div class="reason">Because: "${p.rule}"</div>
+ ${p.funded?`<div class="bar"><i style="width:${p.funded}%"></i></div><div class="meta">${p.funded}% of this round funded</div>`:''}
+ <div class="meta">&#10003; Verified &middot; Last checked ${p.verified} &middot; <a href="#">source rule</a></div>
+ ${p.type!=='grant'&&p.type!=='comp'?`<button class="btn ghost" onclick="document.getElementById('checkPanel').scrollIntoView({behavior:'smooth'})">Check the cost</button>`:''}</div></div>`}).join(''):'<p>No matches yet. Tell us your town to find some.</p>';
+}
+function pick(id){cur=OWNERS.find(o=>o.id===id);document.getElementById('p').value=cur.need;render();}
+
+// Loan math in code: flat interest -> effective APR via IRR on monthly schedule
+function irrMonthly(cashIn,pay,n){let lo=0,hi=1;for(let k=0;k<200;k++){const m=(lo+hi)/2;let pv=0;for(let i=1;i<=n;i++)pv+=pay/Math.pow(1+m,i);pv>cashIn?lo=m:hi=m}return(lo+hi)/2}
+document.getElementById('calc').onclick=()=>{
+ const P=+p.value,F=+f.value,r=+document.getElementById('r').value/100,per=+document.getElementById('per').value,n=+document.getElementById('n').value,S=+s.value;
+ const yearlyFlat=r*per,interest=P*yearlyFlat*(n/12),total=P+interest,inHand=P-F,pay=total/n,extra=total-inHand;
+ const apr=(Math.pow(1+irrMonthly(inHand,pay,n),12)-1)*100,weekly=pay*12/52,share=weekly/S*100;
+ const lvl=share<=20?['green','&#10003; Looks manageable','r-green']:share<=35?['yellow','! Tight: check carefully','r-yellow']:['red','&#10007; Likely too much for your sales','r-red'];
+ const qs=[];if(F>0)qs.push('How much money will I actually receive on the first day?');qs.push('Is the interest counted on the full amount or only on what I still owe?','What is the penalty if I pay late, and when does it start?','Can I pay early without a charge?');
+ document.getElementById('out').innerHTML=`<div class="result ${lvl[2]}"><h3>${lvl[1]}</h3><table>
+ <tr><td>Money in your hand</td><td>KES ${Math.round(inHand).toLocaleString()}</td></tr>
+ <tr><td>Total you pay back</td><td>KES ${Math.round(total).toLocaleString()}</td></tr>
+ <tr><td>Extra cost of borrowing</td><td>KES ${Math.round(extra).toLocaleString()}</td></tr>
+ <tr><td>Quoted rate (flat)</td><td>${(yearlyFlat*100).toFixed(1)}% a year</td></tr>
+ <tr><td>Real yearly cost (APR)</td><td>${apr.toFixed(1)}%</td></tr>
+ <tr><td>Monthly payment</td><td>KES ${Math.round(pay).toLocaleString()}</td></tr>
+ <tr><td>Share of your weekly sales</td><td>${share.toFixed(0)}%</td></tr></table>
+ ${F>0?'<p><b>Trap flag:</b> a fee is taken before the money arrives.</p>':''}<p><b>Flat rate:</b> the quoted rate looks smaller than the real cost.</p>
+ <p><b>Ask before you sign:</b></p><ul>${qs.map(q=>`<li>${q}</li>`).join('')}</ul>
+ <button class="speak" onclick="speechSynthesis.speak(new SpeechSynthesisUtterance(document.querySelector('#out h3').textContent))">Listen</button></div>`;
+};
+document.getElementById('scan').onclick=()=>{
+ const t=msg.value.toLowerCase(),flags=[];
+ if(/(fee|pay|send).{0,40}(release|processing|unlock)|processing fee|release (your )?funds/.test(t))flags.push('Asks for a payment to receive a grant. Real grants never charge to release money.');
+ if(/won|congratulations|winner/.test(t))flags.push('Says you "won" something you did not apply for.');
+ if(/guarantee|100%|today only|urgent|today/.test(t))flags.push('Pressure to act fast.');
+ if(/pin|password|login/.test(t))flags.push('Asks for your PIN or login.');
+ const bad=flags.length>0;
+ document.getElementById('scanOut').innerHTML=`<div class="result ${bad?'r-red':'r-yellow'}"><h3>${bad?'&#10007; Suspicious: do not pay':'? Unverified: check with a trusted advisor'}</h3>${bad?'<ul>'+flags.map(x=>`<li>${x}</li>`).join('')+'</ul>':'<p>No known scam signs found, but we could not verify the sender.</p>'}</div>`;
+};
+render();
+</script>
+</body>
+</html>

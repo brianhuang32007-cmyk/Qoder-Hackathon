@@ -1,0 +1,8 @@
+Loan amount: KES 20,000.
+Interest: 18% per year on a reducing balance.
+Processing fee of KES 500 paid at signing.
+Repayment: 12 monthly payments over 12 months.
+Late payment: KES 200 for each late payment, up to a maximum of KES 1,000.
+Early repayment is allowed with no charge.
+The interest rate is fixed for the whole loan.
+Complaints can be made to the Central Bank of Kenya.

@@ -16,13 +16,57 @@ answering. Treat it as the current plan unless I tell you I am changing it.
 Name: Global Funding Finder (working title)
 
 One-sentence description:
-A multi-agent AI system, with a dashboard for watching the agents work, that
-helps small business owners in developing and emerging economies find and
-apply for funding they actually qualify for: grants, microfinance loans, and
-crowdfunded loans such as those on Kiva.
+A personal AI agent for each small business owner in developing and
+emerging economies. It works for that one person: it learns their business,
+finds funding they actually qualify for (grants, microfinance loans, and
+crowdfunded loans such as those on Kiva), checks offers and fine print,
+prepares applications, and keeps watch for them. A team of specialist
+agents works behind it, and the owner can watch them work.
+
+Hackathon track: personal agent. The agent belongs to the individual
+person, not to an organization. Many owners belong to organizations (a
+family business, a cooperative, a savings group, a market association),
+but the agent serves the person. NGOs, lenders, cooperatives, and
+government offices are places the agent deals with on the owner's behalf.
+They are not users of the product.
 
 Status: design stage. Nothing is built yet unless I say so.
 </project_summary>
+
+
+<personal_agent>
+What makes this a personal agent, not a platform for organizations.
+
+  - It belongs to one person. The owner's data is theirs. Nothing is shared
+    with a lender, NGO, cooperative, or anyone else unless the owner says
+    yes to that one share, and they can take it back.
+  - It remembers. Profile, goals, programs looked at, offers checked,
+    documents, sales records, language and voice settings. The owner never
+    has to say the same thing twice.
+  - It is one face. The owner talks to one agent in one conversation. The
+    specialist agents behind it are visible in "Agents at work", but the
+    owner never has to manage them.
+  - It acts on its own, within limits. It watches for new programs,
+    deadlines, and repayment dates, and checks in when something matters.
+  - It speaks for the owner but never decides for them. It drafts, prepares
+    questions, and finds the right office. The owner decides and submits.
+  - It understands the owner's groups. Some funding reaches people only
+    through a cooperative, savings group, or association, and group loans
+    carry shared responsibility. The agent knows which groups the owner
+    belongs to and explains what that means for them.
+  - It is loyal to the owner. No lender, program, or partner can pay to be
+    ranked higher or shown first.
+
+What the agent may do
+  - On its own: search and match programs, check any offer the owner
+    sends, re-run matching when the profile changes or new programs
+    arrive, send reminders on the channel the owner chose.
+  - Only after asking: share any of the owner's information with anyone,
+    keep photos of documents, prepare a message for the owner to send to a
+    lender or office.
+  - Never: submit an application, accept or sign a loan, pay anything, or
+    make a choice for the owner.
+</personal_agent>
 
 
 <mission>
@@ -207,7 +251,8 @@ What this means for the design
 
 <features>
 First version
-  1. WhatsApp chat as the front door.
+  1. One personal agent per owner, with WhatsApp chat as the front door.
+     It remembers the owner, so they never repeat themselves.
   2. Voice notes and local languages.
   3. Funding match with a plain reason, labeled grant or loan.
   4. "Can I afford it?" loan check.
@@ -223,12 +268,16 @@ Second version
   8. Sales log by chat, with a monthly summary for lenders.
   9. Options that are not loans: savings groups, supplier credit, grants.
   10. Deadline and repayment reminders.
-  11. Advisor mode for NGO staff helping many owners.
+  11. Group-aware help: programs that reach owners through their
+      cooperative, savings group, or association, with plain notes on
+      shared responsibility.
 
 Deliberately left out
   - A native mobile app.
   - Credit scoring, or lending money directly.
   - Submitting applications automatically.
+  - Accounts or dashboards for organizations. The product has no lender,
+    NGO, or cooperative users.
 
 Keeping it cheap
   - Check eligibility with ordinary code against the program database.
@@ -237,19 +286,29 @@ Keeping it cheap
     stronger model only for reading new program rules.
   - The Scout Agent researches each country on a schedule for everyone,
     not once per owner.
-  - Work through NGOs that already serve these owners.
+  - Let NGOs, cooperatives, and savings groups share the link with their
+    members. They help people find the agent. They do not run it and do
+    not see members' data.
   - Check current WhatsApp business messaging fees per country before
     budgeting. I have not confirmed them.
 </features>
 
 
 <users>
-  - Owner: a small business owner, often using a low-cost phone on a slow
-    connection, possibly with limited reading ability or limited English.
-  - Advisor: a staff member at an NGO or microfinance partner who helps
-    several owners at once. Optional, but likely an important early user.
-  - Operator: me. I watch the agents through the dashboard, review their
-    output, and correct mistakes.
+The product has one kind of user: the owner.
+  - Owner: the one person a personal agent works for. A small business
+    owner, often using a low-cost phone on a slow connection, possibly with
+    limited reading ability or limited English. They may work alone, in a
+    family business, or as a member of a cooperative, savings group, or
+    market association.
+
+Not users of the product
+  - Organizations (NGOs, lenders, microfinance institutions, cooperatives,
+    government offices). The agent finds them, explains them, and helps
+    the owner contact them. They get no accounts and no view of owners.
+  - Operator: me, the builder. I use an internal console to approve new
+    programs, watch agent runs, and correct mistakes. It is a tool for
+    running the system, not part of the owner's product.
 </users>
 
 
@@ -268,6 +327,9 @@ Use these terms exactly as defined here.
 
 
 <agent_system>
+The owner sees one personal agent and talks to it in one conversation.
+Behind it is the structure below.
+
 Structure: one orchestrator and eight worker agents. Each worker has one
 job, its own system prompt, its own tools, and a fixed input and output.
 Workers never talk to each other directly. They read and write shared
@@ -291,8 +353,14 @@ Output: BusinessProfile record.
 Collects: country, region, town; type of business; how long it has
 operated; whether it is formally registered; rough monthly sales in local
 currency; number of workers; amount needed and what for; access to a bank
-account or mobile money; languages spoken.
+account or mobile money; languages spoken; groups the owner belongs to
+(cooperative, savings group, market association) and whether they borrow
+through them; what the owner wants to achieve.
 Rules:
+  - The Profile Agent is the voice of the personal agent in chat. Results
+    from the other agents reach the owner in the same voice.
+  - Remember everything the owner has said. Never ask again for a fact
+    already known; confirm it instead if it may have changed.
   - Speak the owner's language. One short question at a time.
   - Accept rough answers and "I don't know". Mark those fields uncertain.
   - Never require formal registration or documents to continue. Many
@@ -354,6 +422,10 @@ Rules:
     because you run a farm in western Kenya and need under $1,000."
   - Link each reason to the saved rule text.
   - Rank: grants first, then lowest-cost loans, then by fit and deadline.
+    Never rank by anything a provider pays for.
+  - If a program is open only through a group (cooperative, savings group,
+    or association), say so, and say whether the owner already belongs to
+    one.
   - If one missing fact would change a result, send a follow-up question
     through the Profile Agent.
 </agent>
@@ -412,8 +484,8 @@ be a specific fact with a number, or the words "Not stated".
 
 For each line the card shows
   - the plain-language fact,
-  - the exact words from the offer it came from, so the owner or an
-    advisor can check it,
+  - the exact words from the offer it came from, so the owner, or someone
+    they trust, can check it,
   - a flag if it is a known trap.
 
 Known traps to flag
@@ -457,7 +529,7 @@ Rules:
     gave. Never invent numbers, history, or claims.
   - Write the draft in the language the program requires, and show the
     owner a version in their own language so they know what it says.
-  - Never submit anything. The owner, or their advisor, submits.
+  - Never submit anything. The owner submits.
 </agent>
 
 <agent name="Deadline Agent">
@@ -543,9 +615,10 @@ Two loops run independently:
 
 <diagram>
                        +--------------------+
-                       |     DASHBOARD      |
-                       | owner / advisor /  |
-                       |   operator views   |
+                       |  OWNER APP: one    |
+                       |  personal agent    |
+                       | (+ internal        |
+                       |  operator console) |
                        +---------+----------+
                                  |
                                  v
@@ -591,8 +664,8 @@ This is decided by simple rules in code, not by the AI model.
   4. Orchestrator calls the Terms Agent for any loans in the list.
   5. Owner sees matches and loan comparisons and picks programs.
   6. Orchestrator calls the Application Agent for each pick.
-  7. Owner (or advisor) reviews the draft and submits it through the
-     program's own channel or field partner.
+  7. Owner reviews the draft and submits it through the program's own
+     channel or field partner.
   8. Deadline Agent tracks it from there.
 </owner_loop>
 
@@ -610,7 +683,9 @@ BusinessProfile
   id, owner_id, country, region, town, business_type, years_operating,
   is_registered, monthly_sales_local, local_currency, worker_count,
   amount_needed, purpose, has_bank_account, has_mobile_money, languages[],
-  optional_traits, uncertain_fields[], updated_at
+  memberships[] (group_type: cooperative | savings_group | association |
+  other, name, borrows_through_it), goals, optional_traits,
+  uncertain_fields[], updated_at
 
 FundingProgram
   id, name, provider, type (grant | microloan | crowdfunded_loan |
@@ -658,6 +733,10 @@ BusinessSummary
 NextStep
   owner_id, step_code, title_key, target_screen, updated_at
 
+ShareConsent
+  id, owner_id, shared_with, what_is_shared, purpose, granted_at,
+  revoked_at
+
 RunLog
   id, run_id, agent_name, input_summary, output_summary, status (running |
   done | failed | needs_review), duration_ms, tokens_used, cost, timestamp
@@ -669,6 +748,8 @@ These are required and must never be removed.
   - The owner confirms their profile before matching runs.
   - The owner reviews every application draft.
   - The system never submits an application and never accepts a loan.
+  - Nothing about the owner is shared with any person or organization
+    without the owner's yes for that specific share.
 </human_checkpoints>
 
 <suggested_stack>
@@ -685,7 +766,9 @@ Change as needed.
 
 
 <dashboard>
-One web app with three views.
+One web app for one user: the owner and their personal agent. There is no
+view for organizations. A separate internal console is for me, the
+builder.
 
 <view name="Owner">
 The Owner Home: one screen that pulls every feature together.
@@ -705,8 +788,10 @@ How they reach it
     in chat shows up on the dashboard, and the reverse.
 
 What the Home screen shows, top to bottom
-  1. Greeting and language button. The owner's name, and a button to
-     change language at any time.
+  1. Greeting and language button. The owner's name, a line from their
+     agent about what it did since the last visit ("I found 2 new
+     programs and checked the offer you sent"), and a button to change
+     language at any time.
   2. "Your next step." One large card with one action, chosen by the
      system. Examples: "Take a photo of your ID", "Listen to your loan
      check", "Call this office to apply". Only one step is ever shown
@@ -729,8 +814,9 @@ What the Home screen shows, top to bottom
         - My sales: the simple sales record built from chat messages,
           with a monthly summary to show a lender.
         - Reminders: deadlines and repayment dates.
-  5. "Talk to a person." A button that connects to an NGO advisor where
-     one is available.
+  5. "Talk to a person." Shows nearby offices and helplines the owner can
+     contact (from Help near me), and the agent can prepare what to say.
+     The owner makes the contact.
 
 Rules for making it easy (apply to every owner screen)
   - One main action per screen.
@@ -753,14 +839,10 @@ Rules for making it easy (apply to every owner screen)
     "yes, I am sure" step.
 </view>
 
-<view name="Advisor">
-  - List of the owners they support, each with status and next deadline.
-  - Ability to review and edit drafts on an owner's behalf, with the
-    owner's permission.
-</view>
-
-<view name="Operator">
-This is the agent dashboard.
+<view name="Operator console (internal)">
+For me, the builder, not for owners or organizations. This is where I
+watch the agents and approve programs. Owners see their own agent's work
+on the "Agents at work" screen instead.
   - Agent Status Board: one tile per agent with state (idle, running,
     failed, waiting for review), last run, and success rate.
   - Live Run Timeline: every step of a run in order, with input summary,
@@ -800,6 +882,9 @@ These apply to every agent and to any code you write for this project.
      and give each agent only the fields it needs. Privacy laws differ
      by country, so check them for each country added.
   9. Warn owners about the risk of taking more debt than they can repay.
+  10. The agent works only for the owner. No provider can pay for a
+      higher rank or a place on screen, and owner data is never sold or
+      shared without the owner's yes.
 </guardrails>
 
 
@@ -833,8 +918,8 @@ Screens
   3. Getting started. A short chat with the Profile Agent, by text or
      voice, that builds the business profile.
   4. Home. Greeting, "Your next step", progress path, six tiles.
-  5. Agents at work. A simple live view of the agent system: each agent
-     shown as a card with a picture, a plain name ("Finder", "Checker",
+  5. Agents at work. A simple live view of the helpers working for the
+     owner's personal agent: each one shown as a card with a picture, a plain name ("Finder", "Checker",
      "Cost helper"), and what it is doing right now ("Looking for
      grants in your area..."). Tapping a card shows what it found and
      where the information came from. This builds trust by showing the
@@ -884,10 +969,8 @@ Demo build order for pages
       from, how programs are checked, what is and is not done with the
       owner's data, and the statement that this is not financial advice.
   22. Privacy and terms, in plain words, readable or listenable.
-  23. Advisor home (advisor role). The owners they support, each with
-      status and next deadline.
-  24. Operator dashboard (operator role). Described in the dashboard
-      section.
+  23. Operator console (internal, builder only, not part of the owner's
+      app). Described in the dashboard section.
 
 Navigation
   A bottom bar with four picture buttons: Home, Results, Agents, Me.
@@ -899,6 +982,8 @@ Profile screen
     monthly sales, registered or not.
   - Money need: how much, what for, how soon.
   - Money access: bank account, mobile money.
+  - Groups I belong to: cooperative, savings group, market association,
+    and whether I borrow through them.
   - A "profile strength" bar showing what is still missing, with the
     reason each missing item matters ("Add your town to find local
     programs").
@@ -912,7 +997,10 @@ Settings screen
   - Low-data mode: fewer pictures, smaller pages.
   - Currency display.
   - Reminders: on or off, and by which channel (app, SMS, WhatsApp).
-  - Privacy: see what is stored, download it, delete everything.
+  - Privacy: see what is stored and who it has been shared with, take back
+    any share, download it, delete everything.
+  - What my agent may do: reminders on or off, and which actions it must
+    ask about first.
   - Sign out.
   - Demo controls while in demo mode (see demo_mode).
 
@@ -944,7 +1032,8 @@ Sign in
   - Also offer "Try a sample owner" buttons that load a ready-made
     profile (for example a vegetable seller in Kenya, a tailor in India,
     a food stall owner in Mexico).
-  - A role switch on the sign-in screen: Owner, Advisor, Operator.
+  - A small link on the sign-in screen to open the internal operator
+    console, so the demo can show the agents working behind the scenes.
 
 Data
   - No database and no backend accounts.
@@ -965,7 +1054,7 @@ Agents
 Demo controls (in Settings)
   - "Reset demo": clears everything stored in the browser.
   - "Load sample owner".
-  - Switch role.
+  - Open the operator console.
   - Mock mode on or off.
 
 Honesty in the demo
@@ -1034,14 +1123,75 @@ Checks before trusting a Qwen model with owners
 </build_plan>
 
 
+<agent_backend>
+The agent system lives in server/ (TypeScript, Node, Express). Built by
+Claude Code as the template; Qoder takes it over through qodercli to connect
+open-weight models, test, and extend it.
+
+How it connects to open-weight models
+  - server/src/lib/model.ts is the only file that calls a model. It speaks
+    the OpenAI-style /chat/completions format, so it works with Ollama, vLLM,
+    or any hosted OpenAI-compatible endpoint serving Qwen.
+  - Settings in .env (see .env.example): MODEL_BASE_URL, MODEL_NAME,
+    optional MODEL_API_KEY. No model set = mock mode (built-in answers).
+  - Handles open-weight quirks: retries without response_format if the
+    server rejects it, strips <think> blocks, validates every JSON reply
+    with zod and retries once (server/src/lib/json.ts).
+
+What is built (first version + Trust)
+  - Orchestrator: server/src/orchestrator.ts. Logs every step, retries a
+    failed step once then marks "needs_review", refuses to match before the
+    owner confirms the profile.
+  - Profile Agent (model): interview, one question at a time. Code validates
+    every field and decides when the profile is complete.
+  - Matching Agent (code only): lib/eligibility.ts checks every rule; each
+    reason links to the rule text. Same result on any model.
+  - Terms Agent (code only): lib/loanMath.ts computes real yearly cost
+    with fees, flat vs declining, payments.
+  - Fine print check (model reads, code computes): every term must quote
+    words that appear in the offer; code drops any quote that does not.
+  - Trust Agent "Is this real?" (rules + model): hard rules (upfront fee,
+    PIN, "release funds") cannot be lowered by the model.
+  - Personal agent chat (POST /api/agent/chat, server/src/agents/profile/chat.ts):
+    the orchestrator runs Matching, Terms, or Trust as the question needs and
+    passes the results in as facts; the chat voice only phrases them.
+  - Not built yet: Scout, Application, Deadline, Records.
+
+Run it (from the repo root)
+  npm run agents -- status            settings, and a live ping when a model is set
+  npm run agents -- chat              interview, confirm, then match
+  npm run agents -- match --owner o3  match a sample owner (o1, o2, o3)
+  npm run agents -- fineprint --file data/samples/offer-predatory.txt
+  npm run agents -- scam --file data/samples/msg-scam-fee.txt
+  npm run agents -- runs [run_id]     run history and step logs
+  npm run agents -- eval              test set; exits 1 if any check fails
+  npm run start -w server             HTTP API on PORT (default 8791; health reports service "microfind-agents")
+  Add --json to any command for machine-readable output.
+
+Rules for changing it
+  - Before switching models, run `npm run agents -- eval` against the new
+    model. Every check must pass (AGENTS.md build_plan).
+  - Keep eligibility and loan math in code. Do not move them into prompts.
+  - Prompts live next to each agent: server/src/agents/<name>/prompt.ts.
+  - Sample programs come from MicroFind: after editing desktop/app/data.js,
+    run `npm run import-programs -w server`.
+  - API request and response shapes: server/src/app.ts and shared/src/api.ts.
+
+Using Qoder CLI on it (examples)
+  qodercli -p "Run npm run agents -- eval --json. Fix any failing checks without moving eligibility or loan math into prompts."
+  qodercli -p "Set .env to use the local Ollama server with a Qwen model, run npm run agents -- status, then npm run agents -- eval, and report which checks fail."
+</agent_backend>
+
+
 <open_questions>
 Unsettled. Raise these when they become relevant.
   - Which country and sector to start with.
-  - Whether owners use this directly or mainly through NGO advisors.
   - Whether Kiva and other platforms offer data access I can use, and
     under what terms.
   - How to reach owners who have no smartphone.
-  - How this pays for itself (grants, NGO licensing, or other).
+  - How this pays for itself (grants, donors, or other), without taking
+    money from lenders or selling owner data, since that would pull the
+    agent away from working for the owner.
 </open_questions>
 
 
@@ -1093,13 +1243,55 @@ this file. To keep from stepping on each other:
   - Ask me before deleting files, rewriting git history, or force-pushing.
 
 How to run
-  Not scaffolded yet. Fill in install, dev server, and test commands here
-  once they exist.
+  The app is named MicroFind. Every launch, demo, or "open the app" means
+  the MicroFind Electron desktop app, never a browser tab.
+  - Desktop app source: desktop/ (Electron). The pages are plain
+    HTML/CSS/JS in desktop/app/ (index.html, styles.css, app.js, data.js,
+    pages/*.js), with no build step.
+  - Test while editing: cd desktop && npm start
+  - Rebuild and launch the packaged app:
+      cd desktop && npm run package
+      osascript -e 'quit app "MicroFind"'
+      open dist/MicroFind-darwin-arm64/MicroFind.app
+  - Logo and icon: desktop/build/logo.svg, logo.png, icon.icns.
+  - web/, server/, shared/ hold an unfinished React + Node scaffold. They
+    are not what the desktop app runs yet.
 
 Decisions (newest first; record the choice and why)
-  - (none yet)
+  - 2026-12-04: Reframed as a personal agent that belongs to the
+    individual owner, because the hackathon prompt asks for a personal
+    agent. Removed the Advisor role and view. Organizations (NGOs,
+    lenders, cooperatives) are places the agent deals with for the owner,
+    not users. The operator dashboard stays as an internal builder
+    console. Added memberships[] and goals to BusinessProfile, a
+    ShareConsent record, a sharing checkpoint, and guardrail 10.
 
 Handoff log (newest first; one entry per session)
+  - 2026-12-04, Claude (backend): built the agent system in server/ (see
+    <agent_backend>): OpenAI-compatible model wrapper for open-weight
+    models, orchestrator with run log, Profile, Matching, Terms, fine print,
+    and Trust agents, HTTP API on 8787, CLI (npm run agents), and an eval
+    set (35 checks pass in mock mode; 2 profile cases need a live model).
+    Also POST /api/agent/chat for the Chatbot page. Not done: connecting a
+    real Qwen model (needs MODEL_BASE_URL and MODEL_NAME in .env), and the
+    Scout / Application / Deadline / Records agents.
+    MicroFind wiring is being done in desktop/ (desktop/app/api.js).
+  - 2026-12-04, Claude (onboarding): built the start page and demo
+    account flow in React under web/src/onboarding/ (Welcome, sign in,
+    sign up + code, sign in with a code, forgot password -> code -> new
+    password, 13 profile setup questions with "I don't know" and Skip,
+    review + confirm, "ready" screen). No database: every button lets you
+    in; state is kept in local storage. UI text is in
+    web/src/onboarding/text.en.json. Mount with
+    <Onboarding onDone={(session) => ...} /> from web/src/onboarding.
+    Preview without the router: run the web dev server and open
+    /onboarding.html (web/onboarding.html). Not yet ported to the
+    desktop/ plain-HTML app (MicroFind has its own onboarding there).
+  - 2026-12-04, Claude: rewrote this file and README.md around the
+    personal-agent framing (see Decisions). Did not touch the
+    uncommitted desktop/, quick-demo/, shared/, package.json, and
+    .gitignore work already in the folder. Next: any code that has an
+    Advisor role or "three views" should follow the new framing.
   - 2026-12-04, Claude: added this context file, CLAUDE.md (local only),
     README.md, and .gitignore. No code yet. Next: confirm stack and
     scaffold the demo (data module, sample programs JSON, model wrapper,

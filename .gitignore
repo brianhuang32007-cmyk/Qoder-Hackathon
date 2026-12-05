@@ -12,3 +12,14 @@ AGENTS.local.md
 # OS / editor
 .DS_Store
 node_modules/
+
+# Build output and logs
+dist/
+*.tsbuildinfo
+npm-debug.log*
+coverage/
+
+# Agent run history (local)
+server/data/runs.jsonl
+server/data/state.json
+server/data/schedules.json

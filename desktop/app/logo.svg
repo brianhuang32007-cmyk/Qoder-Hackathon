@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>MicroFind</title>
+  <!-- MicroFind master mark: a magnifying glass over a coin with a sprout,
+       on a square-cornered field-green tile. Colors match the app tokens
+       (green #1e7a4f, green-dark #0f3d2a, warm #e3a33b).
+       Everything outside the tile is transparent. -->
+  <defs>
+    <linearGradient id="mf-tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#23895a"/>
+      <stop offset="1" stop-color="#155c3c"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="1024" height="1024" fill="url(#mf-tile)"/>
+  <g transform="translate(-14 -14)">
+    <!-- handle (square ends, like the app's square buttons) -->
+    <line x1="604" y1="604" x2="846" y2="846" stroke="#ffffff" stroke-width="100" stroke-linecap="butt"/>
+    <!-- lens ring -->
+    <circle cx="440" cy="440" r="232" fill="none" stroke="#ffffff" stroke-width="76"/>
+    <!-- coin -->
+    <circle cx="440" cy="440" r="148" fill="#e9a940"/>
+    <circle cx="440" cy="440" r="122" fill="none" stroke="#c98b2b" stroke-width="12"/>
+    <!-- sprout -->
+    <path d="M440 528 V404" stroke="#0f3d2a" stroke-width="30" stroke-linecap="round" fill="none"/>
+    <path d="M440 452 C 424 402, 388 382, 344 380 C 352 424, 392 456, 440 452 Z" fill="#0f3d2a"/>
+    <path d="M440 420 C 458 364, 500 338, 550 336 C 542 386, 498 424, 440 420 Z" fill="#0f3d2a"/>
+  </g>
+</svg>

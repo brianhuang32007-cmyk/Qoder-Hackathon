@@ -1,0 +1,30 @@
+{
+  "name": "@gff/server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Agent system for MicroFind: orchestrator, agents, HTTP API, and CLI. Connects to open-weight models (Qwen) through any OpenAI-compatible server.",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc -p tsconfig.json",
+    "cli": "tsx src/cli.ts",
+    "eval": "tsx src/cli.ts eval",
+    "import-programs": "node scripts/import-desktop-programs.mjs"
+  },
+  "dependencies": {
+    "@gff/shared": "*",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "tsx": "^4.23.15",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

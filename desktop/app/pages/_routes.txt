@@ -1,0 +1,10 @@
+Shell bottom nav links:
+#/home
+#/results
+#/agents
+#/me
+Shell redirects/fallbacks (must be registered by page agents):
+#/welcome  (signed out)
+#/setup    (signed in, profile not confirmed)
+Top bar brand links to #/home. Error panel links to #/home.
+nextStep() hashes: #/setup #/results #/money #/me #/program/:id

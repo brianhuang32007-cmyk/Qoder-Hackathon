@@ -1,0 +1,110 @@
+[
+  {
+    "owner_id": "o1",
+    "display_name": "Amina",
+    "phone": "+254 700 111 001",
+    "language": "en",
+    "tagline": "Amina's Vegetables, Kakamega",
+    "profile": {
+      "id": "profile-o1",
+      "owner_id": "o1",
+      "country": "KE",
+      "region": "Western",
+      "town": "Kakamega",
+      "business_type": "food_stall",
+      "years_operating": 6,
+      "is_registered": false,
+      "monthly_sales_local": 30000,
+      "local_currency": "KES",
+      "worker_count": 1,
+      "amount_needed": 20000,
+      "purpose": "Buy more stock and a cool box",
+      "has_bank_account": false,
+      "has_mobile_money": true,
+      "languages": [
+        "en"
+      ],
+      "optional_traits": {
+        "gender": "woman"
+      },
+      "uncertain_fields": [],
+      "updated_at": "2026-12-05T03:44:38.095Z",
+      "memberships": [],
+      "goals": "Sell more vegetables every week"
+    }
+  },
+  {
+    "owner_id": "o2",
+    "display_name": "Joseph",
+    "phone": "+254 700 111 002",
+    "language": "en",
+    "tagline": "Joseph Kiosk, Nairobi",
+    "profile": {
+      "id": "profile-o2",
+      "owner_id": "o2",
+      "country": "KE",
+      "region": "Nairobi",
+      "town": "Nairobi",
+      "business_type": "small_shop",
+      "years_operating": 1,
+      "is_registered": true,
+      "monthly_sales_local": 60000,
+      "local_currency": "KES",
+      "worker_count": 0,
+      "amount_needed": 50000,
+      "purpose": "Restock and add a fridge",
+      "has_bank_account": true,
+      "has_mobile_money": true,
+      "languages": [
+        "en"
+      ],
+      "optional_traits": {},
+      "uncertain_fields": [],
+      "updated_at": "2026-12-05T03:44:38.095Z",
+      "memberships": [],
+      "goals": "Open a second kiosk"
+    }
+  },
+  {
+    "owner_id": "o3",
+    "display_name": "Grace",
+    "phone": "+254 700 111 003",
+    "language": "en",
+    "tagline": "Grace's Fish, Kisumu",
+    "profile": {
+      "id": "profile-o3",
+      "owner_id": "o3",
+      "country": "KE",
+      "region": "Kisumu",
+      "town": "Kisumu",
+      "business_type": "food_stall",
+      "years_operating": 4,
+      "is_registered": null,
+      "monthly_sales_local": 25000,
+      "local_currency": "KES",
+      "worker_count": 1,
+      "amount_needed": 30000,
+      "purpose": "Buy a freezer",
+      "has_bank_account": false,
+      "has_mobile_money": true,
+      "languages": [
+        "en"
+      ],
+      "optional_traits": {
+        "gender": "woman"
+      },
+      "uncertain_fields": [
+        "is_registered"
+      ],
+      "updated_at": "2026-12-05T03:44:38.095Z",
+      "memberships": [
+        {
+          "group_type": "savings_group",
+          "name": "Sample Lakeside Savings Group",
+          "borrows_through_it": true
+        }
+      ],
+      "goals": "Keep fish fresh longer"
+    }
+  }
+]

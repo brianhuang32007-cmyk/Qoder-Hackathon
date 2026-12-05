@@ -1,0 +1,17 @@
+{
+  "name": "microfind",
+  "productName": "MicroFind",
+  "version": "0.1.0",
+  "description": "MicroFind desktop demo: find funding small businesses qualify for",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "package": "node -e \"require('fs').writeFileSync('backend-path.json', JSON.stringify({repo: require('path').resolve('..')}))\" && electron-packager . MicroFind --platform=darwin --arch=arm64 --icon=build/icon.icns --out=dist --overwrite --ignore=^/dist --ignore=^/build/MicroFind.iconset",
+    "test": "node --test test/"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^45.6.1"
+  }
+}

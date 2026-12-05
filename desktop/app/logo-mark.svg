@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="148 148 728 728" width="728" height="728">
+  <title>MicroFind</title>
+  <!-- Tile-less MicroFind mark for light backgrounds. Same geometry as
+       logo.svg; the white ring and handle become field green. -->
+  <g transform="translate(-14 -14)">
+    <line x1="604" y1="604" x2="846" y2="846" stroke="#1e7a4f" stroke-width="100" stroke-linecap="butt"/>
+    <circle cx="440" cy="440" r="232" fill="none" stroke="#1e7a4f" stroke-width="76"/>
+    <circle cx="440" cy="440" r="148" fill="#e9a940"/>
+    <circle cx="440" cy="440" r="122" fill="none" stroke="#c98b2b" stroke-width="12"/>
+    <path d="M440 528 V404" stroke="#0f3d2a" stroke-width="30" stroke-linecap="round" fill="none"/>
+    <path d="M440 452 C 424 402, 388 382, 344 380 C 352 424, 392 456, 440 452 Z" fill="#0f3d2a"/>
+    <path d="M440 420 C 458 364, 500 338, 550 336 C 542 386, 498 424, 440 420 Z" fill="#0f3d2a"/>
+  </g>
+</svg>

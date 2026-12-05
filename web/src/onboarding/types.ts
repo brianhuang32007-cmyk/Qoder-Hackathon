@@ -1,0 +1,176 @@
+/**
+ * Data shapes for the demo onboarding flow. Field names follow
+ * BusinessProfile in AGENTS.md (including memberships[] and goals), so the
+ * answers can become a BusinessProfile record without renaming.
+ */
+
+export type YesNoUnsure = boolean | null;
+export type GroupType = 'cooperative' | 'savings_group' | 'association' | 'other';
+export type NeedBy = 'now' | 'within_3_months' | 'later' | 'not_sure';
+export type Channel = 'app' | 'sms' | 'whatsapp';
+export type Gender = 'woman' | 'man' | 'other' | 'prefer_not_to_say';
+export type AgeGroup = 'under_25' | '25_to_35' | '36_to_55' | 'over_55' | 'prefer_not_to_say';
+export type SignInMethod = 'password' | 'code' | 'sign_up' | 'reset' | 'sample';
+
+export interface Membership {
+  group_type: GroupType;
+  name: string;
+  borrows_through_it: YesNoUnsure;
+}
+
+export interface SetupAnswers {
+  agent_name: string;
+  /** "KE", "IN", "MX", or "other" (then other_country holds the name). */
+  country: string;
+  other_country: string;
+  region: string;
+  town: string;
+  business_type: string;
+  years_operating: number | null;
+  is_registered: YesNoUnsure;
+  worker_count: number | null;
+  monthly_sales_local: number | null;
+  local_currency: string;
+  amount_needed: number | null;
+  purpose: string;
+  need_by: NeedBy | '';
+  has_bank_account: YesNoUnsure;
+  has_mobile_money: YesNoUnsure;
+  memberships: Membership[];
+  goals: string;
+  optional_traits: { gender?: Gender; age_group?: AgeGroup };
+  reminders: boolean;
+  reminder_channel: Channel;
+  /** Fields the owner answered "I don't know" to or skipped. */
+  uncertain_fields: string[];
+}
+
+export interface DemoSession {
+  owner_id: string;
+  name: string;
+  contact: string;
+  language: string;
+  method: SignInMethod;
+  signed_in_at: string;
+  /** True once the owner pressed "Confirm my profile" (required before matching). */
+  profile_confirmed: boolean;
+  answers: SetupAnswers | null;
+}
+
+export const COUNTRIES: { code: string; currency: string }[] = [
+  { code: 'KE', currency: 'KES' },
+  { code: 'IN', currency: 'INR' },
+  { code: 'MX', currency: 'MXN' },
+  { code: 'other', currency: '' },
+];
+
+export function currencyFor(country: string): string {
+  return COUNTRIES.find((c) => c.code === country)?.currency ?? '';
+}
+
+export function emptyAnswers(): SetupAnswers {
+  return {
+    agent_name: '',
+    country: '',
+    other_country: '',
+    region: '',
+    town: '',
+    business_type: '',
+    years_operating: null,
+    is_registered: null,
+    worker_count: null,
+    monthly_sales_local: null,
+    local_currency: '',
+    amount_needed: null,
+    purpose: '',
+    need_by: '',
+    has_bank_account: null,
+    has_mobile_money: null,
+    memberships: [],
+    goals: '',
+    optional_traits: {},
+    reminders: true,
+    reminder_channel: 'whatsapp',
+    uncertain_fields: [],
+  };
+}
+
+/** Made-up sample owners for "Try a sample owner". Not real people. */
+export const SAMPLE_OWNERS: { id: string; name: string; label: string; answers: SetupAnswers }[] = [
+  {
+    id: 'sample-ke',
+    name: 'Grace',
+    label: 'Vegetable seller, Kenya',
+    answers: {
+      ...emptyAnswers(),
+      agent_name: 'Money helper',
+      country: 'KE',
+      region: 'Kakamega',
+      town: 'Mumias',
+      business_type: 'vegetable_seller',
+      years_operating: 6,
+      is_registered: false,
+      worker_count: 1,
+      monthly_sales_local: 45000,
+      local_currency: 'KES',
+      amount_needed: 50000,
+      purpose: 'A cold box so I can sell fish as well as vegetables',
+      need_by: 'within_3_months',
+      has_bank_account: false,
+      has_mobile_money: true,
+      memberships: [{ group_type: 'savings_group', name: 'Market women chama', borrows_through_it: true }],
+      goals: 'Stock fish and nearly double weekly earnings',
+      optional_traits: { gender: 'woman', age_group: '36_to_55' },
+    },
+  },
+  {
+    id: 'sample-in',
+    name: 'Ravi',
+    label: 'Tailor, India',
+    answers: {
+      ...emptyAnswers(),
+      agent_name: 'My helper',
+      country: 'IN',
+      region: 'Uttar Pradesh',
+      town: 'Varanasi',
+      business_type: 'tailor',
+      years_operating: 3,
+      is_registered: null,
+      worker_count: 0,
+      monthly_sales_local: 30000,
+      local_currency: 'INR',
+      amount_needed: 40000,
+      purpose: 'A second sewing machine',
+      need_by: 'now',
+      has_bank_account: true,
+      has_mobile_money: true,
+      goals: 'Take school uniform orders',
+      uncertain_fields: ['is_registered'],
+    },
+  },
+  {
+    id: 'sample-mx',
+    name: 'Lucia',
+    label: 'Food stall, Mexico',
+    answers: {
+      ...emptyAnswers(),
+      agent_name: 'Business buddy',
+      country: 'MX',
+      region: 'Oaxaca',
+      town: 'Oaxaca de Juarez',
+      business_type: 'food_stall',
+      years_operating: 2,
+      is_registered: true,
+      worker_count: 2,
+      monthly_sales_local: 25000,
+      local_currency: 'MXN',
+      amount_needed: 8000,
+      purpose: 'A bigger stove and a second table',
+      need_by: 'later',
+      has_bank_account: true,
+      has_mobile_money: false,
+      memberships: [{ group_type: 'association', name: 'Market vendors association', borrows_through_it: false }],
+      reminder_channel: 'sms',
+    },
+  },
+];

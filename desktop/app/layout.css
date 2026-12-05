@@ -1,0 +1,80 @@
+/* Desktop layout: fixed left sidebar with six sections, content to the right.
+   Loaded after styles.css so it wins on layout; colors come from styles.css tokens. */
+.mf-layout{display:flex;min-height:100vh;width:100%}
+.side{position:sticky;top:0;height:100vh;width:236px;flex:none;display:flex;flex-direction:column;
+  background:var(--white,#fff);border-right:1px solid var(--line,#dfe6e2);padding:44px 14px 18px;-webkit-app-region:drag}
+.side a,.side button{-webkit-app-region:no-drag}
+.side-brand{display:flex;align-items:center;gap:10px;padding:6px 10px 22px;text-decoration:none;color:var(--green-dark,#0f3d2a);font-size:1.2em}
+.side-brand img{width:30px;height:30px}
+.side-nav{display:flex;flex-direction:column;gap:2px}
+.side-link{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:8px;color:var(--ink,#1f2b26);
+  text-decoration:none;font-weight:600;font-size:.95em;min-height:44px;border-left:3px solid transparent}
+.side-link .icon{width:20px;height:20px;color:var(--muted,#5a6762)}
+.side-link:hover{background:var(--bg,#f8faf9)}
+.side-link.active{background:var(--green-soft,#e8f3ec);color:var(--green-dark,#0f3d2a);border-left-color:var(--green,#1e7a4f)}
+.side-link.active .icon{color:var(--green,#1e7a4f)}
+.side-foot{margin-top:auto;display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--line,#dfe6e2);padding-top:12px}
+.side-user,.side-sub{display:flex;align-items:center;gap:10px;padding:9px 12px;color:var(--muted,#5a6762);font-size:.9em;text-decoration:none;border-radius:8px}
+.side-sub:hover{background:var(--bg,#f8faf9);color:var(--ink,#1f2b26)}
+.side-user .icon,.side-sub .icon{width:18px;height:18px}
+.mf-body{flex:1;min-width:0;display:flex;flex-direction:column}
+.top.side-top{position:sticky;top:0;z-index:5;padding:14px 32px 12px;min-height:64px;
+  background:rgba(248,250,249,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line,#dfe6e2);-webkit-app-region:drag}
+.top.side-top button,.top.side-top a{-webkit-app-region:no-drag}
+.side-title{font-size:1.05em;font-weight:700;color:var(--muted,#5a6762);margin:0}
+.mf-body main{max-width:1180px;width:100%;margin:0;padding:28px 32px 48px;text-align:left}
+/* Wider desktop grids instead of phone stacks */
+.mf-body .grid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.mf-body .grid3{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.mf-body .narrow{max-width:760px;margin:0}
+.mf-body .center{text-align:left}
+/* No phone bottom bar on desktop */
+.mf-layout ~ .nav,.mf-body .nav{display:none}
+/* Narrow windows: icon-only sidebar */
+@media (max-width:860px){
+  .side{width:72px;padding:44px 10px 14px}
+  .side-brand b,.side-link span,.side-user span,.side-sub span{display:none}
+  .side-link,.side-sub,.side-user{justify-content:center;padding:12px 0}
+  .mf-body main{padding:22px 20px 40px}
+}
+.tile > span + span{font-weight:500;font-size:.9em;color:var(--muted,#5a6762)}
+
+/* Square corners everywhere (round only where a circle carries meaning: step dots, avatars) */
+:root{--r-sm:0;--r:0;--r-lg:0;--radius:0}
+.btn,.chip,.choice,.lang,.speak,.badge,.state,.card,.tile,.panel,.hero,.next,.result,.empty,.modal,.toast,
+input,select,textarea,.mic,.msg,.reason,.side-link,.side-sub,.side-user,.side-logout,.tile > .icon,.art,.bar,.bar > i,.prog,.prog i{border-radius:0 !important}
+.step > b,.step > svg,.step .dot,.agent .av{border-radius:50% !important}
+
+/* Breathing room between buttons and controls */
+.btn{padding:12px 22px;min-height:46px}
+.btn + .btn,.btn + a.btn,a.btn + .btn,a.btn + a.btn,.btn + .speak,.speak + .btn{margin-left:12px}
+.row{gap:14px}
+.choices{gap:12px}
+.choices:has(> .chip){gap:10px}
+.samples{display:flex;flex-wrap:wrap;gap:12px}
+.samples .btn{margin:0}
+.panel > .btn,.panel > a.btn{margin-top:14px}
+.panel h3 + .btn,.panel p + .btn{margin-top:10px}
+.result > .btn,.result > .speak{margin-top:12px}
+.cbody .btn{margin-top:6px}
+h1 .speak,h2 .speak{margin-left:16px}
+.next .btn{margin-left:auto}
+.top.side-top .chip{margin-left:8px;min-height:38px}
+.grid,.grid3{gap:22px}
+main section > .btn,main section > a.btn{margin:8px 12px 8px 0}
+
+/* Sidebar footer: log out and links */
+.side-logout{display:flex;align-items:center;gap:10px;padding:9px 12px;background:none;border:0;color:var(--red,#b83227);font-size:.9em;font-weight:600;cursor:pointer;width:100%;text-align:left}
+.side-logout:hover{background:var(--red-soft,#fbeceb)}
+.side-logout .icon{width:18px;height:18px}
+.side-sub.active{color:var(--green-dark,#0f3d2a);background:var(--green-soft,#e8f3ec)}
+a.side-user{text-decoration:none}
+a.side-user:hover{background:var(--bg,#f8faf9);color:var(--ink,#1f2b26)}
+
+/* Top bar: search and bell */
+.top-search{flex:0 1 380px;margin-left:24px;-webkit-app-region:no-drag}
+.top-search input{min-height:38px;padding:8px 12px;font-size:.92em;border:1px solid var(--line-strong,#c8d3cd);background:var(--white,#fff)}
+.chip.bell{position:relative;text-decoration:none;padding:7px 11px}
+.chip.bell .count{position:absolute;top:-6px;right:-6px;background:var(--red,#b83227);color:#fff;font-size:.68em;font-weight:700;min-width:18px;height:18px;line-height:18px;text-align:center;padding:0 4px}
+.offline-bar{background:var(--yellow-soft,#fdf5df);color:#6b4a00;border-bottom:1px solid #e8cf8a;padding:9px 32px;font-size:.9em;font-weight:600;display:flex;align-items:center;gap:8px}
+@media (max-width:860px){.top-search{display:none}.side-logout span{display:none}.side-logout{justify-content:center;padding:12px 0}}

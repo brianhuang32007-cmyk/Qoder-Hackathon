@@ -1,0 +1,41 @@
+/* Last-loaded fixes from the measured UI audit (rounded corners, touching controls, covered text). */
+/* Never rounded: every control and surface */
+button,.btn,a.btn,.chip,.choice,.lang,.speak,.badge,.state,.card,.tile,.panel,.result,.empty,.modal,.toast,
+input,select,textarea,.mic,.msg,.reason,.side-link,.side-sub,.side-user,.side-logout,details,summary{border-radius:0 !important}
+.step > b,.step > svg,.step .dot,.agent .av{border-radius:50% !important}
+
+/* Microphone button never touches its text box */
+input + .mic,textarea + .mic,input + [data-mic],textarea + [data-mic],.mic{margin-left:12px}
+.with-mic .mic,.with-mic [data-mic]{margin-left:0}
+.row > input,.row > textarea{flex:1 1 240px}
+
+/* A button placed right after a field gets breathing room */
+input + .btn,input + button:not(.mic):not([data-mic]),select + .btn,textarea + .btn,textarea + button:not(.mic):not([data-mic]){margin-top:12px}
+label + input,label + select,label + textarea{margin-top:6px}
+input + label,select + label,textarea + label{margin-top:18px}
+
+/* Groups of buttons: always separated, wrap cleanly */
+.samples{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+.samples + .btn,.samples + button,.samples ~ .btn{margin-top:4px}
+.panel .btn + .btn,.panel button + button,.actions > * + *{margin-left:0}
+.panel > .btn ~ .btn,.panel > button ~ button{margin-left:12px}
+.btn,button.btn{white-space:nowrap;flex-shrink:0}
+.btn > span,.btn{overflow:visible}
+
+/* Headings never collide with an inline Read aloud button */
+h1,h2{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+h1 > .speak,h2 > .speak,h1 > .btn,h2 > .btn{margin-left:0 !important;font-size:15px;flex-shrink:0}
+
+/* Choice options sit side by side on desktop instead of full-width stacks */
+.mf-body .choices{display:flex;flex-wrap:wrap;gap:12px}
+.mf-body .choices > .choice{flex:0 1 auto;min-width:140px;width:auto}
+.mf-body .choices.stack,.mf-body .chat .choices{display:grid}
+
+/* Stacked field + button(s): keep a clear gap whatever the order */
+.panel > input ~ .btn,.panel > input ~ button,.panel > textarea ~ .btn,.panel > textarea ~ button,
+.panel > input ~ input,.panel > .mic ~ input{margin-top:14px}
+.panel > input + .row,.panel > textarea + .row,.panel > select + .row,
+.panel > * + .choices,.panel > .btn + .choices,.panel > button + .choices{margin-top:16px}
+.panel > .mic{margin-left:12px;vertical-align:top}
+.panel > input:not([type=checkbox]):not([type=radio]) + .mic{margin-left:0}
+.choices > input{flex:1 1 220px;margin:0}

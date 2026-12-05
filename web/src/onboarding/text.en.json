@@ -1,0 +1,306 @@
+{
+  "brand": "MicroFind",
+  "demo": "Demo",
+  "common": {
+    "back": "Back",
+    "next": "Next",
+    "skip": "Skip",
+    "dontKnow": "I don't know",
+    "listen": "Listen",
+    "stop": "Stop",
+    "language": "Language",
+    "chooseLanguage": "Choose your language",
+    "comingSoon": "Coming soon",
+    "langFallback": "Text in {lang} is coming soon. Showing English for now.",
+    "close": "Close",
+    "demoAnyDetails": "Any details work. Nothing is checked or sent anywhere.",
+    "demoAnyCode": "Any code works.",
+    "yes": "Yes",
+    "no": "No",
+    "notSure": "Not sure",
+    "optional": "Optional",
+    "change": "Change",
+    "notAnswered": "Not answered",
+    "markedUnsure": "Not sure",
+    "show": "Show",
+    "hide": "Hide",
+    "home": "Start page"
+  },
+  "welcome": {
+    "heroTitle": "Your own agent for finding money to grow your business.",
+    "heroSub": "It learns your business, finds grants and loans you actually qualify for, checks the fine print, and helps you apply. It works for you, not for a bank or any organization.",
+    "create": "Create my agent",
+    "signIn": "I already have an account",
+    "sample": "Or try a sample owner",
+    "sampleNote": "Made-up example profiles, so you can look around without typing.",
+    "doesTitle": "What your agent does for you",
+    "does": {
+      "find": { "title": "Finds money you can get", "body": "Grants, small loans, and crowdfunded loans such as Kiva. Each one is clearly labeled grant or loan, with the reason you qualify." },
+      "cost": { "title": "Shows the real cost", "body": "\"What this really says\": every term of a loan turned into a plain number, with traps flagged before you sign." },
+      "scam": { "title": "Spots scams", "body": "\"Is this real?\": forward a message or photograph a flyer. A real grant never asks you to pay a fee first." },
+      "papers": { "title": "Gets your papers ready", "body": "Tells you exactly where to apply and drafts the application from what you told it. You check it and send it yourself." },
+      "watch": { "title": "Keeps watch", "body": "Reminds you before deadlines and tells you when a new program fits your business." }
+    },
+    "howTitle": "How it works",
+    "how": {
+      "one": { "title": "Tell your agent about your business", "body": "By typing or speaking, one short question at a time. Rough answers and \"I don't know\" are fine." },
+      "two": { "title": "See what you qualify for, and why", "body": "Every match links to the program's own rules, so you or someone you trust can check it." },
+      "three": { "title": "Check the cost, then decide", "body": "Your agent compares options side by side. You choose, and you apply." }
+    },
+    "promiseTitle": "Your agent works only for you",
+    "promise": {
+      "data": "Your information is yours. It is never shared with a lender, NGO, or anyone else without your yes.",
+      "rank": "No lender or program can pay to be shown first.",
+      "decide": "It never applies, signs, or pays for you. You always decide.",
+      "advice": "It compares options and explains them. It does not give financial advice."
+    },
+    "groupsTitle": "Part of a group?",
+    "groupsBody": "If you belong to a cooperative, savings group, or market association, your agent takes that into account. Some funding reaches people only through a group. The agent still works for you, not for the group.",
+    "whyTitle": "Why this matters",
+    "why": {
+      "one": { "figure": "90%+", "body": "of all firms worldwide are micro, small, and medium businesses, with about 70% of jobs.", "source": "Source: IFC" },
+      "two": { "figure": "$5.7 trillion", "body": "is how short these businesses are in financing across developing and emerging economies.", "source": "Source: IFC and World Bank, MSME Finance Gap report, 2025" },
+      "three": { "figure": "About 96%", "body": "of loans made through Kiva are repaid. The average loan is around $410.", "source": "Source: Kiva" }
+    },
+    "whyLine": "The money is not the missing piece. The connection is.",
+    "footer": "Programs shown are sample data, not real offers. MicroFind compares options and explains terms. It is not financial or legal advice.",
+    "reset": "Reset this app"
+  },
+  "auth": {
+    "signInTitle": "Welcome back",
+    "signInLead": "Sign in to see what your agent has found.",
+    "contact": "Phone number or email",
+    "contactPlaceholder": "+254 7XX XXX XXX or you@example.com",
+    "password": "Password",
+    "signInButton": "Sign in",
+    "forgot": "Forgot password?",
+    "useCode": "Sign in with a one-time code instead",
+    "newHere": "New here?",
+    "createLink": "Create my agent",
+    "haveAccount": "Already have an account?",
+    "signInLink": "Sign in",
+    "signUpTitle": "Create your agent",
+    "signUpLead": "It takes about two minutes. Your agent starts working as soon as you finish.",
+    "name": "Your name",
+    "namePlaceholder": "What should your agent call you?",
+    "newPassword": "Choose a password",
+    "passwordHint": "At least 8 characters is best.",
+    "agree": "By creating an account you agree to the plain-language privacy notice and terms. Your information is never shared without your yes.",
+    "signUpButton": "Create account",
+    "verifyTitle": "Check your phone",
+    "verifyLead": "We sent a 6-digit code to {contact}.",
+    "verifyLeadNoContact": "We sent you a 6-digit code.",
+    "code": "Code",
+    "verifyButton": "Confirm",
+    "resend": "Send the code again",
+    "resent": "A new code is on its way.",
+    "wrongContact": "Wrong number or email? Go back",
+    "codeTitle": "Sign in with a code",
+    "codeLead": "No password needed. We will send a one-time code.",
+    "sendCode": "Send code",
+    "forgotTitle": "Reset your password",
+    "forgotLead": "Enter the phone number or email you signed up with. We will send a code.",
+    "forgotCodeTitle": "Enter your reset code",
+    "newPasswordTitle": "Choose a new password",
+    "newPasswordLabel": "New password",
+    "confirmPasswordLabel": "Type it again",
+    "savePassword": "Save new password",
+    "passwordChangedTitle": "Password changed",
+    "passwordChangedLead": "You are signed in. Next time, use your new password.",
+    "continue": "Continue",
+    "backToSignIn": "Back to sign in"
+  },
+  "setup": {
+    "progress": "Question {n} of {total}",
+    "exit": "Finish later",
+    "agentName": {
+      "title": "First, give your agent a name",
+      "lead": "This is the helper that will work for you. You can change the name any time.",
+      "label": "Agent name",
+      "placeholder": "For example: My helper",
+      "suggestions": "Ideas"
+    },
+    "location": {
+      "title": "Where is your business?",
+      "lead": "Many programs only serve certain countries, regions, or towns.",
+      "country": "Country",
+      "otherCountry": "Which country?",
+      "currency": "Which money do you use? (for example KES, UGX, USD)",
+      "region": "Region or county",
+      "town": "Town or village"
+    },
+    "businessType": {
+      "title": "What kind of business do you run?",
+      "lead": "Pick the closest one."
+    },
+    "years": {
+      "title": "How long has your business been running?",
+      "lead": "Some lenders ask for at least six months or a year.",
+      "label": "Years",
+      "lessThanOne": "Less than a year"
+    },
+    "registered": {
+      "title": "Is your business formally registered?",
+      "lead": "You can continue either way. Many owners are not registered, and some programs accept that."
+    },
+    "workers": {
+      "title": "How many people work with you?",
+      "lead": "Not counting you. Family who help count too.",
+      "label": "Number of people"
+    },
+    "sales": {
+      "title": "About how much do you sell in a month?",
+      "lead": "A rough guess is fine. This helps check whether a loan's payments would fit your income.",
+      "label": "Monthly sales in {currency}"
+    },
+    "need": {
+      "title": "How much money do you need, and what for?",
+      "lead": "Your agent uses this to find programs of the right size.",
+      "amount": "Amount in {currency}",
+      "purpose": "What is it for?",
+      "purposePlaceholder": "For example: a cold box so I can sell fish",
+      "when": "How soon do you need it?"
+    },
+    "access": {
+      "title": "How do you handle money?",
+      "lead": "Some programs pay out by bank, others by mobile money.",
+      "bank": "Do you have a bank account?",
+      "mobile": "Do you use mobile money?"
+    },
+    "groups": {
+      "title": "Do you belong to any groups?",
+      "lead": "Some funding reaches people only through a group. Group loans can also mean sharing responsibility if someone cannot pay, and your agent will explain that. Pick all that apply.",
+      "groupName": "Name of your group",
+      "groupNamePlaceholder": "Optional",
+      "borrows": "Do you borrow money through any of these groups?"
+    },
+    "goals": {
+      "title": "What would you like your business to do next?",
+      "lead": "In your own words. Your agent keeps this in mind when it looks for programs.",
+      "placeholder": "For example: stock fish as well as vegetables, and hire my cousin"
+    },
+    "traits": {
+      "title": "A few optional questions",
+      "lead": "Some programs are reserved for women, young people, or other groups. Answer only if you want to. You can skip this.",
+      "gender": "Gender",
+      "age": "Age"
+    },
+    "permissions": {
+      "title": "What may your agent do?",
+      "lead": "Your agent acts for you, within limits you set.",
+      "reminders": "Send me reminders about deadlines and new programs",
+      "channel": "How should it reach you?",
+      "alwaysTitle": "These are always true:",
+      "always": {
+        "share": "It asks you before sharing any of your information with anyone.",
+        "submit": "It never applies, signs a loan, or pays for anything on your behalf.",
+        "rank": "No lender or program can pay to be shown to you first."
+      }
+    },
+    "review": {
+      "title": "Check your profile",
+      "lead": "Your agent starts looking for programs only after you confirm. You can change anything later.",
+      "confirm": "Confirm my profile",
+      "rows": {
+        "agentName": "Agent name",
+        "location": "Location",
+        "businessType": "Business",
+        "years": "Years running",
+        "registered": "Registered",
+        "workers": "People working with you",
+        "sales": "Monthly sales",
+        "need": "Money needed",
+        "access": "Bank / mobile money",
+        "groups": "Groups",
+        "goals": "Goals",
+        "traits": "Optional details",
+        "reminders": "Reminders"
+      },
+      "yearsValue": "{n} years",
+      "noGroups": "None",
+      "remindersOff": "Off",
+      "remindersOn": "On, by {channel}"
+    }
+  },
+  "ready": {
+    "title": "{agent} is ready, {name}",
+    "titleNoName": "{agent} is ready",
+    "lead": "Here is what your agent does next.",
+    "steps": {
+      "one": "Checks programs in {place} against your profile, one rule at a time.",
+      "two": "Shows you money you can get on your home screen, each labeled grant or loan, with the reason.",
+      "three": "Checks the real cost of any loan before you think about it.",
+      "four": "Tells you when something needs you. It never decides for you."
+    },
+    "button": "Go to my home",
+    "defaultAgent": "Your agent",
+    "yourArea": "your area"
+  },
+  "preview": {
+    "title": "You are in",
+    "lead": "Sign in worked. The home screen is being built in the main app; this page just shows what the onboarding saved.",
+    "signedInAs": "Signed in as",
+    "method": "How",
+    "profile": "Profile",
+    "confirmed": "Confirmed",
+    "notYet": "Not set up yet",
+    "setUp": "Set up my profile",
+    "signOut": "Sign out",
+    "methods": {
+      "password": "Password",
+      "code": "One-time code",
+      "sign_up": "New account",
+      "reset": "Password reset",
+      "sample": "Sample owner"
+    }
+  },
+  "country": {
+    "KE": "Kenya",
+    "IN": "India",
+    "MX": "Mexico",
+    "other": "Somewhere else"
+  },
+  "business_type": {
+    "vegetable_seller": "Vegetable seller",
+    "fruit_seller": "Fruit seller",
+    "fish_seller": "Fish seller",
+    "food_stall": "Food stall or kiosk",
+    "small_shop": "Small shop",
+    "tailor": "Tailor",
+    "hair_salon": "Hair salon or barber",
+    "repair_shop": "Repair shop",
+    "farm": "Farm",
+    "other": "Something else"
+  },
+  "group": {
+    "cooperative": "Cooperative",
+    "savings_group": "Savings group (chama, ROSCA)",
+    "association": "Market or trade association",
+    "other": "Another group"
+  },
+  "needBy": {
+    "now": "As soon as possible",
+    "within_3_months": "Within 3 months",
+    "later": "Later this year",
+    "not_sure": "Not sure"
+  },
+  "channel": {
+    "app": "In this app",
+    "sms": "SMS",
+    "whatsapp": "WhatsApp"
+  },
+  "gender": {
+    "woman": "Woman",
+    "man": "Man",
+    "other": "Other",
+    "prefer_not_to_say": "Prefer not to say"
+  },
+  "age": {
+    "under_25": "Under 25",
+    "25_to_35": "25 to 35",
+    "36_to_55": "36 to 55",
+    "over_55": "Over 55",
+    "prefer_not_to_say": "Prefer not to say"
+  },
+  "agentIdeas": ["My helper", "Money helper", "Business buddy"]
+}
